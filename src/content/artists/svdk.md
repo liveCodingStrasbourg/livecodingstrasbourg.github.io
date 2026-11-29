@@ -1,6 +1,7 @@
 ---
 name: "SVDK"
 collective: true
+image: "/images/artists/svdk.webp"
 tools:
   - FoxDot
   - SuperCollider

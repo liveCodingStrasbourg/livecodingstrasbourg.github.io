@@ -1,4 +1,5 @@
 ---
+image: "/images/artists/letherique.webp"
 name: "Letherique"
 collective: false
 tools: []

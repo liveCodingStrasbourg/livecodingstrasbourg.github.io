@@ -1,4 +1,5 @@
 ---
+image: "/images/artists/blaz-pavlica.webp"
 name: "Blaž Pavlica"
 tools:
   - SuperCollider

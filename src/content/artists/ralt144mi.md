@@ -1,4 +1,5 @@
 ---
+image: "/images/artists/ralt144mi.webp"
 name: "Ralt144MI"
 tools:
   - TidalCycles

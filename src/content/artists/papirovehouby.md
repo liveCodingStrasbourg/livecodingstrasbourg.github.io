@@ -1,6 +1,7 @@
 ---
 slug: papirovehouby
 collective: true
+image: "/images/artists/papirovehouby.webp"
 name: "PapiroveHouby"
 tools:
   - Sonic Pi

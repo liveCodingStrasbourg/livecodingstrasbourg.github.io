@@ -1,4 +1,5 @@
 ---
+image: "/images/artists/noisk8.webp"
 name: "Noisk8"
 tools:
   - FoxDot

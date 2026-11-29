@@ -22,6 +22,7 @@ const { data } = event;
 
 const title = data.title_en ?? data.title;
 const subtitle = data.subtitle_en ?? data.subtitle;
+const details = data.details_en ?? data.details;
 const desc = data.description_en ?? data.description;
 const dateStr = new Date(data.date).toLocaleDateString('en-GB', {
   weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
@@ -60,6 +61,12 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
   )}
 
   <p style="line-height:1.7">{desc}</p>
+
+  {details && (
+    <div class="event-details">
+      {details.split(/\n\s*\n/).map((para: string) => <p>{para.trim()}</p>)}
+    </div>
+  )}
 
   {data.teaser && (
     <video class="event-teaser" src={data.teaser} controls playsinline preload="metadata"></video>

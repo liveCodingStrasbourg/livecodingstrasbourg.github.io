@@ -1,56 +1,71 @@
 :root {
-  --bg: #0a0a0a;
-  --fg: #e8e8e0;
-  --accent: #c8ff00;
-  --accent2: #ff3c00;
-  --muted: #999;
-  --border: #2a2a2a;
-  --surface: #141414;
-  --on-accent: #0a0a0a;
+  /* Brand colours from the TOPLAP Strasbourg logo (yellow letters, black
+     pixel outline), plus a set of companion pixel colours declined from it. */
+  --toplap-yellow: #FFED00;
+  --toplap-black: #000000;
+  --pop-1: #FFED00; /* logo yellow */
+  --pop-2: #ff5fae; /* pink */
+  --pop-3: #22c7ff; /* cyan */
+  --pop-4: #ff8a3d; /* orange */
+  --pop-5: #3ee08f; /* green */
+  --pop-6: #a27bff; /* violet */
+  --px: 4px;        /* one "pixel" of the logo, for hard shadows and strips */
+  --bg: #0d0b14;
+  --fg: #f2efe6;
+  --accent: #FFED00;
+  --accent2: #ff8a3d;
+  --muted: #a39fb0;
+  --border: #2e2a3d;
+  --surface: #17141f;
+  --on-accent: #000000;
   --logo-ink: #ffffff;
+  --outline: #000000;
   --scanline: rgba(255, 255, 255, 0.025);
-  --bg-glow: rgba(255, 255, 255, 0.05);
-  --bg-center: #121212;
-  --bg-edge: #060606;
+  --bg-glow: rgba(255, 237, 0, 0.07);
+  --bg-center: #15121e;
+  --bg-edge: #07060b;
   --font-mono: 'Courier New', Courier, monospace;
   --max-width: 780px;
   color-scheme: dark;
 }
 
-/* Light palette: warm paper background, accents darkened for contrast. */
+/* Light palette: warm, slightly sunny paper; text accents darkened for contrast
+   while the logo yellow stays as a fill. */
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
-    --bg: #f4f2ea;
-    --fg: #1c1c1a;
-    --accent: #4a7000;
-    --accent2: #c23a00;
-    --muted: #5f5f5a;
-    --border: #d4d1c5;
-    --surface: #ebe8de;
+    --bg: #fffbea;
+    --fg: #141218;
+    --accent: #c8006e;
+    --accent2: #c43d00;
+    --muted: #5e5a66;
+    --border: #e3dcc0;
+    --surface: #fff5c7;
     --on-accent: #ffffff;
     --logo-ink: #000000;
-    --scanline: rgba(0, 0, 0, 0.025);
-    --bg-glow: rgba(255, 255, 255, 0.5);
-    --bg-center: #f7f5ee;
-    --bg-edge: #e9e6db;
+    --outline: #000000;
+    --scanline: rgba(0, 0, 0, 0.02);
+    --bg-glow: rgba(255, 237, 0, 0.35);
+    --bg-center: #fffdf2;
+    --bg-edge: #fbf2cf;
     color-scheme: light;
   }
 }
 
 :root[data-theme="light"] {
-  --bg: #f4f2ea;
-  --fg: #1c1c1a;
-  --accent: #4a7000;
-  --accent2: #c23a00;
-  --muted: #5f5f5a;
-  --border: #d4d1c5;
-  --surface: #ebe8de;
+  --bg: #fffbea;
+  --fg: #141218;
+  --accent: #c8006e;
+  --accent2: #c43d00;
+  --muted: #5e5a66;
+  --border: #e3dcc0;
+  --surface: #fff5c7;
   --on-accent: #ffffff;
   --logo-ink: #000000;
-  --scanline: rgba(0, 0, 0, 0.025);
-  --bg-glow: rgba(255, 255, 255, 0.5);
-  --bg-center: #f7f5ee;
-  --bg-edge: #e9e6db;
+  --outline: #000000;
+  --scanline: rgba(0, 0, 0, 0.02);
+  --bg-glow: rgba(255, 237, 0, 0.35);
+  --bg-center: #fffdf2;
+  --bg-edge: #fbf2cf;
   color-scheme: light;
 }
 
@@ -1092,7 +1107,7 @@ a.tag--link:hover {
   padding: 0 0.6rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 2px solid var(--neon);
+  border-top: 4px solid var(--neon);
   color: var(--fg);
   text-decoration: none;
   font-weight: normal;
@@ -1361,4 +1376,256 @@ a.tag--link:hover {
 @media (max-width: 600px) {
   .next-event__title { font-size: 1.15rem; }
   .home-hero { padding: 2.2rem 1rem 1.8rem; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   Pop layer — colour & joy declined from the logo.
+   The logo is yellow pixel letters inside a thick black pixel outline: this
+   layer borrows that (outlined blocks, hard offset "pixel" shadows, block
+   strips) and spreads a family of bright companion colours (--pop-1…6).
+   ════════════════════════════════════════════════════════════════════════ */
+
+:root { --line: #3b3550; --shadow-ink: #000000; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --line: #000000; --shadow-ink: #000000; }
+}
+:root[data-theme="light"] { --line: #000000; --shadow-ink: #000000; }
+
+/* Each repeated item picks a pop colour in turn: confetti, not a uniform. */
+.card-grid > :nth-child(6n+1), .chaos-grid > :nth-child(6n+1), .tool-grid > :nth-child(6n+1), .artist-grid > :nth-child(6n+1), .photo-grid > :nth-child(6n+1), .clip-grid > :nth-child(6n+1), .event-links > :nth-child(6n+1), .tag:nth-child(6n+1) { --pop: var(--pop-1); }
+.card-grid > :nth-child(6n+2), .chaos-grid > :nth-child(6n+2), .tool-grid > :nth-child(6n+2), .artist-grid > :nth-child(6n+2), .photo-grid > :nth-child(6n+2), .clip-grid > :nth-child(6n+2), .event-links > :nth-child(6n+2), .tag:nth-child(6n+2) { --pop: var(--pop-2); }
+.card-grid > :nth-child(6n+3), .chaos-grid > :nth-child(6n+3), .tool-grid > :nth-child(6n+3), .artist-grid > :nth-child(6n+3), .photo-grid > :nth-child(6n+3), .clip-grid > :nth-child(6n+3), .event-links > :nth-child(6n+3), .tag:nth-child(6n+3) { --pop: var(--pop-3); }
+.card-grid > :nth-child(6n+4), .chaos-grid > :nth-child(6n+4), .tool-grid > :nth-child(6n+4), .artist-grid > :nth-child(6n+4), .photo-grid > :nth-child(6n+4), .clip-grid > :nth-child(6n+4), .event-links > :nth-child(6n+4), .tag:nth-child(6n+4) { --pop: var(--pop-4); }
+.card-grid > :nth-child(6n+5), .chaos-grid > :nth-child(6n+5), .tool-grid > :nth-child(6n+5), .artist-grid > :nth-child(6n+5), .photo-grid > :nth-child(6n+5), .clip-grid > :nth-child(6n+5), .event-links > :nth-child(6n+5), .tag:nth-child(6n+5) { --pop: var(--pop-5); }
+.card-grid > :nth-child(6n),   .chaos-grid > :nth-child(6n),   .tool-grid > :nth-child(6n),   .artist-grid > :nth-child(6n),   .photo-grid > :nth-child(6n),   .clip-grid > :nth-child(6n),   .event-links > :nth-child(6n),   .tag:nth-child(6n)   { --pop: var(--pop-6); }
+
+::selection { background: var(--toplap-yellow); color: #000; }
+
+:focus-visible {
+  outline: 3px solid var(--toplap-yellow);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px #000;
+}
+
+/* Background: sunny glow at the top, a pink and a cyan halo at the sides. */
+html {
+  background-image:
+    repeating-linear-gradient(0deg, var(--scanline) 0px, var(--scanline) 1px, transparent 1px, transparent 3px),
+    radial-gradient(ellipse 70% 40% at 50% 0%, var(--bg-glow) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 0% 60%, color-mix(in srgb, var(--pop-2) 9%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 100% 85%, color-mix(in srgb, var(--pop-3) 9%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse at 50% 50%, var(--bg-center) 0%, var(--bg-edge) 100%);
+  background-attachment: fixed, fixed, fixed, fixed, fixed;
+  background-size: 100% 3px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+/* Links: a thick yellow pixel underline, like a highlighter stroke. */
+a {
+  text-decoration-color: color-mix(in srgb, var(--toplap-yellow) 85%, transparent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration-color: var(--pop-2); }
+
+/* Pixel strip: blocks of every pop colour, used for header and footer rules. */
+.site-header,
+.site-footer {
+  border: none;
+  position: relative;
+}
+.site-header::after,
+.site-footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(var(--px) * 2);
+  background: repeating-linear-gradient(90deg,
+    var(--pop-1) 0 32px, var(--pop-2) 32px 64px, var(--pop-3) 64px 96px,
+    var(--pop-4) 96px 128px, var(--pop-5) 128px 160px, var(--pop-6) 160px 192px);
+  box-shadow: 0 var(--px) 0 var(--shadow-ink);
+}
+.site-header::after { bottom: 0; }
+.site-footer::before { top: 0; }
+
+/* Navigation: the current page wears the logo (yellow block, black outline). */
+.site-nav { gap: 0.4rem 0.5rem; margin-top: 0.8rem; margin-bottom: 0.4rem; }
+.site-nav a {
+  color: var(--fg);
+  padding: 0.1rem 0.5rem;
+  border: 2px solid transparent;
+}
+.site-nav a:hover {
+  color: #000;
+  background: var(--pop-3);
+  border-color: #000;
+  text-decoration: none;
+}
+.site-nav a[aria-current="page"] {
+  color: #000;
+  background: var(--toplap-yellow);
+  border-color: #000;
+  box-shadow: 3px 3px 0 var(--pop-2);
+  text-decoration: none;
+}
+.site-nav a::after { display: none; }
+
+/* Page titles: yellow letters in a black pixel outline, like TOPLAP. */
+.page-header h1,
+.doc-section h2 {
+  color: var(--toplap-yellow);
+  text-shadow:
+    -2px -2px 0 #000, 0 -2px 0 #000, 2px -2px 0 #000,
+    -2px 0 0 #000, 2px 0 0 #000,
+    -2px 2px 0 #000, 0 2px 0 #000, 2px 2px 0 #000,
+    5px 5px 0 var(--pop-2);
+  letter-spacing: 0.02em;
+}
+.page-header h1 { font-size: 1.9rem; line-height: 1.3; }
+
+/* Little labels become stickers. */
+.frise-heading__label,
+.next-event__eyebrow,
+.section-label,
+.doc-part-label {
+  display: inline-block;
+  background: var(--toplap-yellow);
+  color: #000;
+  padding: 0.05rem 0.45rem;
+  border: 2px solid #000;
+  box-shadow: 3px 3px 0 var(--pop-2);
+}
+.frise-heading__brace { border-color: var(--pop-2); opacity: 0.9; }
+
+/* Cards & tiles: outlined blocks with a hard shadow in their own pop colour. */
+.card,
+.tool-card,
+.artist-card,
+.next-event,
+.doc-toc,
+.media-thumb,
+.event-teaser,
+.event-cover {
+  border: 2px solid var(--line);
+  box-shadow: var(--px) var(--px) 0 var(--pop, var(--pop-1));
+}
+.next-event { --pop: var(--pop-2); box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--pop); }
+.event-teaser { --pop: var(--pop-3); }
+.card:hover,
+.tool-card:hover,
+.artist-card--page:hover,
+.next-event:hover,
+.media-thumb:hover {
+  border-color: var(--line);
+  transform: translate(-2px, -2px);
+  box-shadow: calc(var(--px) + 2px) calc(var(--px) + 2px) 0 var(--pop, var(--pop-1));
+}
+.next-event:hover { box-shadow: calc(var(--px) * 2 + 2px) calc(var(--px) * 2 + 2px) 0 var(--pop); }
+a.card:hover .card__title,
+.card__title a:hover,
+.tool-card__name a:hover,
+.artist-card__name a:hover { color: var(--accent); }
+.card__subtitle { color: var(--accent2); }
+.photo-grid img,
+.clip-grid video { border: 2px solid var(--line); }
+.photo-grid img:hover { border-color: var(--pop, var(--pop-1)); }
+
+/* Tags: little coloured pixel chips. */
+.tag {
+  border: 2px solid var(--pop, var(--pop-1));
+  background: color-mix(in srgb, var(--pop, var(--pop-1)) 22%, transparent);
+  color: var(--fg);
+  margin-bottom: 0.25rem;
+}
+.tag:hover { border-color: var(--pop, var(--pop-1)); color: var(--fg); }
+a.tag--link {
+  background: var(--pop, var(--pop-1));
+  border-color: #000;
+  color: #000;
+  font-weight: bold;
+  box-shadow: 2px 2px 0 var(--shadow-ink);
+}
+a.tag--link:hover { color: #000; border-color: #000; transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--shadow-ink); }
+
+.badge-community {
+  background: var(--pop-2);
+  color: #000;
+  border: 1px solid #000;
+  font-weight: bold;
+}
+
+/* Buttons: yellow blocks, black outline, pop shadow; they "press" on hover. */
+.home-hero__cta a,
+.event-link {
+  background: var(--pop, var(--toplap-yellow));
+  color: #000;
+  border: 2px solid #000;
+  box-shadow: var(--px) var(--px) 0 var(--shadow-ink);
+  font-weight: bold;
+}
+.home-hero__cta a:hover,
+.event-link:hover {
+  background: var(--pop, var(--toplap-yellow));
+  color: #000;
+  border-color: #000;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--shadow-ink);
+}
+.home-hero__cta a.secondary { --pop: var(--pop-3); color: #000; border-color: #000; }
+.home-hero__cta a.secondary:hover { background: var(--pop-2); color: #000; border-color: #000; }
+.event-links { gap: 0.8rem; }
+
+/* Hero: the logo sits on a field of soft colour blobs. */
+.home-hero::before {
+  background:
+    radial-gradient(ellipse 45% 55% at 22% 25%, color-mix(in srgb, var(--pop-1) 26%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 50% at 80% 30%, color-mix(in srgb, var(--pop-2) 20%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 45% at 55% 95%, color-mix(in srgb, var(--pop-3) 18%, transparent) 0%, transparent 70%);
+}
+.home-hero__tagline { font-weight: bold; }
+
+/* Event page: longer text and the subtitle line. */
+.page-header p { font-weight: bold; }
+.event-details { margin-top: 0.4rem; max-width: 72ch; }
+.event-details p { line-height: 1.75; }
+.event-details p:first-child::first-letter {
+  float: left;
+  font-size: 2.6em;
+  line-height: 1;
+  padding: 0.1em 0.18em 0;
+  margin: 0.08em 0.4rem 0 0;
+  background: var(--toplap-yellow);
+  color: #000;
+  border: 2px solid #000;
+  box-shadow: 3px 3px 0 var(--pop-2);
+  font-weight: bold;
+}
+
+/* Search box and popovers pick up the outline too. */
+.site-search input { border: 2px solid var(--line); }
+.site-search input:focus { outline: none; border-color: #000; box-shadow: 3px 3px 0 var(--toplap-yellow); }
+.site-search__results,
+.artist-popover { border: 2px solid var(--line); box-shadow: var(--px) var(--px) 0 var(--pop-2); }
+
+.doc-toc li::before { color: var(--pop-2); }
+.faq summary::marker { color: var(--pop-2); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .card, .tool-card, .artist-card, .next-event, .media-thumb,
+  .home-hero__cta a, .event-link, a.tag--link {
+    transition: transform 0.1s steps(2), box-shadow 0.1s steps(2), background-color 0.12s ease;
+  }
+}
+
+/* Resources strip: outlined tiles with a shadow in their own colour. */
+.frise { gap: 8px; }
+.frise__segment {
+  border: 2px solid var(--line);
+  border-top: var(--px) solid var(--neon);
+  box-shadow: 3px 3px 0 var(--neon);
+}
+.frise__segment:hover,
+.frise__segment:focus-visible {
+  background: var(--neon);
+  color: var(--neon-fg);
 }

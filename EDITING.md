@@ -95,7 +95,8 @@ Rules that avoid 90% of errors:
 - **Indentation uses spaces, never tabs.**
 - Fields marked *optional* below can simply be left out.
 - **Anything you write under the closing `---` is not shown on the site.**
-  Put all visible text in `description` / `description_en`.
+  Put all visible text in `description` / `description_en` (and, for a longer
+  text on the event page only, `details` / `details_en`).
 
 The **file name becomes the URL**: `src/content/agenda/2026-10-21-atelier-shadok.md`
 → `/agenda/2026-10-21-atelier-shadok`. Use lowercase, no spaces or accents,
@@ -134,6 +135,12 @@ subtitle: "Thème : les filtres"                         # optional, shown in or
 subtitle_en: "Theme: filters"                           # optional
 description: "Texte en français…"                       # required
 description_en: "English text…"                         # optional
+details: |                                             # optional – longer text, event page only;
+  Premier paragraphe…                                   #   indent by 2 spaces, a blank line
+                                                        #   starts a new paragraph
+  Deuxième paragraphe…
+details_en: |                                           # optional
+  First paragraph…
 participants:                                           # optional – artist names
   - Crash Server
   - Pierre Danger

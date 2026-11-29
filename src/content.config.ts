@@ -16,6 +16,9 @@ const agenda = defineCollection({
     subtitle_en: z.string().optional(),
     description: z.string(),
     description_en: z.string().optional(),
+    // Longer text shown only on the event's own page; blank lines split paragraphs.
+    details: z.string().optional(),
+    details_en: z.string().optional(),
     participants: z.array(z.string()).default([]),
     tools: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),

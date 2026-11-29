@@ -179,7 +179,11 @@ bookmarked, add a redirect in `astro.config.mjs` (see EDITING.md → Links).
 
 ## 5. Putting it online
 
-Once `npm run build` passes:
+The easy way: run `./publish.sh` (or `./publish.sh "Agenda: add Chaos Lab XIII"`).
+It checks the build, shows what changed, asks to confirm, then commits and pushes
+to `main` (the raw `sources/` folder is left out).
+
+By hand, once `npm run build` passes:
 
 ```sh
 git add -A

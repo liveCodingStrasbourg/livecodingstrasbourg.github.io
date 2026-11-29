@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectPage from '../../components/ProjectPage.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map(project => ({ params: { id: project.id }, props: { project } }));
+}
+---
+<ProjectPage project={Astro.props.project} lang="fr" />

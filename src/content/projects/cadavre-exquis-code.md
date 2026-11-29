@@ -1,5 +1,8 @@
 ---
 title: "Cadavre exquis codé"
+title_en: "Coded exquisite corpse"
+series: "cadavre-exquis"
+order: 4
 period: "depuis 2026"
 links:
   - label: "Jouer / Play"

@@ -1,0 +1,85 @@
+---
+// One project's own page (FR and EN).
+import Base from '../layouts/Base.astro';
+import ArtistName from './ArtistName.astro';
+import { getCollection } from 'astro:content';
+import { SERIES, bySeriesOrder, isOpenCall, projectPath, projectTitle, youtubeEmbed } from '../lib/projects';
+
+interface Props { project: any; lang: 'fr' | 'en' }
+const { project, lang } = Astro.props;
+const { data } = project;
+const fr = lang === 'fr';
+
+const title = projectTitle(project, lang);
+const desc = (!fr && data.description_en) ? data.description_en : data.description;
+const rules: string[] = (!fr && data.rules_en.length) ? data.rules_en : data.rules;
+const open = isOpenCall(project);
+const deadline = data.deadline?.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const videos = data.links.map((l: { url: string }) => youtubeEmbed(l.url)).filter(Boolean) as string[];
+
+const series = data.series ? SERIES[data.series] : undefined;
+const siblings = series
+  ? (await getCollection('projects')).filter(p => p.data.series === data.series).sort(bySeriesOrder)
+  : [];
+const shareDesc = desc.length > 160 ? desc.slice(0, 157).replace(/\s+\S*$/, '') + '…' : desc;
+---
+<Base title={title} description={shareDesc} image={data.cover_image}>
+  <p style="font-size:0.82rem;margin-bottom:1.2rem">
+    <a href={fr ? '/projects' : '/en/projects'}>← {fr ? 'Projets' : 'Projects'}</a>
+    {series && <> · <a href={`${fr ? '/projects' : '/en/projects'}#${data.series}`}>{fr ? series.title : series.title_en}</a></>}
+  </p>
+
+  {data.cover_image && <img src={data.cover_image} alt={title} class="event-cover" />}
+
+  <div class="page-header">
+    {open && <div class="open-call__badge">{fr ? `Appel ouvert · jusqu'au ${deadline}` : `Open call · until ${deadline}`}</div>}
+    <h1>{title}</h1>
+    {data.period && <p style="color:var(--accent2);margin:0.3rem 0 0">{data.period}</p>}
+  </div>
+
+  <p class="project-page__desc">{desc}</p>
+
+  {rules.length > 0 && (
+    <>
+      <div class="section-label">{open ? (fr ? 'Règles du jeu' : 'Rules') : (fr ? 'Principes' : 'Principles')}</div>
+      <ul class="open-call__rules project-page__rules">{rules.map(r => <li>{r}</li>)}</ul>
+    </>
+  )}
+
+  {data.participants.length > 0 && (
+    <div style="margin-top:1.4rem">
+      <div class="section-label">{fr ? 'Avec' : 'With'}</div>
+      <ul class="project-page__people">
+        {data.participants.map((p: string, i: number) => <li><ArtistName name={p} lang={lang} index={i} /></li>)}
+      </ul>
+    </div>
+  )}
+
+  {data.links.length > 0 && (
+    <div class="event-links" style="margin-top:1.5rem">
+      {data.links.map((l: { label: string; url: string }) => (
+        <a href={l.url} class="event-link"
+           target={l.url.startsWith('/') || l.url.startsWith('mailto:') ? undefined : '_blank'}
+           rel={l.url.startsWith('/') ? undefined : 'noopener noreferrer'}>↗ {l.label}</a>
+      ))}
+    </div>
+  )}
+
+  {videos.map(src => (
+    <div class="video-wrapper" style="margin-top:1.5rem">
+      <iframe src={src} title={title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  ))}
+
+  {siblings.length > 1 && (
+    <>
+      <hr />
+      <div class="section-label">{fr ? `Dans la série ${series!.title}` : `In the ${series!.title_en} series`}</div>
+      <div class="project-series__nav">
+        {siblings.map(s => s.id === project.id
+          ? <span class="tag project-series__current">{projectTitle(s, lang)}</span>
+          : <a href={projectPath(s.id, lang)} class="tag tag--link">{projectTitle(s, lang)}</a>)}
+      </div>
+    </>
+  )}
+</Base>

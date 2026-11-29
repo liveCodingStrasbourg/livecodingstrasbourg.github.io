@@ -78,6 +78,11 @@ const projects = defineCollection({
   schema: z.object({
     title: z.string(),
     title_en: z.string().optional(),
+    // Projects sharing a series (e.g. "cadavre-exquis") are grouped on the
+    // Projects page, in `order`; see SERIES in src/lib/projects.ts.
+    series: z.string().optional(),
+    order: z.number().optional(),
+    cover_image: z.string().optional(),
     // Open call: shown first with its deadline until that day has passed.
     deadline: z.date().optional(),
     rules: z.array(z.string()).default([]),

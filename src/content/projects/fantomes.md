@@ -1,5 +1,6 @@
 ---
 title: "Fantômes"
+title_en: "Ghosts"
 period: "depuis 2026"
 links:
   - label: "Entrer / Enter"

@@ -1805,3 +1805,51 @@ a.tag--link:hover { color: #000; border-color: #000; transform: translate(-1px, 
   font-size: 0.85rem;
 }
 .open-call__rules li::before { content: '■ '; color: var(--pop-2); }
+
+/* ── Projects page: compact index ── */
+.project-open {
+  display: block;
+  text-decoration: none;
+  color: var(--fg);
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.6rem;
+}
+.project-open .card__title { font-size: 1.1rem; margin-bottom: 0.2rem; }
+.project-open p { margin: 0 0 0.3rem; font-size: 0.85rem !important; }
+.project-open .open-call__badge { margin-bottom: 0.4rem; }
+.project-more { font-size: 0.78rem; font-weight: bold; color: var(--accent); }
+
+.project-series { margin-bottom: 1.6rem; }
+.project-series__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; margin-bottom: 0.5rem; }
+.project-series__head h2 { margin: 0; font-size: 1.1rem; }
+.project-series__head p { flex-basis: 100%; margin: 0; font-size: 0.82rem; color: var(--muted); max-width: 90ch; }
+.project-series__label {
+  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em;
+  background: var(--pop-2); color: #000; border: 2px solid #000; padding: 0 0.35rem;
+}
+.project-series__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.6rem;
+}
+.project-mini { display: block; padding: 0.5rem 0.7rem; text-decoration: none; color: var(--fg); }
+.project-mini .card__title { font-size: 0.9rem; margin-bottom: 0.1rem; }
+.project-mini .card__meta { margin: 0; font-size: 0.74rem; }
+
+.project-grid {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important;
+  gap: 0.8rem !important;
+}
+.project-card { display: block; padding: 0.7rem 0.8rem; text-decoration: none; color: var(--fg); }
+.project-card .card__title { font-size: 0.95rem; margin-bottom: 0.1rem; }
+.project-card .card__meta { margin-bottom: 0.2rem; font-size: 0.74rem; }
+.project-card p { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.3rem; line-height: 1.4; }
+
+/* ── Project page ── */
+.project-page__band { margin-bottom: 1.2rem; border: 2px solid var(--line); box-shadow: var(--px) var(--px) 0 var(--pop-3); max-height: 90px; overflow: hidden; }
+.project-page__desc { line-height: 1.7; max-width: 75ch; }
+.project-page__rules { max-width: 75ch; }
+.project-page__people { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.project-page__people li { border: 2px solid var(--line); padding: 0.15rem 0.6rem; font-size: 0.88rem; }
+.project-series__nav { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.project-series__current { background: var(--toplap-yellow); color: #000; border-color: #000; font-weight: bold; }

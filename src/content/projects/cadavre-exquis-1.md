@@ -1,5 +1,7 @@
 ---
 title: "Cadavre Exquis #1"
+series: "cadavre-exquis"
+order: 1
 period: "mars – avril 2020"
 participants:
   - Plastico Bertrand

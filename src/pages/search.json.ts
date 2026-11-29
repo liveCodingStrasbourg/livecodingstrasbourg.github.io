@@ -49,7 +49,7 @@ export async function GET() {
   }
 
   for (const p of projects) {
-    entries.push({ k: 'project', t: p.data.title, d: short(p.data.description, 300), de: p.data.description_en ? short(p.data.description_en, 300) : undefined, u: `/projects/#${p.id}`, ue: `/en/projects/#${p.id}` });
+    entries.push({ k: 'project', t: p.data.title, d: short(p.data.description, 300), de: p.data.description_en ? short(p.data.description_en, 300) : undefined, u: `/projects/${p.id}/`, ue: `/en/projects/${p.id}/` });
   }
 
   entries.push(

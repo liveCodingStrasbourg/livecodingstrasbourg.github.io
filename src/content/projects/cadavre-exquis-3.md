@@ -1,5 +1,7 @@
 ---
 title: "Cadavre Exquis #3"
+series: "cadavre-exquis"
+order: 3
 period: "mai – juillet 2020"
 participants:
   - Noisk8

@@ -1,5 +1,7 @@
 ---
 title: "Cadavre Exquis #2"
+series: "cadavre-exquis"
+order: 2
 period: "avril – mai 2020"
 participants:
   - ZBDM

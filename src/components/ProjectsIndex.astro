@@ -1,0 +1,75 @@
+---
+// Projects page (FR and EN): open calls first, then series as groups, then the
+// other projects. Every card links to the project's own page.
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { useTranslations } from '../i18n';
+import { SERIES, bySeriesOrder, isOpenCall, projectPath, projectTitle } from '../lib/projects';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const all = await getCollection('projects');
+const desc = (p: (typeof all)[number]) => (lang === 'en' && p.data.description_en) ? p.data.description_en : p.data.description;
+const short = (s: string, n = 220) => s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s;
+
+const open = all.filter(isOpenCall);
+const series = Object.entries(SERIES)
+  .map(([key, info]) => ({ key, info, items: all.filter(p => p.data.series === key && !isOpenCall(p)).sort(bySeriesOrder) }))
+  .filter(s => s.items.length > 0);
+const others = all
+  .filter(p => !isOpenCall(p) && !(p.data.series && SERIES[p.data.series]))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+const deadlineStr = (d: Date) => d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title={t('projects.title')}>
+  <div class="page-header">
+    <h1>{t('projects.title')}</h1>
+    <p style="color:var(--muted)">{t('projects.subtitle')}</p>
+  </div>
+
+  {open.map(p => (
+    <a href={projectPath(p.id, lang)} class="card card--open-call project-open" id={p.id}>
+      <div class="open-call__badge">{lang === 'fr' ? `Appel ouvert · jusqu'au ${deadlineStr(p.data.deadline!)}` : `Open call · until ${deadlineStr(p.data.deadline!)}`}</div>
+      <div class="card__title">{projectTitle(p, lang)}</div>
+      <p>{short(desc(p), 200)}</p>
+      <span class="project-more">{lang === 'fr' ? 'Lire l’appel et participer →' : 'Read the call and take part →'}</span>
+    </a>
+  ))}
+
+  {series.map(({ key, info, items }) => (
+    <section class="project-series" id={key}>
+      <div class="project-series__head">
+        <div class="project-series__label">{lang === 'fr' ? 'Série' : 'Series'}</div>
+        <h2>{lang === 'fr' ? info.title : info.title_en}</h2>
+        <p>{lang === 'fr' ? info.intro : info.intro_en}</p>
+      </div>
+      <div class="project-series__items">
+        {items.map(p => (
+          <a href={projectPath(p.id, lang)} class="card project-mini" id={p.id}>
+            <div class="project-mini__body">
+              <div class="card__title">{projectTitle(p, lang)}</div>
+              {p.data.period && <div class="card__meta">{p.data.period}</div>}
+              {p.data.participants.length > 0 && <div class="card__meta">{p.data.participants.length} {lang === 'fr' ? 'participant·es' : 'participants'}</div>}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <div class="card-grid card-grid--2col project-grid">
+    {others.map(p => (
+      <a href={projectPath(p.id, lang)} class="card project-card" id={p.id}>
+        <div class="project-card__body">
+          <div class="card__title">{projectTitle(p, lang)}</div>
+          {p.data.period && <div class="card__meta">{p.data.period}</div>}
+          <p>{short(desc(p), 140)}</p>
+          <span class="project-more">{lang === 'fr' ? 'Voir le projet →' : 'See the project →'}</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</Base>

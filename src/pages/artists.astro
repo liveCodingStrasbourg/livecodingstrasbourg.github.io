@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { getLangFromUrl, useTranslations } from '../i18n';
 import { getCollection } from 'astro:content';
 import GeneratedCover from '../components/GeneratedCover.astro';
+import GuestArtists from '../components/GuestArtists.astro';
 import { hasArtistPage, artistPagePath } from '../lib/artists';
 
 const lang = getLangFromUrl(Astro.url);
@@ -57,4 +58,6 @@ const sorted = artists
       );
     })}
   </div>
+
+  <GuestArtists lang="fr" />
 </Base>

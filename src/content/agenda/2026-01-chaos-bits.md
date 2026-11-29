@@ -10,7 +10,7 @@ participants:
   - Eviy
   - Randy Edgewood
   - Crispr (VJ)
-  - W.S. (VJ)
+  - William Stone (VJ)
   - Aurélie Verdun (scénographie)
 tools:
   - SuperCollider

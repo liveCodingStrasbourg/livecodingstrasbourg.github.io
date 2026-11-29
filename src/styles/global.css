@@ -1724,3 +1724,51 @@ a.tag--link:hover { color: #000; border-color: #000; transform: translate(-1px, 
   border: 2px solid var(--line);
   background: #fff;
 }
+
+/* ── Artists page: guests who played at our events (compact) ── */
+.guest-artists { margin-top: 2.6rem; }
+.guest-artists__intro { font-size: 0.85rem; color: var(--muted); }
+.guest-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0.6rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.7rem;
+}
+.guest-grid > :nth-child(6n+1) { --pop: var(--pop-1); }
+.guest-grid > :nth-child(6n+2) { --pop: var(--pop-2); }
+.guest-grid > :nth-child(6n+3) { --pop: var(--pop-3); }
+.guest-grid > :nth-child(6n+4) { --pop: var(--pop-4); }
+.guest-grid > :nth-child(6n+5) { --pop: var(--pop-5); }
+.guest-grid > :nth-child(6n)   { --pop: var(--pop-6); }
+.guest {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem;
+  border: 2px solid var(--line);
+  box-shadow: 3px 3px 0 var(--pop);
+  background: var(--bg);
+  min-width: 0;
+}
+.guest__pic {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border: 2px solid #000;
+  overflow: hidden;
+}
+.guest__pic img,
+.guest__pic .generated-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+.guest__body { min-width: 0; }
+.guest__name { font-weight: bold; font-size: 0.88rem; overflow-wrap: anywhere; }
+.guest__events {
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.guest__events a { color: var(--muted); text-decoration-thickness: 2px; }
+.guest__name .artist-btn { text-align: left; font-weight: bold; }

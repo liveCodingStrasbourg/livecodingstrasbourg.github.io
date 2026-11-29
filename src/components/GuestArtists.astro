@@ -1,0 +1,67 @@
+---
+// Artists page, under the community: everyone who played at one of our events
+// (agenda `participants`) without being a community member. Built from the
+// agenda, so a new line-up adds its guests here automatically.
+import { getCollection } from 'astro:content';
+import GeneratedCover from './GeneratedCover.astro';
+import ArtistName from './ArtistName.astro';
+import FriseHeading from './FriseHeading.astro';
+import { artistKey } from '../lib/artists';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+
+const artists = await getCollection('artists');
+const byKey = new Map(artists.map(a => [artistKey(a.data.name), a]));
+const members = new Set(artists.filter(a => a.data.collective).map(a => artistKey(a.data.name)));
+
+const events = (await getCollection('agenda')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+type Guest = { key: string; name: string; image?: string; events: typeof events };
+const guests = new Map<string, Guest>();
+for (const ev of events) {
+  for (const raw of ev.data.participants) {
+    const key = artistKey(raw);
+    if (!key || members.has(key)) continue;
+    const entry = byKey.get(key);
+    const g = guests.get(key) ?? {
+      key,
+      name: entry?.data.name ?? raw.replace(/\s*\(.*?\)\s*/g, '').trim(),
+      image: entry?.data.image,
+      events: [],
+    };
+    if (!g.events.includes(ev)) g.events.push(ev);
+    guests.set(key, g);
+  }
+}
+const list = [...guests.values()].sort((a, b) => a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' }));
+
+const base = lang === 'en' ? '/en/agenda/' : '/agenda/';
+const evTitle = (ev: (typeof events)[number]) => (lang === 'en' && ev.data.title_en) ? ev.data.title_en : ev.data.title;
+---
+{list.length > 0 && (
+  <section class="guest-artists">
+    <FriseHeading label={lang === 'fr' ? `Ils et elles ont joué avec nous (${list.length})` : `They played with us (${list.length})`} />
+    <p class="guest-artists__intro">
+      {lang === 'fr'
+        ? 'Artistes invité·es de nos soirées et ateliers. Cliquez sur un nom pour en savoir plus.'
+        : 'Guest artists of our nights and workshops. Click a name to learn more.'}
+    </p>
+    <ul class="guest-grid">
+      {list.map((g, i) => (
+        <li class="guest">
+          <div class="guest__pic">
+            {g.image ? <img src={g.image} alt="" loading="lazy" /> : <GeneratedCover seed={g.name} ratio="1/1" />}
+          </div>
+          <div class="guest__body">
+            <div class="guest__name"><ArtistName name={g.name} lang={lang} index={1000 + i} /></div>
+            <div class="guest__events">
+              <a href={`${base}${g.events[0].id}`}>{evTitle(g.events[0])}</a>
+              {g.events.length > 1 && <span> +{g.events.length - 1}</span>}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

@@ -4,6 +4,7 @@ import { getLangFromUrl, useTranslations } from '../../../i18n';
 import { getCollection } from 'astro:content';
 import ArtistName from '../../../components/ArtistName.astro';
 import { shortLinkFor } from '../../../lib/shortlinks';
+import { detailParagraphs } from '../../../lib/events';
 
 export async function getStaticPaths() {
   const events = await getCollection('agenda');
@@ -64,7 +65,11 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
 
   {details && (
     <div class="event-details">
-      {details.split(/\n\s*\n/).map((para: string) => <p>{para.trim()}</p>)}
+      {detailParagraphs(details).map(parts => (
+        <p>{parts.map(part => part.url
+          ? <a href={part.url} target={part.url.startsWith('/') ? undefined : '_blank'} rel={part.url.startsWith('/') ? undefined : 'noopener noreferrer'}>{part.text}</a>
+          : part.text)}</p>
+      ))}
     </div>
   )}
 

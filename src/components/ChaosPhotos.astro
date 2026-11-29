@@ -1,0 +1,46 @@
+---
+// Media page: photos of the Chaos Lab nights, taken from the agenda events
+// themselves (type "chaos-lab", or "Chaos" in the title), newest first.
+import { getCollection } from 'astro:content';
+import FriseHeading from './FriseHeading.astro';
+
+interface Props { lang: 'fr' | 'en'; perEvent?: number }
+const { lang, perEvent = 6 } = Astro.props;
+
+const events = (await getCollection('agenda'))
+  .filter(e => e.data.photos.length > 0 && (e.data.type === 'chaos-lab' || /chaos/i.test(e.data.title)))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const base = lang === 'en' ? '/en/agenda/' : '/agenda/';
+---
+{events.length > 0 && (
+  <>
+    <FriseHeading label={lang === 'fr' ? 'Chaos Labs en photos' : 'Chaos Labs in pictures'} />
+    <div class="chaos-photos">
+      {events.map(ev => {
+        const title = lang === 'en' && ev.data.title_en ? ev.data.title_en : ev.data.title;
+        const dateStr = ev.data.date.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { month: 'long', year: 'numeric' });
+        const shown = ev.data.photos.slice(0, perEvent);
+        const more = ev.data.photos.length - shown.length;
+        return (
+          <section class="chaos-photos__event">
+            <div class="chaos-photos__head">
+              <a href={`${base}${ev.id}`} class="chaos-photos__title">{title}</a>
+              <span class="card__meta">{dateStr} · {ev.data.photos.length} photos</span>
+            </div>
+            <div class="chaos-photos__grid">
+              {shown.map((src, i) => (
+                <a href={src} target="_blank" rel="noopener noreferrer" class="chaos-photos__thumb">
+                  <img src={src} alt={`${title} — photo ${i + 1}`} loading="lazy" />
+                </a>
+              ))}
+              {more > 0 && (
+                <a href={`${base}${ev.id}`} class="chaos-photos__more">+{more}<span>{lang === 'fr' ? 'voir tout' : 'see all'}</span></a>
+              )}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </>
+)}

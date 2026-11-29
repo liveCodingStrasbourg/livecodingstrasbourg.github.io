@@ -1,0 +1,34 @@
+---
+// Media page: TOPLAP Strasbourg's Instagram. Posts to show are listed by URL in
+// src/data/instagram.json ("posts"); each is shown with Instagram's own embed.
+import FriseHeading from './FriseHeading.astro';
+import insta from '../data/instagram.json';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+
+const code = (url: string) => url.match(/instagram\.com\/(?:[^/]+\/)?(?:p|reel)\/([^/?#]+)/)?.[1];
+const posts = (insta.posts as string[]).map(code).filter(Boolean) as string[];
+---
+<FriseHeading label="Instagram" />
+<a href={insta.profile} target="_blank" rel="noopener noreferrer" class="insta-follow">
+  <span class="insta-follow__handle">{insta.handle}</span>
+  <span class="insta-follow__text">
+    {lang === 'fr'
+      ? 'Photos, vidéos et annonces des soirées et ateliers : suivez-nous sur Instagram ↗'
+      : 'Photos, videos and announcements of our nights and workshops: follow us on Instagram ↗'}
+  </span>
+</a>
+{posts.length > 0 && (
+  <div class="insta-grid">
+    {posts.map(c => (
+      <iframe
+        src={`https://www.instagram.com/p/${c}/embed/`}
+        title={`Instagram ${insta.handle}`}
+        loading="lazy"
+        scrolling="no"
+        allowtransparency="true"
+      ></iframe>
+    ))}
+  </div>
+)}

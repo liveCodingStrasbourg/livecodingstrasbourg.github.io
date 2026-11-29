@@ -461,3 +461,21 @@ how to undo a change are in **[update.md](update.md)**.
 - **Text I added doesn't appear**: it's probably below the closing `---` of the
   file; move it into `description`.
 - **English page shows French**: the `_en` field is missing — add it.
+
+---
+
+## Media page: Chaos Lab photos & Instagram
+
+- **Chaos Lab photos** appear automatically: every agenda event of type
+  `chaos-lab` (or with "Chaos" in its title) that has `photos` is shown on the
+  Media page, newest first, 6 photos each with a "see all" tile. Add photos to
+  the event, not to the Media page.
+- **Instagram posts**: paste post links into `src/data/instagram.json`, newest
+  first. Each one is shown with Instagram's own embed:
+
+  ```json
+  "posts": [
+    "https://www.instagram.com/p/ABC123xyz/",
+    "https://www.instagram.com/reel/DEF456uvw/"
+  ]
+  ```

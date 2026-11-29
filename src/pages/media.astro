@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import FriseHeading from '../components/FriseHeading.astro';
+import ChaosPhotos from '../components/ChaosPhotos.astro';
+import InstagramFeed from '../components/InstagramFeed.astro';
 import { getLangFromUrl, useTranslations } from '../i18n';
 import { getCollection } from 'astro:content';
 
@@ -62,6 +64,8 @@ const groups = typeOrder.map(type => ({
       </div>
     </>
   ))}
+  <ChaosPhotos lang="fr" />
+  <InstagramFeed lang="fr" />
   <FriseHeading label="Logo" />
   <p class="logo-downloads__credit">Logo dessiné par <strong>Sébastien Poilvert</strong> (520STill). Libre d'utilisation pour parler de TOPLAP Strasbourg et de ses évènements. Cliquez sur un format pour le télécharger.</p>
   <div class="logo-downloads">

@@ -9,7 +9,9 @@ location: "Perestroika (dans le caveau), Strasbourg"
 tags:
   - Tous publics
   - Prix libre
+cover_image: "/images/chaos-labs/afterwork-flyer-cover.webp"
 photos:
+  - "/images/chaos-labs/afterwork-flyer.webp"
   - "/images/chaos-labs/afterwork-01.webp"
   - "/images/chaos-labs/afterwork-02.webp"
   - "/images/chaos-labs/afterwork-03.webp"

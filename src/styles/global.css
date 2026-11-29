@@ -1629,3 +1629,27 @@ a.tag--link:hover { color: #000; border-color: #000; transform: translate(-1px, 
   background: var(--neon);
   color: var(--neon-fg);
 }
+
+/* Next event on the homepage: square teaser beside the text, not a full-width band. */
+.next-event {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) 1fr;
+  align-items: center;
+}
+.next-event > :first-child {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-bottom: none;
+  border-right: 2px solid var(--line);
+}
+@media (max-width: 600px) {
+  .next-event { grid-template-columns: minmax(0, 120px) 1fr; }
+  .next-event__body { padding: 0.8rem 1rem; }
+}
+
+/* Event covers are often flyers: show the whole picture, never crop its text. */
+.event-cover {
+  object-fit: contain;
+  background: #000;
+}

@@ -77,6 +77,11 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
+    title_en: z.string().optional(),
+    // Open call: shown first with its deadline until that day has passed.
+    deadline: z.date().optional(),
+    rules: z.array(z.string()).default([]),
+    rules_en: z.array(z.string()).default([]),
     period: z.string().optional(),
     participants: z.array(z.string()).default([]),
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),

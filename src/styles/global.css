@@ -1772,3 +1772,36 @@ a.tag--link:hover { color: #000; border-color: #000; transform: translate(-1px, 
 }
 .guest__events a { color: var(--muted); text-decoration-thickness: 2px; }
 .guest__name .artist-btn { text-align: left; font-weight: bold; }
+
+/* ── Projects: open call card ── */
+.card--open-call {
+  grid-column: 1 / -1;
+  --pop: var(--pop-2);
+  border-width: 3px;
+  box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--pop-2);
+  background: color-mix(in srgb, var(--toplap-yellow) 14%, var(--bg));
+}
+.card--open-call .card__title { font-size: 1.25rem; }
+.card--open-call > p { font-size: 0.9rem !important; color: var(--fg) !important; max-width: 80ch; line-height: 1.6 !important; }
+.open-call__badge {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.1rem 0.55rem;
+  background: var(--toplap-yellow);
+  color: #000;
+  border: 2px solid #000;
+  box-shadow: 3px 3px 0 var(--pop-2);
+  font-size: 0.78rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.open-call__rules {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0.8rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+}
+.open-call__rules li::before { content: '■ '; color: var(--pop-2); }

@@ -479,3 +479,21 @@ how to undo a change are in **[update.md](update.md)**.
     "https://www.instagram.com/reel/DEF456uvw/"
   ]
   ```
+
+---
+
+## Projects: open calls
+
+A project can be an open call (compilation, residency…). Add a `deadline` and,
+if useful, a short list of rules. Until the deadline has passed the card is shown
+first, full width, with an "Appel ouvert · jusqu'au …" badge; afterwards it falls
+back into the normal list.
+
+```yaml
+title_en: "English title"          # optional
+deadline: 2027-01-31               # optional – date, no quotes
+rules:                             # optional – shown as a list
+  - "Live coding : son et image codés en direct"
+rules_en:                          # optional
+  - "Live coding: sound and image coded live"
+```

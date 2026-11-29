@@ -17,6 +17,16 @@ tools:
   - FoxDot
   - TidalCycles
 cover_image: "/images/chaos-labs/chaos-bits-cover.webp"
+photos:
+  - "/images/chaos-labs/chaos-bits-01.webp"
+  - "/images/chaos-labs/chaos-bits-02.webp"
+  - "/images/chaos-labs/chaos-bits-03.webp"
+  - "/images/chaos-labs/chaos-bits-04.webp"
+  - "/images/chaos-labs/chaos-bits-05.webp"
+  - "/images/chaos-labs/chaos-bits-06.webp"
+  - "/images/chaos-labs/chaos-bits-07.webp"
+  - "/images/chaos-labs/chaos-bits-08.webp"
+  - "/images/chaos-labs/chaos-bits-09.webp"
 links:
   - label: "Crash Server"
     url: "https://crashserver.fr/events/chaos-bits-diamant-d-or-31-jan-2026/"

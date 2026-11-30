@@ -12,6 +12,8 @@ const TEXT = {
     intro1: "Une œuvre qui n'existe que dans les liens qu'on se passe : un morceau", intro2: 'une image',
     intro3: 'un poème ou un dessin en pixels. Pas de compte, pas de serveur : chaque lien est une version, personne ne peut effacer la vôtre.',
     playerNote: '', tech: 'Comment ça marche, techniquement →',
+    docs: 'Aide :', strudelStart: 'débuter avec Strudel', strudelDocs: 'documentation Strudel',
+    hydraStart: 'documentation Hydra', hydraDocs: 'toutes les fonctions Hydra',
     s1: "Ouvrez le lien qu'on vous a passé, ou commencez un cadavre ci-dessous.",
     s2: 'Écoutez ou regardez, puis ajoutez votre part : une ligne, un vers, une case.',
     s3: "Passez le nouveau lien à quelqu'un d'autre. Et ainsi de suite.",
@@ -31,6 +33,8 @@ const TEXT = {
     intro1: 'A work that only exists in the links people pass on: a piece of music', intro2: 'an image',
     intro3: 'a poem or a pixel drawing. No account, no server: every link is its own version, nobody can erase yours.',
     tech: 'How it works, technically →',
+    docs: 'Help:', strudelStart: 'getting started with Strudel', strudelDocs: 'Strudel documentation',
+    hydraStart: 'Hydra documentation', hydraDocs: 'all Hydra functions',
     playerNote: '(The player is in French: ▶ Jouer = play, Ajouter et passer le relais = add and pass it on.)',
     s1: 'Open the link someone passed you, or start a new one below.',
     s2: 'Listen or look, then add your part: a line, a verse, a cell.',
@@ -47,6 +51,8 @@ const TEXT = {
   },
 };
 const t = TEXT[lang];
+// Changes on every build: the player URL changes too, so browsers never keep an old copy.
+const build = Date.now().toString(36);
 ---
 <Base title={t.title} description={t.desc}>
   <p style="font-size:0.82rem;margin-bottom:1.2rem">
@@ -70,9 +76,19 @@ const t = TEXT[lang];
   </ol>
 
   <div class="section-label" id="cx-frame-label" data-example={t.example} data-received={t.received}>{t.current}</div>
+  <!-- Doc links live here, not in the player: its sandbox cannot open new tabs. -->
+  <p class="cx-docs" id="cx-docs-strudel">{t.docs}
+    <a href="https://strudel.cc/workshop/getting-started/" target="_blank" rel="noopener noreferrer">{t.strudelStart} ↗</a> ·
+    <a href="https://strudel.cc/learn/" target="_blank" rel="noopener noreferrer">{t.strudelDocs} ↗</a>
+  </p>
+  <p class="cx-docs" id="cx-docs-hydra" hidden>{t.docs}
+    <a href="https://hydra.ojack.xyz/docs/" target="_blank" rel="noopener noreferrer">{t.hydraStart} ↗</a> ·
+    <a href="https://hydra.ojack.xyz/functions/" target="_blank" rel="noopener noreferrer">{t.hydraDocs} ↗</a>
+  </p>
   <!-- The player runs sandboxed (opaque origin): code from a shared link cannot touch this page. -->
   <iframe
     id="cx-frame"
+    data-build={build}
     class="cx-frame"
     title={t.player}
     sandbox="allow-scripts allow-forms"
@@ -110,17 +126,22 @@ const t = TEXT[lang];
       const theme = () => document.documentElement.dataset.theme
         ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
       const hash = /^#p=[A-Za-z0-9_-]+$/.test(location.hash) ? location.hash : '';
-      frame.src = `/lab/cadavre-app.html?theme=${theme()}${hash}`;
+      frame.src = `/lab/cadavre-app.html?theme=${theme()}&v=${frame.dataset.build}${hash}`;
       const label = document.getElementById('cx-frame-label');
       label.textContent = hash ? label.dataset.received : label.dataset.example;
 
-      // The four kinds (MODES in public/lab/cadavre-app.html); the values are unused.
-      const SEEDS = {
-        strudel: 's("bd*2 [~ sd] bd sd")',
-        hydra: 'osc(20, 0.1, 0.8)',
-        texte: 'Au début il y avait un oscillateur,',
-        pixels: '2,2:0220222222220220',
-      };
+      // Which kind is playing? (no link = a new sound piece)
+      let kind = 'strudel';
+      try {
+        const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(
+          atob(hash.slice(3).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))));
+        kind = Array.isArray(d) ? 'strudel' : d.m;
+      } catch {}
+      document.getElementById('cx-docs-strudel').hidden = kind !== 'strudel';
+      document.getElementById('cx-docs-hydra').hidden = kind !== 'hydra';
+
+      // The four kinds of cadavre (MODES in public/lab/cadavre-app.html).
+      const KINDS = ['strudel', 'hydra', 'texte', 'pixels'];
       const encode = obj => {
         const bytes = new TextEncoder().encode(JSON.stringify(obj));
         let bin = '';
@@ -130,7 +151,7 @@ const t = TEXT[lang];
       document.getElementById('cx-new-form').addEventListener('submit', e => {
         e.preventDefault();
         const m = e.submitter?.value;
-        if (!SEEDS[m]) return;
+        if (!KINDS.includes(m)) return;
         const t = document.getElementById('cx-new-title').value.trim().slice(0, 60);
         // A new cadavre starts empty: its first person writes the first line.
         location.hash = 'p=' + encode({ v: 2, m, t, l: [] });
@@ -179,6 +200,7 @@ const t = TEXT[lang];
     flex: 0 0 auto; width: 1.8rem; height: 1.8rem; display: grid; place-items: center;
     background: var(--toplap-yellow); color: #000; border: 2px solid #000; box-shadow: 3px 3px 0 var(--pop-2);
   }
+  .cx-docs { font-size: 0.82rem; margin: 0.5rem 0 0; }
   .cx-frame { display: block; width: 100%; height: 520px; border: none; margin-top: 0.4rem; }
   .cx-share {
     margin-top: 1.2rem; padding: 0.9rem 1rem; font-size: 0.88rem;

@@ -16,34 +16,47 @@
     v1 (legacy): [[name, line], ...]  → strudel, no title
 -->
 <style>
-  :root { --bg: #0a0a0a; --fg: #e8e8e0; --muted: #999; --border: #2a2a2a; --surface: #141414; --accent: #c8ff00; }
-  :root[data-theme="light"] { --bg: #f4f2ea; --fg: #1c1c1a; --muted: #5f5f5a; --border: #d4d1c5; --surface: #ebe8de; --accent: #4a7000; }
+  /* Same palette as the site (src/styles/global.css): logo yellow + pop colours. */
+  :root { --bg: #0d0b14; --fg: #f2efe6; --muted: #a39fb0; --border: #2e2a3d; --surface: #17141f; --accent: #FFED00; --line: #3b3550; --pop: #ff5fae; }
+  :root[data-theme="light"] { --bg: #fffbea; --fg: #141218; --muted: #5e5a66; --border: #e3dcc0; --surface: #fff5c7; --accent: #c8006e; --line: #000; }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html, body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 'Courier New', Courier, monospace; }
   body { padding: 2px; }
   h2 { font-size: 1rem; margin: 0 0 0.2rem; }
-  .mode { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.8rem; }
+  .mode { display: inline-block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.8rem;
+          background: #FFED00; color: #000; border: 2px solid #000; padding: 0 0.4rem; box-shadow: 3px 3px 0 var(--pop); }
   ol { margin: 0 0 1rem 1.4rem; padding: 0; font-size: 0.85rem; }
   ol.poem { list-style: none; margin-left: 0; font-size: 1rem; }
   li { margin: 0.2rem 0; overflow-wrap: anywhere; }
   li.current { color: var(--accent); }
   li.current code { color: var(--accent); }
-  #pixels { width: min(100%, 480px); aspect-ratio: 1; image-rendering: pixelated; cursor: pointer; margin-bottom: 0.6rem; }
-  .editor { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; margin: 0.6rem 0; }
-  .cell-grid { display: grid; grid-template-columns: repeat(4, 44px); gap: 2px; }
-  .cell-grid button { width: 44px; height: 44px; padding: 0; border: 1px solid var(--border); }
-  .palette { display: grid; grid-template-columns: repeat(4, 32px); gap: 4px; }
-  .palette button { width: 32px; height: 32px; padding: 0; border: 2px solid var(--border); }
-  .palette button.on { border-color: var(--accent); outline: 2px solid var(--accent); }
+  .px-stage { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: flex-start; }
+  #pixels { width: min(100%, 420px); aspect-ratio: 1; image-rendering: pixelated; cursor: crosshair; touch-action: none;
+            border: 2px solid var(--line); box-shadow: 4px 4px 0 var(--pop); background: #1a1a1a; }
+  .px-tools { display: grid; gap: 0.8rem; flex: 1 1 220px; max-width: 380px; }
+  .px-steps { margin: 0; padding-left: 1.2rem; font-size: 0.82rem; color: var(--muted); }
+  .px-steps li { margin: 0.15rem 0; }
+  .px-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.3rem; }
+  .palette { display: grid; grid-template-columns: repeat(4, 40px); gap: 6px; }
+  .palette button { width: 40px; height: 40px; padding: 0; border: 2px solid var(--line); box-shadow: none; }
+  .palette button:hover { transform: translate(-1px, -1px); }
+  .palette button.on { border: 3px solid #000; outline: 3px solid #fff; outline-offset: -6px; box-shadow: 3px 3px 0 var(--pop); }
+  .ink-name { font-size: 0.8rem; margin-top: 0.3rem; }
+  .cell-grid { display: grid; grid-template-columns: repeat(4, 34px); gap: 2px; touch-action: none; }
+  .cell-grid button { width: 34px; height: 34px; padding: 0; border: 1px solid #333; box-shadow: none; }
   .by { color: var(--muted); font-size: 0.8rem; }
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0.6rem 0; }
-  button { font: inherit; font-size: 0.85rem; color: var(--fg); background: var(--surface); border: 1px solid var(--border); padding: 0.35rem 0.8rem; cursor: pointer; }
-  button:hover { border-color: var(--accent); color: var(--accent); }
+  button { font: inherit; font-size: 0.85rem; font-weight: bold; color: var(--fg); background: var(--surface); border: 2px solid var(--line); padding: 0.35rem 0.8rem; cursor: pointer; box-shadow: 3px 3px 0 var(--line); }
+  button:hover { color: var(--accent); }
+  button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--line); }
+  button[type=submit] { background: #FFED00; color: #000; border-color: #000; box-shadow: 3px 3px 0 var(--pop); }
+  button[type=submit]:hover { color: #000; background: #ff5fae; }
   .status { font-size: 0.8rem; color: var(--muted); }
   label { display: block; font-size: 0.8rem; color: var(--muted); margin: 0.6rem 0; }
-  input { display: block; width: 100%; margin-top: 0.25rem; font: inherit; font-size: 0.9rem; color: var(--fg); background: var(--surface); border: 1px solid var(--border); padding: 0.4rem 0.5rem; }
-  canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--border); }
+  input { display: block; width: 100%; margin-top: 0.25rem; font: inherit; font-size: 0.9rem; color: var(--fg); background: var(--surface); border: 2px solid var(--line); padding: 0.4rem 0.5rem; }
+  input:focus { outline: none; border-color: #000; box-shadow: 3px 3px 0 #FFED00; }
+  canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 2px solid var(--line); }
   details { margin-top: 1.2rem; font-size: 0.85rem; }
   summary { cursor: pointer; }
   code { font-family: inherit; }
@@ -53,7 +66,26 @@
   <h2 id="title" hidden></h2>
   <div class="mode" id="mode"></div>
   <canvas id="hydra" width="1280" height="720" hidden></canvas>
-  <canvas id="pixels" width="240" height="240" hidden></canvas>
+  <div class="px-stage" id="px-stage" hidden>
+    <canvas id="pixels" width="240" height="240"></canvas>
+    <div class="px-tools">
+      <ol class="px-steps">
+        <li>Choisissez une couleur.</li>
+        <li>Dessinez sur une case libre de l'image (cliquez ou glissez). La case devient la vôtre.</li>
+        <li>Ajoutez-la et passez le relais.</li>
+      </ol>
+      <div>
+        <div class="px-label">Couleur</div>
+        <div class="palette" id="palette"></div>
+        <div class="ink-name" id="ink-name"></div>
+      </div>
+      <div>
+        <div class="px-label">Votre case (zoom)</div>
+        <div class="cell-grid" id="cell-grid"></div>
+      </div>
+      <div><button type="button" id="px-clear">Effacer ma case</button></div>
+    </div>
+  </div>
   <ol id="lines"></ol>
   <div class="row">
     <button type="button" id="play">▶ Jouer</button>
@@ -66,13 +98,6 @@
     <label id="code-field"><span id="line-label">Votre ligne</span>
       <input id="code" maxlength="140" autocomplete="off" spellcheck="false" required />
     </label>
-    <div id="editor" hidden>
-      <p class="status" id="editor-hint">Cliquez une case libre sur l'image, puis dessinez.</p>
-      <div class="editor">
-        <div class="cell-grid" id="cell-grid"></div>
-        <div class="palette" id="palette"></div>
-      </div>
-    </div>
     <label>Pseudo (facultatif)
       <input id="name" maxlength="20" autocomplete="off" />
     </label>
@@ -90,7 +115,9 @@
   <script>
     (() => {
       const GRID = 6;
+      // Index = the digit stored in links: never reorder, or old drawings change colour.
       const PALETTE = ['#000000', '#ffffff', '#FFED00', '#ff3c00', '#ff2079', '#00b8d4', '#6f9a4e', '#7b2ff7'];
+      const INK_NAMES = ['noir', 'blanc', 'jaune', 'orange', 'rose', 'cyan', 'vert', 'violet'];
       const CELL_RE = /^[0-5],[0-5]:[0-7]{16}$/;
       // Second line of defence (the sandbox is the first): keep lines artistic.
       const FORBIDDEN = /\b(window|document|globalThis|self|top|parent|location|localStorage|sessionStorage|indexedDB|cookie|fetch|XMLHttpRequest|WebSocket|import|eval|Function|constructor|prototype|__proto__|navigator|alert|open|postMessage)\b|=>|`/;
@@ -141,8 +168,10 @@
           seed: '2,2:0220222222220220',
           lineLabel: '',
           placeholder: '',
-          help: `<p>Une image de 6×6 cases, chaque personne en dessine une (4×4 pixels) à côté de ce qui existe déjà,
-            sans toucher aux autres. Cliquez une case libre, dessinez, passez le relais.</p>`,
+          help: `<p>Une image de 6×6 cases. Chaque personne dessine une case de 4×4 pixels, à côté de ce qui existe déjà,
+            sans toucher aux cases des autres. Choisissez une couleur, dessinez directement sur une case libre de l'image
+            (ou dans le zoom), puis ajoutez-la : le lien qui s'affiche contient l'image avec votre case.
+            Changer de case libre y déplace votre dessin.</p>`,
           check: code => CELL_RE.test(code) ? '' : 'Case invalide.',
         },
       };
@@ -218,8 +247,7 @@
         $('play').textContent = '▶ Voir';
       }
       if (mode === 'pixels') {
-        $('pixels').hidden = false;
-        $('editor').hidden = false;
+        $('px-stage').hidden = false;
         $('code-field').hidden = true;
         $('code').required = false;
         $('play').hidden = true;
@@ -228,7 +256,7 @@
 
       // --- pixel mode: one shared canvas, one 4×4 editor ------------------------
       const cellPx = 240 / (GRID * 4) | 0;
-      let selected = null, drawing = new Array(16).fill(2), ink = 2;
+      let selected = null, drawing = new Array(16).fill(0), ink = 2;
       const drawCell = (ctx, cx, cy, digits) => {
         [...digits].forEach((d, i) => {
           ctx.fillStyle = PALETTE[+d];
@@ -252,43 +280,78 @@
         }
         if (selected) {
           drawCell(ctx, selected[0], selected[1], drawing.join(''));
-          ctx.strokeStyle = '#FFED00';
-          ctx.lineWidth = 2;
-          ctx.strokeRect(selected[0] * 40 + 1, selected[1] * 40 + 1, 38, 38);
+          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = '#ff5fae';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(selected[0] * 40 + 1.5, selected[1] * 40 + 1.5, 37, 37);
+          ctx.setLineDash([]);
         }
       };
       const taken = (cx, cy) => lines.some(([, c]) => c.startsWith(`${cx},${cy}:`));
       if (mode === 'pixels') {
+        const setInk = i => {
+          ink = i;
+          [...$('palette').children].forEach((x, k) => { x.className = k === ink ? 'on' : ''; });
+          $('ink-name').textContent = 'Couleur : ' + INK_NAMES[ink];
+        };
         PALETTE.forEach((color, i) => {
           const b = document.createElement('button');
           b.type = 'button';
           b.style.background = color;
-          b.setAttribute('aria-label', 'couleur ' + (i + 1));
-          b.className = i === ink ? 'on' : '';
-          b.addEventListener('click', () => {
-            ink = i;
-            [...$('palette').children].forEach((x, k) => { x.className = k === ink ? 'on' : ''; });
-          });
+          b.title = INK_NAMES[i];
+          b.setAttribute('aria-label', 'couleur ' + INK_NAMES[i]);
+          b.addEventListener('click', () => setInk(i));
           $('palette').append(b);
         });
+        setInk(ink);
+
         const paintGrid = () => [...$('cell-grid').children].forEach((b, i) => { b.style.background = PALETTE[drawing[i]]; });
+        const paint = i => { if (drawing[i] !== ink) { drawing[i] = ink; paintGrid(); drawPixels(); } };
+        let down = false;
+        addEventListener('pointerup', () => { down = false; });
+
+        // Zoomed editor of your own cell.
         for (let i = 0; i < 16; i++) {
           const b = document.createElement('button');
           b.type = 'button';
           b.setAttribute('aria-label', 'pixel ' + (i + 1));
-          b.addEventListener('click', () => { drawing[i] = ink; paintGrid(); drawPixels(); });
+          b.addEventListener('pointerdown', e => {
+            e.preventDefault();
+            if (!selected) { status('Choisissez d’abord une case libre sur l’image.'); return; }
+            down = true; paint(i);
+          });
+          b.addEventListener('pointerenter', () => { if (down && selected) paint(i); });
           $('cell-grid').append(b);
         }
         paintGrid();
-        $('pixels').addEventListener('click', e => {
-          const r = e.currentTarget.getBoundingClientRect();
-          const cx = Math.min(GRID - 1, Math.floor((e.clientX - r.left) / r.width * GRID));
-          const cy = Math.min(GRID - 1, Math.floor((e.clientY - r.top) / r.height * GRID));
-          if (taken(cx, cy)) { status('Cette case est déjà dessinée : choisissez-en une libre.'); return; }
-          selected = [cx, cy];
-          status('');
+
+        // Paint straight on the shared image: the first touch on a free cell claims it.
+        const at = e => {
+          const r = $('pixels').getBoundingClientRect();
+          const px = Math.min(GRID * 4 - 1, Math.max(0, Math.floor((e.clientX - r.left) / r.width * GRID * 4)));
+          const py = Math.min(GRID * 4 - 1, Math.max(0, Math.floor((e.clientY - r.top) / r.height * GRID * 4)));
+          return { cx: px >> 2, cy: py >> 2, i: (py % 4) * 4 + (px % 4) };
+        };
+        const touch = (e, first) => {
+          const { cx, cy, i } = at(e);
+          const mine = selected && selected[0] === cx && selected[1] === cy;
+          if (!mine) {
+            if (!first) return;               // dragging out of your cell does nothing
+            if (taken(cx, cy)) { status('Cette case est déjà dessinée : choisissez-en une libre.'); return; }
+            selected = [cx, cy];              // claim (or move your drawing to) this cell
+            status('Votre case : ' + (cx + 1) + '×' + (cy + 1));
+          }
+          paint(i);
           drawPixels();
+        };
+        $('pixels').addEventListener('pointerdown', e => {
+          e.preventDefault();
+          $('pixels').setPointerCapture(e.pointerId);
+          down = true;
+          touch(e, true);
         });
+        $('pixels').addEventListener('pointermove', e => { if (down) touch(e, false); });
+        $('px-clear').addEventListener('click', () => { drawing.fill(0); paintGrid(); drawPixels(); });
       }
 
       const render = () => {
@@ -390,7 +453,7 @@
 
       const pending = () => {
         if (mode === 'pixels') {
-          if (!selected) { status('Choisissez d’abord une case libre sur l’image.'); return null; }
+          if (!selected) { status('Dessinez d’abord sur une case libre de l’image.'); return null; }
           return [$('name').value.trim().slice(0, 20), `${selected[0]},${selected[1]}:${drawing.join('')}`];
         }
         const raw = $('code').value;
@@ -411,7 +474,13 @@
         if (mode !== 'texte' && mode !== 'pixels' && !(await run([...lines, line]))) return;
         lines = [...lines, line];
         $('code').value = '';
-        selected = null;
+        if (mode === 'pixels') {
+          // One cell per person and per link: the editor closes once yours is in.
+          selected = null;
+          $('px-stage').querySelector('.px-tools').hidden = true;
+          $('form').hidden = true;
+          status('Votre case est dans l’image. Passez le lien à la personne suivante !');
+        }
         render();
         toParent({ type: 'hash', value: encode({ v: 2, m: mode, t: title, l: lines }) });
       });

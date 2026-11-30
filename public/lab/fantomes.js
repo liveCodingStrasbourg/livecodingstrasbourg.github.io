@@ -178,6 +178,11 @@ $('gh-new-room').addEventListener('click', () => {
   location.reload();
 });
 
+// The button is disabled in the HTML until this module (and Trystero) has loaded:
+// an early click used to do nothing.
+$('gh-enter').textContent = $('gh-enter').dataset.label || 'Entrer';
+$('gh-enter').disabled = false;
+
 $('gh-enter').addEventListener('click', e => {
   e.currentTarget.hidden = true;
   audio = new AudioContext();

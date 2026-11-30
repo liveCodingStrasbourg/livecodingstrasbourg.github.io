@@ -18,8 +18,13 @@ const open = all.filter(isOpenCall);
 const series = Object.entries(SERIES)
   .map(([key, info]) => ({ key, info, items: all.filter(p => p.data.series === key && !isOpenCall(p)).sort(bySeriesOrder) }))
   .filter(s => s.items.length > 0);
+const playable = all.filter(p => p.data.interactive && !isOpenCall(p))
+  .map(p => ({ p, play: p.data.links.find(l => l.url.startsWith('/lab/'))?.url }))
+  .filter(x => x.play)
+  .sort((a, b) => a.p.data.title.localeCompare(b.p.data.title));
+const labUrl = (url: string) => (lang === 'en' ? '/en' : '') + url;
 const others = all
-  .filter(p => !isOpenCall(p) && !(p.data.series && SERIES[p.data.series]))
+  .filter(p => !isOpenCall(p) && !p.data.interactive && !(p.data.series && SERIES[p.data.series]))
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
 
 const deadlineStr = (d: Date) => d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -38,6 +43,30 @@ const deadlineStr = (d: Date) => d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 
       <span class="project-more">{lang === 'fr' ? 'Lire l’appel et participer →' : 'Read the call and take part →'}</span>
     </a>
   ))}
+
+  {playable.length > 0 && (
+    <section class="project-play">
+      <div class="project-series__head">
+        <div class="project-series__label project-play__label">{lang === 'fr' ? 'En direct' : 'Live'}</div>
+        <h2>{lang === 'fr' ? 'À essayer ici, maintenant' : 'Try it here, now'}</h2>
+        <p>{lang === 'fr'
+          ? 'Des œuvres qui se jouent sur ce site, dans votre navigateur, seul·e ou avec les autres visiteurs.'
+          : 'Works played right on this site, in your browser, alone or with the other visitors.'}</p>
+      </div>
+      <div class="project-play__items">
+        {playable.map(({ p, play }, i) => (
+          <div class="project-play__item" style={`--pop:var(--pop-${[3, 5, 2, 6][i % 4]})`} id={p.id}>
+            <div class="card__title">{projectTitle(p, lang)}</div>
+            <p>{short(desc(p), 150)}</p>
+            <div class="project-play__actions">
+              <a href={labUrl(play!)} class="project-play__go">▶ {lang === 'fr' ? 'Jouer' : 'Play'}</a>
+              <a href={projectPath(p.id, lang)} class="project-play__more">{lang === 'fr' ? 'En savoir plus' : 'More'}</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
 
   {series.map(({ key, info, items }) => (
     <section class="project-series" id={key}>

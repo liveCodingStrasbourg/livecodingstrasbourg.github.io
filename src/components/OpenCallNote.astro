@@ -1,0 +1,18 @@
+---
+// Home page: a one-line, discreet pointer to open calls (projects with a
+// deadline not yet passed). Renders nothing when there are none.
+import { getCollection } from 'astro:content';
+import { isOpenCall, projectPath, projectTitle } from '../lib/projects';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const open = (await getCollection('projects')).filter(isOpenCall);
+const date = (d: Date) => d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+---
+{open.map(p => (
+  <a href={projectPath(p.id, lang)} class="open-call-note">
+    <span class="open-call-note__tag">{lang === 'fr' ? 'Appel à participation' : 'Open call'}</span>
+    <span>{projectTitle(p, lang)}</span>
+    <span class="open-call-note__date">{lang === 'fr' ? `jusqu'au ${date(p.data.deadline!)}` : `until ${date(p.data.deadline!)}`} →</span>
+  </a>
+))}

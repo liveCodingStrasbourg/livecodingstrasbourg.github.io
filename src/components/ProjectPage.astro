@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import ArtistName from './ArtistName.astro';
 import { getCollection } from 'astro:content';
+import { detailParagraphs } from '../lib/events';
 import { SERIES, bySeriesOrder, isOpenCall, projectPath, projectTitle, youtubeEmbed } from '../lib/projects';
 
 interface Props { project: any; lang: 'fr' | 'en' }
@@ -15,6 +16,7 @@ const desc = (!fr && data.description_en) ? data.description_en : data.descripti
 const rules: string[] = (!fr && data.rules_en.length) ? data.rules_en : data.rules;
 const open = isOpenCall(project);
 const deadline = data.deadline?.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const tech: string | undefined = (!fr && data.tech_en) ? data.tech_en : data.tech;
 const videos = data.links.map((l: { url: string }) => youtubeEmbed(l.url)).filter(Boolean) as string[];
 
 const series = data.series ? SERIES[data.series] : undefined;
@@ -70,6 +72,21 @@ const shareDesc = desc.length > 160 ? desc.slice(0, 157).replace(/\s+\S*$/, '') 
       <iframe src={src} title={title} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
   ))}
+
+  {tech && (
+    <section class="project-tech" id="technique">
+      <h2>{fr ? 'Comment ça marche, techniquement' : 'How it works, technically'}</h2>
+      {detailParagraphs(tech).map(parts => {
+        const head = parts.length === 1 && !parts[0].url && !parts[0].code && parts[0].text.startsWith('### ');
+        if (head) return <h3>{parts[0].text.slice(4)}</h3>;
+        return (
+          <p>{parts.map(part => part.url
+            ? <a href={part.url} target={part.url.startsWith('/') ? undefined : '_blank'} rel={part.url.startsWith('/') ? undefined : 'noopener noreferrer'}>{part.text}</a>
+            : part.code ? <code>{part.text}</code> : part.text)}</p>
+        );
+      })}
+    </section>
+  )}
 
   {siblings.length > 1 && (
     <>

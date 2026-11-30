@@ -4,6 +4,7 @@ import GeneratedCover from '../components/GeneratedCover.astro';
 import EventCover from '../components/EventCover.astro';
 import ToplapLogo from '../components/ToplapLogo.astro';
 import FriseHeading from '../components/FriseHeading.astro';
+import OpenCallNote from '../components/OpenCallNote.astro';
 import { getLangFromUrl, useTranslations } from '../i18n';
 import { getCollection } from 'astro:content';
 import { isUpcoming } from '../lib/events';
@@ -55,6 +56,8 @@ function eventDate(ev: (typeof upcoming)[number]) {
       </div>
     </a>
   )}
+
+  <OpenCallNote lang="fr" />
 
   <FriseHeading label={lang === 'fr' ? 'Qui sommes-nous ?' : 'Who we are'} />
   <p style="line-height:1.7">

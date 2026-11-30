@@ -1853,3 +1853,66 @@ a.tag--link:hover { color: #000; border-color: #000; transform: translate(-1px, 
 .project-page__people li { border: 2px solid var(--line); padding: 0.15rem 0.6rem; font-size: 0.88rem; }
 .project-series__nav { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .project-series__current { background: var(--toplap-yellow); color: #000; border-color: #000; font-weight: bold; }
+
+/* ── Projects: interactive works, played on the site ── */
+.project-play { margin-bottom: 1.8rem; }
+.project-play__label { background: var(--pop-3); }
+.project-play__items { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.9rem; }
+.project-play__item {
+  padding: 0.8rem 0.9rem;
+  background: var(--pop);
+  color: #000;
+  border: 2px solid #000;
+  box-shadow: var(--px) var(--px) 0 var(--shadow-ink);
+  display: flex;
+  flex-direction: column;
+}
+.project-play__item .card__title { font-size: 1.05rem; margin-bottom: 0.2rem; color: #000; }
+.project-play__item p { font-size: 0.8rem; margin: 0 0 0.7rem; flex: 1; line-height: 1.4; }
+.project-play__actions { display: flex; align-items: center; gap: 0.9rem; }
+.project-play__go {
+  background: #000; color: var(--toplap-yellow); text-decoration: none; font-weight: bold;
+  padding: 0.3rem 0.9rem; border: 2px solid #000; box-shadow: 3px 3px 0 #fff;
+}
+.project-play__go:hover { color: #000; background: var(--toplap-yellow); }
+.project-play__more { color: #000; font-size: 0.8rem; text-decoration-color: #000; }
+.project-play__more:hover { color: #000; }
+
+/* ── Home: discreet open-call line ── */
+.open-call-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.7rem;
+  margin: -0.8rem 0 1.8rem;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.82rem;
+  color: var(--fg);
+  text-decoration: none;
+  border: 2px dashed var(--line);
+}
+.open-call-note:hover { color: var(--fg); border-style: solid; box-shadow: 3px 3px 0 var(--pop-2); }
+.open-call-note__tag {
+  font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em;
+  background: var(--pop-2); color: #000; padding: 0 0.35rem; border: 1px solid #000;
+}
+.open-call-note__date { color: var(--muted); }
+
+/* ── Project page: "how it works, technically" ── */
+.project-tech {
+  margin-top: 2rem;
+  padding: 1rem 1.2rem 0.4rem;
+  border: 2px solid var(--line);
+  box-shadow: var(--px) var(--px) 0 var(--pop-3);
+  max-width: 85ch;
+}
+.project-tech h2 { font-size: 1.1rem; margin-bottom: 0.8rem; }
+.project-tech h3 {
+  display: inline-block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em;
+  margin: 0.8rem 0 0.4rem; padding: 0 0.4rem; background: var(--pop-3); color: #000; border: 2px solid #000;
+}
+.project-tech p { font-size: 0.88rem; line-height: 1.65; }
+.project-tech code, .event-details code {
+  font-family: var(--font-mono); font-size: 0.92em; padding: 0 0.25em;
+  background: color-mix(in srgb, var(--toplap-yellow) 30%, transparent);
+}

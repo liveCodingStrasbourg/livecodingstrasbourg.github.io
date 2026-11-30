@@ -68,7 +68,7 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
       {detailParagraphs(details).map(parts => (
         <p>{parts.map(part => part.url
           ? <a href={part.url} target={part.url.startsWith('/') ? undefined : '_blank'} rel={part.url.startsWith('/') ? undefined : 'noopener noreferrer'}>{part.text}</a>
-          : part.text)}</p>
+          : part.code ? <code>{part.text}</code> : part.text)}</p>
       ))}
     </div>
   )}

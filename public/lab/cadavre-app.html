@@ -181,7 +181,8 @@
       if (new URLSearchParams(location.search).get('theme') === 'light') document.documentElement.dataset.theme = 'light';
 
       const toParent = msg => parent.postMessage(msg, '*');
-      const reportHeight = () => toParent({ type: 'height', value: document.documentElement.scrollHeight });
+      // Body height, not scrollHeight: scrollHeight never drops below the iframe's own height, so the frame could only grow.
+      const reportHeight = () => toParent({ type: 'height', value: Math.ceil(document.body.getBoundingClientRect().height) + 8 });
       new ResizeObserver(reportHeight).observe(document.body);
 
       const encode = obj => {
@@ -359,7 +360,7 @@
         $('lines').replaceChildren(...lines.map(([name, code]) => {
           const li = document.createElement('li');
           const c = document.createElement(mode === 'texte' ? 'span' : 'code');
-          c.textContent = mode === 'pixels' ? 'case ' + code.split(':')[0].replace(',', '×') : code;
+          c.textContent = mode === 'pixels' ? 'case ' + code.split(':')[0].split(',').map(n => +n + 1).join('×') : code;
           li.append(c);
           if (name) {
             const s = document.createElement('span');

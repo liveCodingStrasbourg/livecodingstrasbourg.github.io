@@ -1,0 +1,212 @@
+---
+// /lab/cadavre and /en/lab/cadavre. The player itself (public/lab/cadavre-app.html) is in French.
+import Base from '../layouts/Base.astro';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const base = lang === 'en' ? '/en' : '';
+const TEXT = {
+  fr: {
+    title: 'Cadavre exquis codé', projects: 'Projets',
+    desc: 'Un morceau, une image, un poème ou un dessin en pixels qui grandit de main en main, par simples liens.',
+    intro1: "Une œuvre qui n'existe que dans les liens qu'on se passe : un morceau", intro2: 'une image',
+    intro3: 'un poème ou un dessin en pixels. Pas de compte, pas de serveur : chaque lien est une version, personne ne peut effacer la vôtre.',
+    playerNote: '',
+    s1: "Ouvrez le lien qu'on vous a passé, ou commencez un cadavre ci-dessous.",
+    s2: 'Écoutez ou regardez, puis ajoutez votre part : une ligne, un vers, une case.',
+    s3: "Passez le nouveau lien à quelqu'un d'autre. Et ainsi de suite.",
+    current: 'Le cadavre en cours', example: 'Un exemple pour commencer (son)', received: 'Le cadavre qu’on vous a passé',
+    player: 'Lecteur du cadavre exquis', done: "C'est dans l'œuvre !", send: 'Envoyez ce lien à la prochaine personne :',
+    copy: 'Copier le lien', copied: 'Copié ✓', qr: 'QR code du lien',
+    start: 'Commencer un nouveau cadavre', titleField: 'Titre (facultatif, ex. « Atelier 8 bit — 4 nov. »)',
+    m1: 'Son', m1d: 'Chacun·e ajoute une ligne de Strudel, tout joue ensemble.',
+    m2: 'Image', m2d: 'Une chaîne Hydra : chacun·e ajoute une transformation.',
+    m3: 'Texte', m3d: 'Un poème à plusieurs, vers après vers, lu à voix haute.',
+    m4: 'Pixels', m4d: 'Une image de 6×6 cases, chacun·e en dessine une.',
+    hint: "Pour un atelier : commencez un cadavre avec le nom de la séance, faites tourner le lien entre participant·es, et gardez le dernier lien comme archive (à mettre sur la page de l'évènement).",
+  },
+  en: {
+    title: 'Coded exquisite corpse', projects: 'Projects',
+    desc: 'A piece of music, an image, a poem or a pixel drawing that grows from hand to hand, as plain links.',
+    intro1: 'A work that only exists in the links people pass on: a piece of music', intro2: 'an image',
+    intro3: 'a poem or a pixel drawing. No account, no server: every link is its own version, nobody can erase yours.',
+    playerNote: '(The player is in French: ▶ Jouer = play, Ajouter et passer le relais = add and pass it on.)',
+    s1: 'Open the link someone passed you, or start a new one below.',
+    s2: 'Listen or look, then add your part: a line, a verse, a cell.',
+    s3: 'Pass the new link on to someone else. And so on.',
+    current: 'The current piece', example: 'An example to start with (sound)', received: 'The piece you were passed',
+    player: 'Exquisite corpse player', done: "It's in the piece!", send: 'Send this link to the next person:',
+    copy: 'Copy link', copied: 'Copied ✓', qr: 'QR code of the link',
+    start: 'Start a new one', titleField: 'Title (optional, e.g. "8 bit workshop — 4 Nov")',
+    m1: 'Sound', m1d: 'Everyone adds a line of Strudel, it all plays together.',
+    m2: 'Image', m2d: 'A Hydra chain: everyone adds a transformation.',
+    m3: 'Text', m3d: 'A poem written together, verse after verse, read aloud.',
+    m4: 'Pixels', m4d: 'A 6×6 image, everyone draws one cell.',
+    hint: "For a workshop: start one named after the session, pass the link around the participants, and keep the last link as the session's archive (put it on the event page).",
+  },
+};
+const t = TEXT[lang];
+---
+<Base title={t.title} description={t.desc}>
+  <p style="font-size:0.82rem;margin-bottom:1.2rem">
+    <a href={`${base}/projects`}>← {t.projects}</a> · <a href={`${base}/projects/cadavre-exquis-code/`}>{t.title}</a>
+  </p>
+
+  <div class="page-header">
+    <h1>{t.title}</h1>
+    <p style="color:var(--muted);max-width:70ch">
+      {t.intro1} (<a href="https://strudel.cc" target="_blank" rel="noopener noreferrer">Strudel</a>), {t.intro2}
+      (<a href="https://hydra.ojack.xyz" target="_blank" rel="noopener noreferrer">Hydra</a>), {t.intro3}
+      {t.playerNote && <em>{t.playerNote}</em>}
+    </p>
+  </div>
+
+  <ol class="cx-steps">
+    <li><b>1</b><span>{t.s1}</span></li>
+    <li><b>2</b><span>{t.s2}</span></li>
+    <li><b>3</b><span>{t.s3}</span></li>
+  </ol>
+
+  <div class="section-label" id="cx-frame-label" data-example={t.example} data-received={t.received}>{t.current}</div>
+  <!-- The player runs sandboxed (opaque origin): code from a shared link cannot touch this page. -->
+  <iframe
+    id="cx-frame"
+    class="cx-frame"
+    title={t.player}
+    sandbox="allow-scripts allow-forms"
+    allow="autoplay"
+  ></iframe>
+
+  <div class="cx-share" id="cx-share" hidden>
+    <p><b>{t.done}</b> {t.send}</p>
+    <div class="cx-share__row">
+      <input id="cx-link" readonly />
+      <button type="button" id="cx-copy" data-copied={t.copied}>{t.copy}</button>
+    </div>
+    <div class="cx-qr" id="cx-qr" aria-label={t.qr}></div>
+  </div>
+
+  <section class="cx-new" id="cx-new">
+    <div class="section-label">{t.start}</div>
+    <form id="cx-new-form">
+      <label class="cx-new__title">{t.titleField}
+        <input id="cx-new-title" maxlength="60" />
+      </label>
+      <div class="cx-modes">
+        <button type="submit" name="mode" value="strudel" class="cx-mode" style="--pop:var(--pop-1)"><b>♪ {t.m1}</b><span>{t.m1d}</span></button>
+        <button type="submit" name="mode" value="hydra" class="cx-mode" style="--pop:var(--pop-3)"><b>◐ {t.m2}</b><span>{t.m2d}</span></button>
+        <button type="submit" name="mode" value="texte" class="cx-mode" style="--pop:var(--pop-2)"><b>¶ {t.m3}</b><span>{t.m3d}</span></button>
+        <button type="submit" name="mode" value="pixels" class="cx-mode" style="--pop:var(--pop-5)"><b>▦ {t.m4}</b><span>{t.m4d}</span></button>
+      </div>
+      <p class="cx-new__hint">{t.hint}</p>
+    </form>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const frame = document.getElementById('cx-frame');
+      const theme = () => document.documentElement.dataset.theme
+        ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      const hash = /^#p=[A-Za-z0-9_-]+$/.test(location.hash) ? location.hash : '';
+      frame.src = `/lab/cadavre-app.html?theme=${theme()}${hash}`;
+      const label = document.getElementById('cx-frame-label');
+      label.textContent = hash ? label.dataset.received : label.dataset.example;
+
+      // Seeds must match MODES[...].seed in public/lab/cadavre-app.html.
+      const SEEDS = {
+        strudel: 's("bd*2 [~ sd] bd sd")',
+        hydra: 'osc(20, 0.1, 0.8)',
+        texte: 'Au début il y avait un oscillateur,',
+        pixels: '2,2:0220222222220220',
+      };
+      const encode = obj => {
+        const bytes = new TextEncoder().encode(JSON.stringify(obj));
+        let bin = '';
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      };
+      document.getElementById('cx-new-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const m = e.submitter?.value;
+        if (!SEEDS[m]) return;
+        const t = document.getElementById('cx-new-title').value.trim().slice(0, 60);
+        location.hash = 'p=' + encode({ v: 2, m, t, l: [['', SEEDS[m]]] });
+        location.reload();
+      });
+
+      addEventListener('message', e => {
+        if (e.source !== frame.contentWindow || typeof e.data !== 'object' || !e.data) return;
+        const { type, value } = e.data;
+        if (type === 'height' && Number.isFinite(value)) {
+          frame.style.height = Math.min(Math.max(value, 200), 4000) + 'px';
+        }
+        if (type === 'hash' && typeof value === 'string' && /^[A-Za-z0-9_-]{1,6000}$/.test(value)) {
+          history.replaceState(null, '', '#p=' + value);
+          document.getElementById('cx-link').value = location.href;
+          document.getElementById('cx-share').hidden = false;
+          import('https://esm.run/qrcode-generator@2.0.4').then(({ default: qrcode }) => {
+            const qr = qrcode(0, 'L');
+            qr.addData(location.href);
+            qr.make();
+            document.getElementById('cx-qr').innerHTML = qr.createSvgTag({ cellSize: 3, margin: 2, scalable: true });
+          }).catch(() => {});
+        }
+      });
+
+      document.getElementById('cx-copy').addEventListener('click', async e => {
+        const link = document.getElementById('cx-link');
+        try {
+          await navigator.clipboard.writeText(link.value);
+          e.currentTarget.textContent = e.currentTarget.dataset.copied;
+        } catch {
+          link.select();
+        }
+      });
+    })();
+  </script>
+</Base>
+
+<style>
+  .cx-steps {
+    list-style: none; padding: 0; margin: 0 0 1.6rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.7rem;
+  }
+  .cx-steps li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.85rem; line-height: 1.45; }
+  .cx-steps b {
+    flex: 0 0 auto; width: 1.8rem; height: 1.8rem; display: grid; place-items: center;
+    background: var(--toplap-yellow); color: #000; border: 2px solid #000; box-shadow: 3px 3px 0 var(--pop-2);
+  }
+  .cx-frame { display: block; width: 100%; height: 520px; border: none; margin-top: 0.4rem; }
+  .cx-share {
+    margin-top: 1.2rem; padding: 0.9rem 1rem; font-size: 0.88rem;
+    border: 2px solid #000; box-shadow: 4px 4px 0 var(--pop-2);
+    background: color-mix(in srgb, var(--toplap-yellow) 22%, var(--bg));
+  }
+  .cx-share__row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .cx-share input {
+    flex: 1 1 260px; font: inherit; color: var(--fg); background: var(--surface);
+    border: 2px solid var(--line); padding: 0.4rem 0.5rem;
+  }
+  .cx-share button, .cx-mode {
+    font: inherit; cursor: pointer; color: #000; border: 2px solid #000;
+  }
+  .cx-share button { font-weight: bold; background: var(--toplap-yellow); padding: 0.35rem 0.9rem; box-shadow: 3px 3px 0 var(--line); }
+  .cx-qr { margin-top: 0.8rem; max-width: 180px; background: #fff; border: 2px solid #000; }
+  .cx-qr :global(svg) { display: block; width: 100%; height: auto; }
+  .cx-new { margin-top: 2.4rem; }
+  .cx-new__title { display: block; color: var(--muted); font-size: 0.82rem; margin: 0.4rem 0 0.8rem; max-width: 420px; }
+  .cx-new__title input {
+    display: block; width: 100%; margin-top: 0.25rem; font: inherit; color: var(--fg);
+    background: var(--surface); border: 2px solid var(--line); padding: 0.4rem 0.5rem;
+  }
+  .cx-modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.8rem; }
+  .cx-mode {
+    text-align: left; padding: 0.7rem 0.8rem; background: var(--pop); box-shadow: 4px 4px 0 var(--line);
+    display: grid; gap: 0.3rem;
+  }
+  .cx-mode b { font-size: 1rem; }
+  .cx-mode span { font-size: 0.78rem; line-height: 1.35; }
+  .cx-mode:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--line); }
+  .cx-mode:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--line); }
+  .cx-new__hint { color: var(--muted); font-size: 0.8rem; margin-top: 0.9rem; max-width: 75ch; }
+</style>

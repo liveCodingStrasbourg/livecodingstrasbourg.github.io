@@ -83,6 +83,13 @@ const projects = defineCollection({
     series: z.string().optional(),
     order: z.number().optional(),
     cover_image: z.string().optional(),
+    // Something to use right here on the site (its first link under /lab/ is
+    // the "play" button): shown in its own block near the top of Projects.
+    interactive: z.boolean().default(false),
+    // "How it works, technically": paragraphs (blank lines), "### " subtitles,
+    // [label](url) links and `code`. Shown on the project's own page.
+    tech: z.string().optional(),
+    tech_en: z.string().optional(),
     // Open call: shown first with its deadline until that day has passed.
     deadline: z.date().optional(),
     rules: z.array(z.string()).default([]),

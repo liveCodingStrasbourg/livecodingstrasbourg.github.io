@@ -11,7 +11,7 @@ const TEXT = {
     desc: 'Un morceau, une image, un poème ou un dessin en pixels qui grandit de main en main, par simples liens.',
     intro1: "Une œuvre qui n'existe que dans les liens qu'on se passe : un morceau", intro2: 'une image',
     intro3: 'un poème ou un dessin en pixels. Pas de compte, pas de serveur : chaque lien est une version, personne ne peut effacer la vôtre.',
-    playerNote: '',
+    playerNote: '', tech: 'Comment ça marche, techniquement →',
     s1: "Ouvrez le lien qu'on vous a passé, ou commencez un cadavre ci-dessous.",
     s2: 'Écoutez ou regardez, puis ajoutez votre part : une ligne, un vers, une case.',
     s3: "Passez le nouveau lien à quelqu'un d'autre. Et ainsi de suite.",
@@ -30,6 +30,7 @@ const TEXT = {
     desc: 'A piece of music, an image, a poem or a pixel drawing that grows from hand to hand, as plain links.',
     intro1: 'A work that only exists in the links people pass on: a piece of music', intro2: 'an image',
     intro3: 'a poem or a pixel drawing. No account, no server: every link is its own version, nobody can erase yours.',
+    tech: 'How it works, technically →',
     playerNote: '(The player is in French: ▶ Jouer = play, Ajouter et passer le relais = add and pass it on.)',
     s1: 'Open the link someone passed you, or start a new one below.',
     s2: 'Listen or look, then add your part: a line, a verse, a cell.',
@@ -58,6 +59,7 @@ const t = TEXT[lang];
       {t.intro1} (<a href="https://strudel.cc" target="_blank" rel="noopener noreferrer">Strudel</a>), {t.intro2}
       (<a href="https://hydra.ojack.xyz" target="_blank" rel="noopener noreferrer">Hydra</a>), {t.intro3}
       {t.playerNote && <em>{t.playerNote}</em>}
+      <br /><a href={`${base}/projects/cadavre-exquis-code/#technique`}>{t.tech}</a>
     </p>
   </div>
 

@@ -12,6 +12,8 @@
 
   Link payload (#p=base64url(JSON)):
     v2: {v: 2, m: 'strudel' | 'hydra' | 'texte' | 'pixels', t: 'title', l: [[name, line], ...]}
+        l may be empty: a new cadavre has no lines until its first person adds one.
+        (Older links start with a built-in example line; they keep it.)
     pixels line: 'col,row:' + 16 palette digits (one 4×4 cell of a 6×6 image)
     v1 (legacy): [[name, line], ...]  → strudel, no title
 -->
@@ -30,6 +32,7 @@
   ol.poem { list-style: none; margin-left: 0; font-size: 1rem; }
   li { margin: 0.2rem 0; overflow-wrap: anywhere; }
   li.current { color: var(--accent); }
+  li.empty { list-style: none; margin-left: -1.4rem; color: var(--muted); font-style: italic; }
   li.current code { color: var(--accent); }
   .px-stage { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: flex-start; }
   #pixels { width: min(100%, 420px); aspect-ratio: 1; image-rendering: pixelated; cursor: crosshair; touch-action: none;
@@ -102,7 +105,8 @@
       <input id="name" maxlength="20" autocomplete="off" />
     </label>
     <div class="row">
-      <button type="button" id="try">Essayer avec ma ligne</button>
+      <button type="button" id="try">Essayer ma ligne seule</button>
+      <button type="button" id="try-all" hidden>Essayer avec le morceau</button>
       <button type="submit">Ajouter et passer le relais</button>
     </div>
   </form>
@@ -141,6 +145,8 @@
           label: 'Image · Hydra',
           seed: 'osc(20, 0.1, 0.8)',
           lineLabel: 'Votre transformation (commence par un point)',
+          firstLabel: 'La source de l’image (la première ligne)',
+          firstPlaceholder: 'osc(20, 0.1, 0.8)',
           placeholder: '.kaleid(4)',
           help: `<p>La première ligne est la source ; chaque personne ajoute une transformation à la chaîne,
             qui commence par un point. L'image finale est la somme de tous les gestes.</p>
@@ -151,8 +157,11 @@
               <li><code>.color(1, 0.4, 0.8)</code> — teinter</li>
               <li><code>.diff(shape(4).repeat(3,3))</code> — mélanger une forme</li>
             </ul>`,
-          check: code => !/^\.[a-zA-Z]\w*\(.*\)$/.test(code) ? 'Une transformation commence par un point, ex. .kaleid(4)'
-            : FORBIDDEN.test(code) ? 'Cette ligne contient un mot réservé : restez dans l’image.' : '',
+          check: (code, first) => first
+            ? (!/^[a-zA-Z]\w*\(.*\)$/.test(code) ? 'La première ligne est une source, ex. osc(20, 0.1, 0.8)'
+              : FORBIDDEN.test(code) ? 'Cette ligne contient un mot réservé : restez dans l’image.' : '')
+            : (!/^\.[a-zA-Z]\w*\(.*\)$/.test(code) ? 'Une transformation commence par un point, ex. .kaleid(4)'
+              : FORBIDDEN.test(code) ? 'Cette ligne contient un mot réservé : restez dans l’image.' : ''),
         },
         texte: {
           label: 'Texte',
@@ -197,15 +206,16 @@
       };
 
       const clean = s => s.trim().replace(/[;,\s]+$/, '');
-      const checkLine = (mode, code, isSeed = false) => {
+      // `first`: the line opens the piece (for Hydra, that's the source).
+      const checkLine = (mode, code, first = false) => {
         if (!code) return 'Ligne vide.';
         if (code.length > 140) return 'Ligne trop longue (140 caractères max).';
-        if (isSeed && mode !== 'texte' && mode !== 'pixels') return FORBIDDEN.test(code) ? 'Source refusée.' : '';
-        return MODES[mode].check(code);
+        if (first && mode !== 'texte' && mode !== 'pixels' && mode !== 'hydra') return FORBIDDEN.test(code) ? 'Ligne refusée.' : '';
+        return MODES[mode].check(code, first);
       };
 
       // --- read the link ---------------------------------------------------
-      let mode = 'strudel', title = '', lines = [['', MODES.strudel.seed]];
+      let mode = 'strudel', title = '', lines = [];
       try {
         const m = location.hash.match(/^#p=([A-Za-z0-9_-]+)$/);
         if (m) {
@@ -222,7 +232,6 @@
               const taken = new Set();
               lines = lines.filter(([, c]) => { const k = c.split(':')[0]; if (taken.has(k)) return false; taken.add(k); return true; });
             }
-            if (!lines.length) lines = [['', MODES[mode].seed]];
           }
         }
       } catch {
@@ -234,10 +243,20 @@
       const STEP_MS = { strudel: 8000, hydra: 4000, texte: 3000, pixels: 500 }[mode];
       $('mode').textContent = M.label;
       if (title) { $('title').textContent = title; $('title').hidden = false; }
-      $('line-label').textContent = M.lineLabel;
-      $('code').placeholder = M.placeholder;
+      const setLabels = () => {
+        const first = lines.length === 0;
+        $('line-label').textContent = first && M.firstLabel ? M.firstLabel : M.lineLabel;
+        $('code').placeholder = first && M.firstPlaceholder ? M.firstPlaceholder : M.placeholder;
+        // "with the piece" only makes sense once there is a piece; for Hydra, a
+        // transformation can't play alone, so only the combined try is offered.
+        $('try-all').hidden = first || mode === 'texte' || mode === 'pixels';
+        if (mode === 'hydra') $('try').hidden = !first;
+      };
+      setLabels();
       $('help').innerHTML = M.help;
       if (mode === 'pixels') $('try').hidden = true;
+      // The seed is only an example now: shown greyed in the input, not part of the piece.
+      if (!$('code').placeholder) $('code').placeholder = M.seed;
       if (mode === 'texte') {
         $('lines').className = 'poem';
         $('play').textContent = '🔊 Lire';
@@ -357,6 +376,22 @@
 
       const render = () => {
         if (mode === 'pixels') drawPixels();
+        if (!lines.length) {
+          const li = document.createElement('li');
+          li.className = 'empty';
+          li.textContent = mode === 'pixels'
+            ? 'Image vide : votre case sera la première.'
+            : 'Pas encore de ligne : la vôtre sera la première.';
+          $('lines').replaceChildren(li);
+          $('replay').hidden = true;
+          if (mode !== 'pixels') { $('play').hidden = true; $('stop').hidden = mode === 'texte'; }
+          setLabels();
+          reportHeight();
+          return;
+        }
+        $('replay').hidden = false;
+        if (mode !== 'pixels') { $('play').hidden = false; $('stop').hidden = false; }
+        setLabels();
         $('lines').replaceChildren(...lines.map(([name, code]) => {
           const li = document.createElement('li');
           const c = document.createElement(mode === 'texte' ? 'span' : 'code');
@@ -459,14 +494,17 @@
         }
         const raw = $('code').value;
         const code = mode === 'texte' ? raw.trim() : clean(raw);
-        const err = checkLine(mode, code);
+        const err = checkLine(mode, code, lines.length === 0);
         if (err) { status(err); return null; }
         return [$('name').value.trim().slice(0, 20), code];
       };
 
       $('play').addEventListener('click', () => { stopReplay(); run(lines); });
       $('stop').addEventListener('click', () => { stopReplay(); stops[mode](); status('■ arrêté'); });
-      $('try').addEventListener('click', () => { const l = pending(); if (l && mode !== 'pixels') { stopReplay(); run([...lines, l]); } });
+      // Try your line on its own (or, for a first Hydra line, the source alone)…
+      $('try').addEventListener('click', () => { const l = pending(); if (l && mode !== 'pixels') { stopReplay(); run([l]); } });
+      // …or inside the piece as it is.
+      $('try-all').addEventListener('click', () => { const l = pending(); if (l && mode !== 'pixels') { stopReplay(); run([...lines, l]); } });
       $('form').addEventListener('submit', async e => {
         e.preventDefault();
         const line = pending();

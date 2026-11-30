@@ -15,7 +15,7 @@ const TEXT = {
     s1: "Ouvrez le lien qu'on vous a passé, ou commencez un cadavre ci-dessous.",
     s2: 'Écoutez ou regardez, puis ajoutez votre part : une ligne, un vers, une case.',
     s3: "Passez le nouveau lien à quelqu'un d'autre. Et ainsi de suite.",
-    current: 'Le cadavre en cours', example: 'Un exemple pour commencer (son)', received: 'Le cadavre qu’on vous a passé',
+    current: 'Le cadavre en cours', example: 'Un nouveau cadavre (son) : écrivez la première ligne', received: 'Le cadavre qu’on vous a passé',
     player: 'Lecteur du cadavre exquis', done: "C'est dans l'œuvre !", send: 'Envoyez ce lien à la prochaine personne :',
     copy: 'Copier le lien', copied: 'Copié ✓', qr: 'QR code du lien',
     start: 'Commencer un nouveau cadavre', titleField: 'Titre (facultatif, ex. « Atelier 8 bit — 4 nov. »)',
@@ -35,7 +35,7 @@ const TEXT = {
     s1: 'Open the link someone passed you, or start a new one below.',
     s2: 'Listen or look, then add your part: a line, a verse, a cell.',
     s3: 'Pass the new link on to someone else. And so on.',
-    current: 'The current piece', example: 'An example to start with (sound)', received: 'The piece you were passed',
+    current: 'The current piece', example: 'A new piece (sound): write the first line', received: 'The piece you were passed',
     player: 'Exquisite corpse player', done: "It's in the piece!", send: 'Send this link to the next person:',
     copy: 'Copy link', copied: 'Copied ✓', qr: 'QR code of the link',
     start: 'Start a new one', titleField: 'Title (optional, e.g. "8 bit workshop — 4 Nov")',
@@ -114,7 +114,7 @@ const t = TEXT[lang];
       const label = document.getElementById('cx-frame-label');
       label.textContent = hash ? label.dataset.received : label.dataset.example;
 
-      // Seeds must match MODES[...].seed in public/lab/cadavre-app.html.
+      // The four kinds (MODES in public/lab/cadavre-app.html); the values are unused.
       const SEEDS = {
         strudel: 's("bd*2 [~ sd] bd sd")',
         hydra: 'osc(20, 0.1, 0.8)',
@@ -132,7 +132,8 @@ const t = TEXT[lang];
         const m = e.submitter?.value;
         if (!SEEDS[m]) return;
         const t = document.getElementById('cx-new-title').value.trim().slice(0, 60);
-        location.hash = 'p=' + encode({ v: 2, m, t, l: [['', SEEDS[m]]] });
+        // A new cadavre starts empty: its first person writes the first line.
+        location.hash = 'p=' + encode({ v: 2, m, t, l: [] });
         location.reload();
       });
 

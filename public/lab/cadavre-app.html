@@ -34,7 +34,8 @@
   ol.poem { list-style: none; margin-left: 0; font-size: 1rem; }
   li { margin: 0.2rem 0; overflow-wrap: anywhere; }
   li.current { color: var(--accent); }
-  li.empty { list-style: none; margin-left: -1.4rem; color: var(--muted); font-style: italic; }
+  li.empty { list-style: none; color: var(--muted); font-style: italic; }
+  ol:has(> li.empty) { margin-left: 0; }
   li.current code { color: var(--accent); }
   .px-stage { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: flex-start; }
   #pixels { width: min(100%, 420px); aspect-ratio: 1; image-rendering: pixelated; cursor: crosshair; touch-action: none;
@@ -208,7 +209,8 @@
         return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
       };
 
-      const clean = s => s.trim().replace(/[;,\s]+$/, '');
+      // Trailing ; , and spaces go; so does a Hydra .out() / .out(o0): the player adds .out() itself.
+      const clean = s => s.trim().replace(/[;,\s]+$/, '').replace(/(\s*\.out\([^()]*\))+$/, '').replace(/[;,\s]+$/, '');
       // `first`: the line opens the piece (for Hydra, that's the source).
       const checkLine = (mode, code, first = false) => {
         if (!code) return 'Ligne vide.';

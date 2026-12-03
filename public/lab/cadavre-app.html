@@ -428,8 +428,8 @@
 
       // --- players (libraries load on first use) ------------------------------
       const LIBS = {
-        strudel: 'https://unpkg.com/@strudel/web@1.3.0',
-        hydra: 'https://unpkg.com/hydra-synth@1.4.0/dist/hydra-synth.js',
+        strudel: './vendor/strudel-web-1.3.0/index.js',
+        hydra: './vendor/hydra-synth-1.4.0.js',
       };
       const loaded = {};
       const load = name => loaded[name] ??= new Promise((ok, fail) => {

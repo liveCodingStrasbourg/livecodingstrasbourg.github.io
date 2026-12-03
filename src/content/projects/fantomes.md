@@ -27,7 +27,7 @@ tech: |
 
   ### Questions éthiques : de quoi dépend Fantômes ?
 
-  « Sans serveur » ne veut pas dire « sans personne ». Fantômes s'appuie sur des services tenus par d'autres. L'hébergement du site, GitHub Pages (Microsoft), reçoit les visites comme pour toute page web. jsDelivr (via `esm.run`) sert le code de Trystero à chaque visite : si ce service tombait ou était compromis, Fantômes ne marcherait plus, ou exécuterait autre chose. La version est figée (`trystero@0.26.0`), mais son contenu n'est pas vérifié par une empreinte. Une trentaine de relais Nostr publics, tenus bénévolement, servent de lieu de rendez-vous ; quelques-uns sont contactés à chaque visite. Certains limitent le trafic ou disparaissent, d'où une connexion parfois lente. Enfin, des serveurs STUN de Google et de Cloudflare aident chaque navigateur à connaître sa propre adresse publique, pour ouvrir la connexion directe.
+  « Sans serveur » ne veut pas dire « sans personne ». Fantômes s'appuie sur des services tenus par d'autres. L'hébergement du site, GitHub Pages (Microsoft), reçoit les visites comme pour toute page web. Le code de Trystero (version 0.26.0) est servi par le site lui-même, depuis `/lab/vendor/` : aucun service de distribution de code (CDN) n'intervient, et le code exécuté est celui qu'on a relu et publié. Une trentaine de relais Nostr publics, tenus bénévolement, servent de lieu de rendez-vous ; quelques-uns sont contactés à chaque visite. Certains limitent le trafic ou disparaissent, d'où une connexion parfois lente. Enfin, des serveurs STUN de Google et de Cloudflare aident chaque navigateur à connaître sa propre adresse publique, pour ouvrir la connexion directe.
 
   Il n'y a pas de serveur de secours (TURN) : sur certains réseaux très fermés (entreprise, certains forfaits mobiles), deux navigateurs peuvent ne jamais réussir à se joindre.
 
@@ -67,7 +67,7 @@ tech_en: |
 
   ### Ethical questions: what does Ghosts depend on?
 
-  "Serverless" doesn't mean "nobody". Ghosts relies on services run by others. The site's host, GitHub Pages (Microsoft), receives the visits like any web page. jsDelivr (through `esm.run`) serves Trystero's code on every visit: if that service went down or were compromised, Ghosts would stop working, or run something else. The version is pinned (`trystero@0.26.0`), but its content isn't checked against a hash. About thirty public Nostr relays, run by volunteers, act as the meeting point; a few of them are contacted on each visit. Some rate-limit or disappear, hence a sometimes slow connection. Finally, STUN servers from Google and Cloudflare help each browser learn its own public address, to open the direct connection.
+  "Serverless" doesn't mean "nobody". Ghosts relies on services run by others. The site's host, GitHub Pages (Microsoft), receives the visits like any web page. Trystero's code (version 0.26.0) is served by the site itself, from `/lab/vendor/`: no code delivery service (CDN) is involved, and the code that runs is the one we reviewed and published. About thirty public Nostr relays, run by volunteers, act as the meeting point; a few of them are contacted on each visit. Some rate-limit or disappear, hence a sometimes slow connection. Finally, STUN servers from Google and Cloudflare help each browser learn its own public address, to open the direct connection.
 
   There is no fallback server (TURN): on some very locked-down networks (companies, some mobile plans), two browsers may never manage to reach each other.
 

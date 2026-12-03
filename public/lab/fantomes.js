@@ -1,7 +1,7 @@
 // Ghosts: visitors on the page at the same moment see each other and play together.
 // Peer-to-peer (WebRTC via public Nostr relays); nothing is stored anywhere.
 // Shared by /lab/fantomes and /en/lab/fantomes: texts come from #gh-root[data-i18n].
-import { joinRoom, selfId } from 'https://esm.run/trystero@0.26.0';
+import { joinRoom, selfId } from './vendor/trystero-0.26.0.mjs';
 
 const root = document.getElementById('gh-root');
 const T = JSON.parse(root.dataset.i18n);

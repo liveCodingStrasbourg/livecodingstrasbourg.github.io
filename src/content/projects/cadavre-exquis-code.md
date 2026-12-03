@@ -33,7 +33,7 @@ tech: |
 
   ### Petits détails
 
-  Strudel et Hydra ne sont chargés que quand on appuie sur Jouer. « Rejouer la construction » refait l'œuvre ligne après ligne. Le QR code du lien est calculé dans le navigateur. Limites : 140 caractères par ligne, 24 lignes (36 cases pour les pixels).
+  Strudel et Hydra ne sont chargés que quand on appuie sur Jouer, depuis le site lui-même (`/lab/vendor/`), sans passer par un CDN. Les sons de Strudel, eux, viennent de dépôts publics sur GitHub. « Rejouer la construction » refait l'œuvre ligne après ligne. Le QR code du lien est calculé dans le navigateur. Limites : 140 caractères par ligne, 24 lignes (36 cases pour les pixels).
 
   Le code est libre et lisible : [le lecteur](https://github.com/liveCodingStrasbourg/livecodingstrasbourg.github.io/blob/main/public/lab/cadavre-app.html) et [la page](https://github.com/liveCodingStrasbourg/livecodingstrasbourg.github.io/blob/main/src/components/CadavrePage.astro). Reprenez-le, modifiez-le, faites-en un autre jeu.
 tech_en: |
@@ -59,7 +59,7 @@ tech_en: |
 
   ### Small details
 
-  Strudel and Hydra are only loaded when you press Play. "Rejouer la construction" rebuilds the piece line by line. The link's QR code is computed in the browser. Limits: 140 characters per line, 24 lines (36 cells for pixels).
+  Strudel and Hydra are only loaded when you press Play, from the site itself (`/lab/vendor/`), without a CDN. Strudel's sounds come from public repositories on GitHub. "Rejouer la construction" rebuilds the piece line by line. The link's QR code is computed in the browser. Limits: 140 characters per line, 24 lines (36 cells for pixels).
 
   The code is free and readable: [the player](https://github.com/liveCodingStrasbourg/livecodingstrasbourg.github.io/blob/main/public/lab/cadavre-app.html) and [the page](https://github.com/liveCodingStrasbourg/livecodingstrasbourg.github.io/blob/main/src/components/CadavrePage.astro). Take it, change it, make another game out of it.
 ---

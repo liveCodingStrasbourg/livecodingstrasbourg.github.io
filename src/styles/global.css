@@ -1916,3 +1916,22 @@ a.tag--link:hover { color: #000; border-color: #000; transform: translate(-1px, 
   font-family: var(--font-mono); font-size: 0.92em; padding: 0 0.25em;
   background: color-mix(in srgb, var(--toplap-yellow) 30%, transparent);
 }
+
+/* Long single words (event titles like "Noise_Server_Crash") wrap instead of widening the page. */
+h1, h2, h3, .event-title { overflow-wrap: break-word; }
+
+/* Phones: the resources strip's info panel spans the strip instead of hanging off the screen edge. */
+@media (max-width: 600px) {
+  .frise { position: relative; }
+  .frise__segment { position: static; }
+  .frise__panel { left: 0; right: 0; width: auto; max-width: none; transform: translateY(-4px); }
+  .frise__segment:hover .frise__panel,
+  .frise__segment:focus-visible .frise__panel { transform: none; }
+}
+
+/* Phones: one artist per row (two columns made bios a thin strip), with a flatter picture. */
+@media (max-width: 480px) {
+  .artist-grid { columns: 1; }
+  /* !important: the generated pattern sets its ratio inline. */
+  .artist-card__cover, .artist-card .generated-cover { aspect-ratio: 16/7 !important; }
+}

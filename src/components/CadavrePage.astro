@@ -168,7 +168,7 @@ const build = Date.now().toString(36);
           history.replaceState(null, '', '#p=' + value);
           document.getElementById('cx-link').value = location.href;
           document.getElementById('cx-share').hidden = false;
-          import('https://esm.run/qrcode-generator@2.0.4').then(({ default: qrcode }) => {
+          import('/lab/vendor/qrcode-generator-2.0.4.mjs').then(({ default: qrcode }) => {
             const qr = qrcode(0, 'L');
             qr.addData(location.href);
             qr.make();

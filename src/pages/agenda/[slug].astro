@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n';
 import { getCollection } from 'astro:content';
+import PhotoGrid from '../../components/PhotoGrid.astro';
 import ArtistName from '../../components/ArtistName.astro';
 import { shortLinkFor } from '../../lib/shortlinks';
 import { detailParagraphs } from '../../lib/events';
@@ -167,11 +168,7 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
       <div style="font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.6rem">
         {lang === 'fr' ? 'Photos' : 'Photos'}
       </div>
-      <div class="photo-grid">
-        {data.photos.map((src: string, i: number) => (
-          <img src={src} alt={`${title} — photo ${i + 1}`} loading="lazy" />
-        ))}
-      </div>
+      <PhotoGrid photos={data.photos} title={title} lang={'fr'} />
     </>
   )}
   {data.credits && (

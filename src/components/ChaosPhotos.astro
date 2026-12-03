@@ -1,21 +1,25 @@
 ---
-// Media page: photos of the Chaos Lab nights, taken from the agenda events
-// themselves (type "chaos-lab", or "Chaos" in the title), newest first.
+// Media page: photos (and clips) of the Chaos Lab nights, or of the workshops (kind="atelier"), taken from the agenda
+// events themselves (Chaos Labs: type "chaos-lab", or "Chaos" in the title; workshops: type "atelier", the others),
+// newest first. A click on a photo opens it full screen (PhotoGrid: to look at, page through, save).
 import { getCollection } from 'astro:content';
 import FriseHeading from './FriseHeading.astro';
+import PhotoGrid from './PhotoGrid.astro';
 
-interface Props { lang: 'fr' | 'en'; perEvent?: number }
-const { lang, perEvent = 6 } = Astro.props;
+interface Props { lang: 'fr' | 'en'; perEvent?: number; kind?: 'chaos' | 'atelier' }
+const { lang, perEvent = 6, kind = 'chaos' } = Astro.props;
 
+const isChaos = (e: { data: { type: string; title: string } }) => e.data.type === 'chaos-lab' || /chaos/i.test(e.data.title);
 const events = (await getCollection('agenda'))
-  .filter(e => e.data.photos.length > 0 && (e.data.type === 'chaos-lab' || /chaos/i.test(e.data.title)))
+  .filter(e => (e.data.photos.length > 0 || (e.data.clips?.length ?? 0) > 0) && (kind === 'chaos' ? isChaos(e) : e.data.type === 'atelier' && !isChaos(e)))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const heading = kind === 'chaos' ? (lang === 'fr' ? 'Chaos Labs en photos' : 'Chaos Labs in pictures') : (lang === 'fr' ? 'Ateliers en photos' : 'Workshops in pictures');
 
 const base = lang === 'en' ? '/en/agenda/' : '/agenda/';
 ---
 {events.length > 0 && (
   <>
-    <FriseHeading label={lang === 'fr' ? 'Chaos Labs en photos' : 'Chaos Labs in pictures'} />
+    <FriseHeading label={heading} />
     <div class="chaos-photos">
       {events.map(ev => {
         const title = lang === 'en' && ev.data.title_en ? ev.data.title_en : ev.data.title;
@@ -26,21 +30,27 @@ const base = lang === 'en' ? '/en/agenda/' : '/agenda/';
           <section class="chaos-photos__event">
             <div class="chaos-photos__head">
               <a href={`${base}${ev.id}`} class="chaos-photos__title">{title}</a>
-              <span class="card__meta">{dateStr} · {ev.data.photos.length} photos</span>
+              <span class="card__meta">{dateStr} · {ev.data.photos.length} photos{(ev.data.clips?.length ?? 0) > 0 ? ` · ${ev.data.clips.length} clip${ev.data.clips.length > 1 ? 's' : ''}` : ''}</span>
             </div>
-            <div class="chaos-photos__grid">
-              {shown.map((src, i) => (
-                <a href={src} target="_blank" rel="noopener noreferrer" class="chaos-photos__thumb">
-                  <img src={src} alt={`${title} — photo ${i + 1}`} loading="lazy" />
-                </a>
-              ))}
-              {more > 0 && (
-                <a href={`${base}${ev.id}`} class="chaos-photos__more">+{more}<span>{lang === 'fr' ? 'voir tout' : 'see all'}</span></a>
-              )}
-            </div>
+            {shown.length > 0 && <PhotoGrid photos={shown} title={title} lang={lang} />}
+            {more > 0 && (
+              <p style="font-size:0.82rem;margin-top:0.4rem"><a href={`${base}${ev.id}`}>+{more} {lang === 'fr' ? 'photos : voir tout' : 'photos: see all'}</a></p>
+            )}
+            {(ev.data.clips?.length ?? 0) > 0 && (
+              <div class="chaos-photos__clips">
+                {ev.data.clips.map((name: string) => (
+                  <video src={`/videos/clips/${name}.mp4`} poster={`/videos/clips/${name}.webp`} controls preload="none" playsinline></video>
+                ))}
+              </div>
+            )}
           </section>
         );
       })}
     </div>
   </>
 )}
+
+<style>
+  .chaos-photos__clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.5rem; margin-top: 0.5rem; }
+  .chaos-photos__clips video { width: 100%; display: block; border: 1px solid var(--border); background: #000; }
+</style>

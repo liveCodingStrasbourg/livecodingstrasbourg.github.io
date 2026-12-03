@@ -1,13 +1,16 @@
 ---
 // Media page: photos (and clips) of the Chaos Lab nights, or of the workshops (kind="atelier"), taken from the agenda
 // events themselves (Chaos Labs: type "chaos-lab", or "Chaos" in the title; workshops: type "atelier", the others),
-// newest first. A click on a photo opens it full screen (PhotoGrid: to look at, page through, save).
+// newest first. Each event shows one even grid of up to `perEvent` tiles, photos and clips together, with
+// near-duplicates left out (lib/similar: many photos are stills from the clips); the event's page has them all.
+// A click opens a tile full screen (PhotoGrid: to look at or play, page through, save).
 import { getCollection } from 'astro:content';
 import FriseHeading from './FriseHeading.astro';
 import PhotoGrid from './PhotoGrid.astro';
+import { pickDistinct } from '../lib/similar';
 
 interface Props { lang: 'fr' | 'en'; perEvent?: number; kind?: 'chaos' | 'atelier' }
-const { lang, perEvent = 6, kind = 'chaos' } = Astro.props;
+const { lang, perEvent = 8, kind = 'chaos' } = Astro.props;
 
 const isChaos = (e: { data: { type: string; title: string } }) => e.data.type === 'chaos-lab' || /chaos/i.test(e.data.title);
 const events = (await getCollection('agenda'))
@@ -16,32 +19,26 @@ const events = (await getCollection('agenda'))
 const heading = kind === 'chaos' ? (lang === 'fr' ? 'Chaos Labs en photos' : 'Chaos Labs in pictures') : (lang === 'fr' ? 'Ateliers en photos' : 'Workshops in pictures');
 
 const base = lang === 'en' ? '/en/agenda/' : '/agenda/';
+const picks = await Promise.all(events.map(ev => pickDistinct(ev.data.photos, ev.data.clips ?? [], perEvent)));
 ---
 {events.length > 0 && (
   <>
     <FriseHeading label={heading} />
     <div class="chaos-photos">
-      {events.map(ev => {
+      {events.map((ev, n) => {
         const title = lang === 'en' && ev.data.title_en ? ev.data.title_en : ev.data.title;
         const dateStr = ev.data.date.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { month: 'long', year: 'numeric' });
-        const shown = ev.data.photos.slice(0, perEvent);
-        const more = ev.data.photos.length - shown.length;
+        const shown = picks[n];
+        const more = ev.data.photos.length + (ev.data.clips?.length ?? 0) > shown.length;
         return (
           <section class="chaos-photos__event">
             <div class="chaos-photos__head">
               <a href={`${base}${ev.id}`} class="chaos-photos__title">{title}</a>
               <span class="card__meta">{dateStr} · {ev.data.photos.length} photos{(ev.data.clips?.length ?? 0) > 0 ? ` · ${ev.data.clips.length} clip${ev.data.clips.length > 1 ? 's' : ''}` : ''}</span>
             </div>
-            {shown.length > 0 && <PhotoGrid photos={shown} title={title} lang={lang} />}
-            {more > 0 && (
-              <p style="font-size:0.82rem;margin-top:0.4rem"><a href={`${base}${ev.id}`}>+{more} {lang === 'fr' ? 'photos : voir tout' : 'photos: see all'}</a></p>
-            )}
-            {(ev.data.clips?.length ?? 0) > 0 && (
-              <div class="chaos-photos__clips">
-                {ev.data.clips.map((name: string) => (
-                  <video src={`/videos/clips/${name}.mp4`} poster={`/videos/clips/${name}.webp`} controls preload="none" playsinline></video>
-                ))}
-              </div>
+            {shown.length > 0 && <PhotoGrid items={shown} title={title} lang={lang} />}
+            {more && (
+              <p class="chaos-photos__all"><a href={`${base}${ev.id}`}>{lang === 'fr' ? 'Toutes les photos et clips →' : 'All photos and clips →'}</a></p>
             )}
           </section>
         );
@@ -51,6 +48,7 @@ const base = lang === 'en' ? '/en/agenda/' : '/agenda/';
 )}
 
 <style>
-  .chaos-photos__clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.5rem; margin-top: 0.5rem; }
-  .chaos-photos__clips video { width: 100%; display: block; border: 1px solid var(--border); background: #000; }
+  .chaos-photos__event :global(.photo-grid) { grid-template-columns: repeat(4, 1fr); margin-top: 0.7rem; }
+  @media (max-width: 720px) { .chaos-photos__event :global(.photo-grid) { grid-template-columns: repeat(2, 1fr); } }
+  .chaos-photos__all { font-size: 0.82rem; margin-top: 0.6rem; }
 </style>

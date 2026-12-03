@@ -2,25 +2,30 @@
 // An event's photos: a grid of thumbnails, each a link to the image itself (without JavaScript, a click opens it at
 // full size, to look at or save). With JavaScript, a click opens it full screen instead: previous / next (buttons,
 // arrow keys, a swipe), close (×, Escape, a click beside the photo), and a button that saves it.
-interface Props { photos: string[]; title: string; lang: 'fr' | 'en' }
-const { photos, title, lang } = Astro.props;
+// `items` may also hold clips ({ src: poster, video: mp4 }): an even tile with a ▶ badge, played in the same viewer.
+import type { MediaItem } from '../lib/similar';
+interface Props { photos?: string[]; items?: MediaItem[]; title: string; lang: 'fr' | 'en' }
+const { title, lang } = Astro.props;
+const items: MediaItem[] = Astro.props.items ?? (Astro.props.photos ?? []).map((src) => ({ src }));
 const fr = lang === 'fr';
-const L = fr ? { open: 'Agrandir la photo', prev: 'Photo précédente', next: 'Photo suivante', close: 'Fermer', save: 'Enregistrer' }
-             : { open: 'Open the photo', prev: 'Previous photo', next: 'Next photo', close: 'Close', save: 'Save' };
+const L = fr ? { open: 'Agrandir la photo', play: 'Lire le clip', prev: 'Précédent', next: 'Suivant', close: 'Fermer', save: 'Enregistrer' }
+             : { open: 'Open the photo', play: 'Play the clip', prev: 'Previous', next: 'Next', close: 'Close', save: 'Save' };
 ---
 <div class="photo-grid">
-  {photos.map((src, i) => (
-    <a href={src} class="photo-open" data-i={i} aria-label={`${L.open} ${i + 1}`}>
-      <img src={src} alt={`${title} — photo ${i + 1}`} loading="lazy" />
+  {items.map((it, i) => (
+    <a href={it.video ?? it.src} class:list={['photo-open', { 'photo-open--clip': it.video }]} data-i={i}
+       data-video={it.video} aria-label={`${it.video ? L.play : L.open} ${i + 1}`}>
+      <img src={it.src} alt={`${title} — ${it.video ? 'clip' : 'photo'} ${i + 1}`} loading="lazy" />
     </a>
   ))}
 </div>
 
 <dialog class="photo-view" aria-label={title}>
   <img alt="" />
+  <video controls playsinline preload="none" hidden></video>
   <button type="button" class="pv-btn pv-close" aria-label={L.close}>×</button>
-  {photos.length > 1 && <button type="button" class="pv-btn pv-prev" aria-label={L.prev}>‹</button>}
-  {photos.length > 1 && <button type="button" class="pv-btn pv-next" aria-label={L.next}>›</button>}
+  {items.length > 1 && <button type="button" class="pv-btn pv-prev" aria-label={L.prev}>‹</button>}
+  {items.length > 1 && <button type="button" class="pv-btn pv-next" aria-label={L.next}>›</button>}
   <div class="pv-bar">
     <span class="pv-count"></span>
     <a class="pv-save" download>{L.save} ↓</a>
@@ -32,24 +37,28 @@ const L = fr ? { open: 'Agrandir la photo', prev: 'Photo précédente', next: 'P
     const view = grid.nextElementSibling as HTMLDialogElement | null;
     if (!view || typeof view.showModal !== 'function') return;          // an old browser: the links open the images
     const links = [...grid.querySelectorAll<HTMLAnchorElement>('a.photo-open')];
-    const img = view.querySelector('img')!, save = view.querySelector<HTMLAnchorElement>('.pv-save')!, count = view.querySelector('.pv-count')!;
+    const img = view.querySelector('img')!, vid = view.querySelector('video')!, save = view.querySelector<HTMLAnchorElement>('.pv-save')!, count = view.querySelector('.pv-count')!;
     let at = 0;
     const show = (i: number) => {
       at = (i + links.length) % links.length;
-      const src = links[at].getAttribute('href')!;
-      img.src = src; img.alt = links[at].querySelector('img')?.alt ?? '';
+      const src = links[at].getAttribute('href')!, isClip = !!links[at].dataset.video;
+      vid.pause();
+      img.hidden = isClip; vid.hidden = !isClip;
+      if (isClip) { vid.poster = links[at].querySelector('img')?.src ?? ''; vid.src = src; vid.play().catch(() => {}); }
+      else { vid.removeAttribute('src'); vid.load(); img.src = src; img.alt = links[at].querySelector('img')?.alt ?? ''; }
       save.href = src; save.setAttribute('download', src.split('/').pop() ?? 'photo');
       count.textContent = links.length > 1 ? `${at + 1} / ${links.length}` : '';
     };
     links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); show(i); view.showModal(); }));
     view.querySelector('.pv-close')?.addEventListener('click', () => view.close());
+    view.addEventListener('close', () => vid.pause());
     view.querySelector('.pv-prev')?.addEventListener('click', () => show(at - 1));
     view.querySelector('.pv-next')?.addEventListener('click', () => show(at + 1));
     view.addEventListener('click', (e) => { if (e.target === view) view.close(); });   // beside the photo
-    view.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+    view.addEventListener('keydown', (e) => { if (e.target === vid) return; if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
     let x0 = 0;
-    view.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-    view.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1)); });
+    view.addEventListener('touchstart', (e) => { x0 = e.target === vid ? NaN : e.touches[0].clientX; }, { passive: true });   // not while scrubbing a clip
+    view.addEventListener('touchend', (e) => { if (Number.isNaN(x0)) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1)); });
   });
 </script>
 
@@ -61,6 +70,14 @@ const L = fr ? { open: 'Agrandir la photo', prev: 'Photo précédente', next: 'P
   }
   .photo-view::backdrop { background: rgba(0, 0, 0, 0.9); }
   .photo-view[open] { display: flex; align-items: center; justify-content: center; }
+  .photo-open--clip { position: relative; }
+  .photo-open--clip::after {
+    content: '▶'; position: absolute; left: 0.45rem; bottom: 0.45rem; width: 1.9rem; height: 1.9rem;
+    display: grid; place-items: center; font-size: 0.8rem; color: #fff; background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.6); pointer-events: none;
+  }
+  .photo-view [hidden] { display: none; }
+  .photo-view video { max-width: 100vw; max-height: calc(100vh - 3.2rem); display: block; background: #000; }
   .photo-view img { max-width: 100vw; max-height: calc(100vh - 3.2rem); object-fit: contain; display: block; }
   .pv-btn {
     position: absolute; background: rgba(0, 0, 0, 0.45); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35);

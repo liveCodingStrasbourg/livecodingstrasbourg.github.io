@@ -466,10 +466,17 @@ how to undo a change are in **[update.md](update.md)**.
 
 ## Media page: Chaos Lab photos & Instagram
 
-- **Chaos Lab photos** appear automatically: every agenda event of type
-  `chaos-lab` (or with "Chaos" in its title) that has `photos` is shown on the
-  Media page, newest first, 6 photos each with a "see all" tile. Add photos to
-  the event, not to the Media page.
+- **Chaos Lab and workshop photos** appear automatically: every agenda event of
+  type `chaos-lab` (or with "Chaos" in its title), and every `atelier`, that has
+  `photos` or `clips` is shown on the Media page, newest first. Each event gets
+  one even grid of up to 8 tiles, photos and clips together (clips have a ▶ and
+  play full screen), and a link to the event page, which shows everything. Add
+  photos to the event, not to the Media page.
+- **Near-duplicates are left out** of that grid when the site is built
+  (`src/lib/similar.ts`): a photo that is a still from one of the event's clips,
+  or a second shot of the same scene, is skipped, and the clip is kept. If a
+  photo you want is skipped, it is still on the event page; to make the media
+  page stricter or looser, change `threshold` there (higher skips more).
 - **Instagram posts**: paste post links into `src/data/instagram.json`, newest
   first. Each one is shown with Instagram's own embed:
 

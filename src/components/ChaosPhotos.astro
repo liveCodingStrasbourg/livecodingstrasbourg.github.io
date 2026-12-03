@@ -1,24 +1,30 @@
 ---
-// Media page: photos (and clips) of the Chaos Lab nights, or of the workshops (kind="atelier"), taken from the agenda
-// events themselves (Chaos Labs: type "chaos-lab", or "Chaos" in the title; workshops: type "atelier", the others),
-// newest first. Each event shows one even grid of up to `perEvent` tiles, photos and clips together, with
-// near-duplicates left out (lib/similar: many photos are stills from the clips); the event's page has them all.
-// A click opens a tile full screen (PhotoGrid: to look at or play, page through, save).
+// Media page: photos (and clips) of the Chaos Lab nights and the workshops, taken from the agenda events themselves
+// (Chaos Labs: type "chaos-lab", or "Chaos" in the title; workshops: type "atelier"), newest first, as a list of
+// collapsible rows: the newest is open, the others open with a click. Each row holds one even grid of up to
+// `perEvent` tiles, photos and clips together, with near-duplicates left out (lib/similar: many photos are stills
+// from the clips); the event's page has them all. A click on a tile opens it full screen (PhotoGrid).
+// `kind` limits the list to Chaos Labs or to workshops; by default it shows both.
 import { getCollection } from 'astro:content';
 import FriseHeading from './FriseHeading.astro';
 import PhotoGrid from './PhotoGrid.astro';
 import { pickDistinct } from '../lib/similar';
 
-interface Props { lang: 'fr' | 'en'; perEvent?: number; kind?: 'chaos' | 'atelier' }
-const { lang, perEvent = 8, kind = 'chaos' } = Astro.props;
+interface Props { lang: 'fr' | 'en'; perEvent?: number; kind?: 'all' | 'chaos' | 'atelier'; open?: number }
+const { lang, perEvent = 8, kind = 'all', open = 1 } = Astro.props;
+const fr = lang === 'fr';
 
 const isChaos = (e: { data: { type: string; title: string } }) => e.data.type === 'chaos-lab' || /chaos/i.test(e.data.title);
+const isAtelier = (e: { data: { type: string; title: string } }) => e.data.type === 'atelier' && !isChaos(e);
+const wanted = kind === 'chaos' ? isChaos : kind === 'atelier' ? isAtelier : (e: any) => isChaos(e) || isAtelier(e);
 const events = (await getCollection('agenda'))
-  .filter(e => (e.data.photos.length > 0 || (e.data.clips?.length ?? 0) > 0) && (kind === 'chaos' ? isChaos(e) : e.data.type === 'atelier' && !isChaos(e)))
+  .filter(e => (e.data.photos.length > 0 || (e.data.clips?.length ?? 0) > 0) && wanted(e))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
-const heading = kind === 'chaos' ? (lang === 'fr' ? 'Chaos Labs en photos' : 'Chaos Labs in pictures') : (lang === 'fr' ? 'Ateliers en photos' : 'Workshops in pictures');
+const heading = kind === 'chaos' ? (fr ? 'Chaos Labs en photos' : 'Chaos Labs in pictures')
+              : kind === 'atelier' ? (fr ? 'Ateliers en photos' : 'Workshops in pictures')
+              : (fr ? 'Soirées et ateliers en images' : 'Nights and workshops in pictures');
 
-const base = lang === 'en' ? '/en/agenda/' : '/agenda/';
+const base = fr ? '/agenda/' : '/en/agenda/';
 const picks = await Promise.all(events.map(ev => pickDistinct(ev.data.photos, ev.data.clips ?? [], perEvent)));
 ---
 {events.length > 0 && (
@@ -26,21 +32,30 @@ const picks = await Promise.all(events.map(ev => pickDistinct(ev.data.photos, ev
     <FriseHeading label={heading} />
     <div class="chaos-photos">
       {events.map((ev, n) => {
-        const title = lang === 'en' && ev.data.title_en ? ev.data.title_en : ev.data.title;
-        const dateStr = ev.data.date.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { month: 'long', year: 'numeric' });
+        const title = fr || !ev.data.title_en ? ev.data.title : ev.data.title_en;
+        const dateStr = ev.data.date.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
         const shown = picks[n];
-        const more = ev.data.photos.length + (ev.data.clips?.length ?? 0) > shown.length;
+        const nClips = ev.data.clips?.length ?? 0;
+        const counts = [
+          ev.data.photos.length > 0 ? `${ev.data.photos.length} photo${ev.data.photos.length > 1 ? 's' : ''}` : '',
+          nClips > 0 ? `${nClips} clip${nClips > 1 ? 's' : ''}` : '',
+        ].filter(Boolean).join(' · ');
+        const label = isChaos(ev) ? 'Chaos Lab' : (fr ? 'Atelier' : 'Workshop');
         return (
-          <section class="chaos-photos__event">
-            <div class="chaos-photos__head">
-              <a href={`${base}${ev.id}`} class="chaos-photos__title">{title}</a>
-              <span class="card__meta">{dateStr} · {ev.data.photos.length} photos{(ev.data.clips?.length ?? 0) > 0 ? ` · ${ev.data.clips.length} clip${ev.data.clips.length > 1 ? 's' : ''}` : ''}</span>
+          <details class="chaos-photos__event" open={n < open}>
+            <summary class="chaos-photos__head">
+              {shown[0] && <img class="chaos-photos__peek" src={shown[0].src} alt="" loading="lazy" />}
+              <span class="chaos-photos__text">
+                <span class="chaos-photos__title">{title}</span>
+                <span class="card__meta">{label} · {dateStr} · {counts}</span>
+              </span>
+              <span class="chaos-photos__chev" aria-hidden="true">▸</span>
+            </summary>
+            <div class="chaos-photos__body">
+              {shown.length > 0 && <PhotoGrid items={shown} title={title} lang={lang} />}
+              <p class="chaos-photos__all"><a href={`${base}${ev.id}`}>{fr ? 'Page de l’évènement : toutes les photos et clips →' : 'Event page: all photos and clips →'}</a></p>
             </div>
-            {shown.length > 0 && <PhotoGrid items={shown} title={title} lang={lang} />}
-            {more && (
-              <p class="chaos-photos__all"><a href={`${base}${ev.id}`}>{lang === 'fr' ? 'Toutes les photos et clips →' : 'All photos and clips →'}</a></p>
-            )}
-          </section>
+          </details>
         );
       })}
     </div>
@@ -48,7 +63,30 @@ const picks = await Promise.all(events.map(ev => pickDistinct(ev.data.photos, ev
 )}
 
 <style>
-  .chaos-photos__event :global(.photo-grid) { grid-template-columns: repeat(4, 1fr); margin-top: 0.7rem; }
-  @media (max-width: 720px) { .chaos-photos__event :global(.photo-grid) { grid-template-columns: repeat(2, 1fr); } }
-  .chaos-photos__all { font-size: 0.82rem; margin-top: 0.6rem; }
+  .chaos-photos { gap: 0.6rem; }
+  .chaos-photos__event { border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--pop, var(--pop-1)); background: var(--bg); }
+  .chaos-photos__head {
+    display: flex; align-items: center; gap: 0.8rem; padding: 0.5rem 0.7rem; margin: 0;
+    cursor: pointer; list-style: none;
+  }
+  .chaos-photos__head::-webkit-details-marker { display: none; }
+  .chaos-photos__head:hover .chaos-photos__title { text-decoration: underline; }
+  .chaos-photos__peek { width: 4.2rem; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 1px solid var(--line); flex: none; }
+  .chaos-photos__text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; flex: 1; }
+  .chaos-photos__title { font-weight: bold; color: var(--fg); overflow-wrap: anywhere; }
+  .chaos-photos__chev { font-size: 1.1rem; transition: transform 0.15s ease; flex: none; }
+  .chaos-photos__event[open] .chaos-photos__chev { transform: rotate(90deg); }
+  .chaos-photos__event[open] .chaos-photos__peek { display: none; }
+  .chaos-photos__body { padding: 0 0.7rem 0.8rem; }
+  .chaos-photos__body :global(.photo-grid) { grid-template-columns: repeat(4, 1fr); margin-top: 0.2rem; }
+  @media (max-width: 720px) { .chaos-photos__body :global(.photo-grid) { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) {
+    .chaos-photos__head { gap: 0.6rem; padding: 0.45rem 0.55rem; }
+    .chaos-photos__peek { width: 3rem; }
+    .chaos-photos__title { font-size: 0.92rem; }
+    .chaos-photos__text .card__meta { font-size: 0.75rem; }
+    .chaos-photos__body { padding: 0 0.55rem 0.7rem; }
+  }
+  .chaos-photos__all { font-size: 0.82rem; margin: 0.7rem 0 0; }
+  @media (prefers-reduced-motion: reduce) { .chaos-photos__chev { transition: none; } }
 </style>

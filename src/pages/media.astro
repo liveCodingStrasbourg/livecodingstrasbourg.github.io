@@ -14,7 +14,7 @@ const allMedia = await getCollection('media');
 const typeOrder = ['video', 'image', 'audio', 'link'] as const;
 const typeLabel: Record<(typeof typeOrder)[number], string> = {
   video: lang === 'fr' ? 'Vidéos' : 'Videos',
-  image: lang === 'fr' ? 'Photos' : 'Photos',
+  image: lang === 'fr' ? 'Archives photo' : 'Photo archive',
   audio: lang === 'fr' ? 'Audio' : 'Audio',
   link: lang === 'fr' ? 'Liens' : 'Links',
 };
@@ -30,6 +30,8 @@ const groups = typeOrder.map(type => ({
   <div class="page-header">
     <h1>{t('media.title')}</h1>
   </div>
+
+  <ChaosPhotos lang="fr" />
 
   {groups.map(({ type, items }) => (
     <>
@@ -64,8 +66,6 @@ const groups = typeOrder.map(type => ({
       </div>
     </>
   ))}
-  <ChaosPhotos lang="fr" />
-  <ChaosPhotos lang="fr" kind="atelier" />
   <InstagramFeed lang="fr" />
   <FriseHeading label="Logo" />
   <p class="logo-downloads__credit">Logo dessiné par <strong>Sébastien Poilvert</strong> (520STill). Libre d'utilisation pour parler de TOPLAP Strasbourg et de ses évènements. Cliquez sur un format pour le télécharger.</p>

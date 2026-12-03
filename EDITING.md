@@ -468,10 +468,12 @@ how to undo a change are in **[update.md](update.md)**.
 
 - **Chaos Lab and workshop photos** appear automatically: every agenda event of
   type `chaos-lab` (or with "Chaos" in its title), and every `atelier`, that has
-  `photos` or `clips` is shown on the Media page, newest first. Each event gets
-  one even grid of up to 8 tiles, photos and clips together (clips have a ▶ and
+  `photos` or `clips` is shown at the top of the Media page, in one list, newest
+  first. Each event is a row that opens with a click (the newest is open): one
+  even grid of up to 8 tiles, photos and clips together (clips have a ▶ and
   play full screen), and a link to the event page, which shows everything. Add
-  photos to the event, not to the Media page.
+  photos to the event, not to the Media page. The `src/content/media/` items
+  come below it, as the photo archive.
 - **Near-duplicates are left out** of that grid when the site is built
   (`src/lib/similar.ts`): a photo that is a still from one of the event's clips,
   or a second shot of the same scene, is skipped, and the clip is kept. If a

@@ -1954,3 +1954,131 @@ h1, h2, h3, .event-title { overflow-wrap: break-word; }
   /* !important: the generated pattern sets its ratio inline. */
   .artist-card__cover, .artist-card .generated-cover { aspect-ratio: 16/7 !important; }
 }
+
+/* ════════════════════════════════════════════════════════════════════════
+   Retro channels — chosen with the little TV in the footer (RetroTV.astro),
+   which sets html[data-palette]. Each one wins over light/dark mode.
+   ════════════════════════════════════════════════════════════════════════ */
+html:root[data-palette="crt"] {
+  --bg: #020a03;
+  --fg: #5dff76;
+  --muted: #33b04c;
+  --border: #0f3a17;
+  --surface: #061409;
+  --accent: #8cff9b;
+  --accent2: #3bd457;
+  --on-accent: #001a05;
+  --logo-ink: #5dff76;
+  --toplap-yellow: #8cff9b;
+  --pop-1: #8cff9b;
+  --pop-2: #4dff6a;
+  --pop-3: #2fd14f;
+  --pop-4: #b4ffbf;
+  --pop-5: #39e85a;
+  --pop-6: #1fa83a;
+  --line: #1f7a30;
+  --bg-center: #04160a;
+  --bg-edge: #000000;
+  --scanline: rgba(0, 0, 0, 0.45);
+  --bg-glow: rgba(77, 255, 106, 0.10);
+  --shadow-ink: #000000;
+  --outline: #000000;
+  color-scheme: dark;
+}
+html[data-palette="crt"] img, html[data-palette="crt"] video { filter: grayscale(1) sepia(1) hue-rotate(68deg) saturate(3.5) brightness(0.85) contrast(1.15); }
+html:root[data-palette="amber"] {
+  --bg: #0c0700;
+  --fg: #ffb000;
+  --muted: #b87d00;
+  --border: #3a2800;
+  --surface: #160e00;
+  --accent: #ffcc33;
+  --accent2: #ff9a00;
+  --on-accent: #1a0f00;
+  --logo-ink: #ffb000;
+  --toplap-yellow: #ffcc33;
+  --pop-1: #ffcc33;
+  --pop-2: #ffb000;
+  --pop-3: #ff9a00;
+  --pop-4: #ffd966;
+  --pop-5: #e69500;
+  --pop-6: #ffc14d;
+  --line: #7a5200;
+  --bg-center: #140c00;
+  --bg-edge: #000000;
+  --scanline: rgba(0, 0, 0, 0.45);
+  --bg-glow: rgba(255, 176, 0, 0.10);
+  --shadow-ink: #000000;
+  --outline: #000000;
+  color-scheme: dark;
+}
+html[data-palette="amber"] img, html[data-palette="amber"] video { filter: grayscale(1) sepia(1) hue-rotate(-12deg) saturate(3) brightness(0.9) contrast(1.1); }
+html:root[data-palette="cga"] {
+  --bg: #000000;
+  --fg: #ffffff;
+  --muted: #55ffff;
+  --border: #555555;
+  --surface: #000000;
+  --accent: #ff55ff;
+  --accent2: #55ffff;
+  --on-accent: #000000;
+  --logo-ink: #ffffff;
+  --toplap-yellow: #ff55ff;
+  --pop-1: #55ffff;
+  --pop-2: #ff55ff;
+  --pop-3: #ffffff;
+  --pop-4: #55ffff;
+  --pop-5: #ff55ff;
+  --pop-6: #ffffff;
+  --line: #ffffff;
+  --scanline: transparent;
+  --bg-glow: transparent;
+  --bg-center: #000000;
+  --bg-edge: #000000;
+  --shadow-ink: #000000;
+  --outline: #000000;
+  color-scheme: dark;
+}
+html[data-palette="cga"] img, html[data-palette="cga"] video { filter: url(#tv-cga); }
+html:root[data-palette="ega"] {
+  --bg: #0000aa;
+  --fg: #ffffff;
+  --muted: #aaaaaa;
+  --border: #5555ff;
+  --surface: #0000aa;
+  --accent: #ffff55;
+  --accent2: #ff5555;
+  --on-accent: #000000;
+  --logo-ink: #ffffff;
+  --toplap-yellow: #ffff55;
+  --pop-1: #ffff55;
+  --pop-2: #ff55ff;
+  --pop-3: #55ffff;
+  --pop-4: #ff5555;
+  --pop-5: #55ff55;
+  --pop-6: #ffffff;
+  --line: #ffffff;
+  --scanline: transparent;
+  --bg-glow: transparent;
+  --bg-center: #0000aa;
+  --bg-edge: #0000aa;
+  --shadow-ink: #000000;
+  --outline: #000000;
+  color-scheme: dark;
+}
+html[data-palette="ega"] img, html[data-palette="ega"] video { filter: url(#tv-ega) saturate(1.3); }
+/* Phosphor monitors: a soft glow on the text. */
+html[data-palette="crt"] body, html[data-palette="amber"] body { text-shadow: 0 0 3px color-mix(in srgb, var(--fg) 55%, transparent); }
+/* CGA / EGA: hard pixel corners everywhere. */
+html[data-palette="cga"] *, html[data-palette="ega"] * { border-radius: 0 !important; }
+/* Changing channel: the whole screen blinks for a moment. */
+html.tv-switch { animation: tv-switch 0.35s steps(4) both; }
+@keyframes tv-switch {
+  0% { filter: brightness(2.2) contrast(0.5) blur(1px); }
+  50% { filter: brightness(0.4) contrast(1.6); }
+  100% { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { html.tv-switch { animation: none; } }
+
+/* Footer: the credit line on the left, the TV on the right. */
+.site-footer { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }

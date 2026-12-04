@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import RetroTV from '../components/RetroTV.astro';
 import ToplapLogo from '../components/ToplapLogo.astro';
 import { getLangFromUrl, useTranslations, getLocalePath, languages } from '../i18n';
 
@@ -51,6 +52,8 @@ const navLinks = [
     try {
       const saved = localStorage.getItem('theme');
       if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      const palette = localStorage.getItem('palette');   // the footer TV's channel (RetroTV.astro)
+      if (['crt', 'amber', 'cga', 'ega'].includes(palette)) document.documentElement.dataset.palette = palette;
     } catch {}
   </script>
   <title>{pageTitle}</title>
@@ -124,6 +127,7 @@ const navLinks = [
       LiveCoding Strasbourg &mdash; {new Date().getFullYear()}
       &nbsp;·&nbsp; <a href="/rss.xml">RSS</a>
     </p>
+    <RetroTV lang={lang} />
   </footer>
   <script is:inline>
     // Header search: loads /search.json on first focus, matches every word (accents ignored).

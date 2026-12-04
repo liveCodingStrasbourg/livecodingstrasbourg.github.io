@@ -1,0 +1,128 @@
+---
+// Footer: a little pixel TV. Each click changes the channel, which sets the whole site's colour scheme:
+// TOPLAP (the normal one), CRT green phosphor, amber monitor, CGA and EGA. The palettes live in global.css
+// (html[data-palette=…]); photos and videos get a matching filter (the SVG filters below quantise them to the
+// CGA / EGA colours). The choice is kept in localStorage ("palette") and applied in <head> before the page paints.
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const channels = [
+  { id: '', name: 'TOPLAP' },
+  { id: 'crt', name: 'CRT' },
+  { id: 'amber', name: 'AMBER' },
+  { id: 'cga', name: 'CGA' },
+  { id: 'ega', name: 'EGA' },
+];
+const label = fr ? 'Changer de chaîne : palette de couleurs du site' : 'Change channel: the site’s colour scheme';
+---
+<div class="retro-tv">
+  <button type="button" class="tv" aria-label={label} title={label} data-channels={JSON.stringify(channels)}
+          data-now={fr ? 'chaîne' : 'channel'}>
+    <span class="tv__antenna" aria-hidden="true"></span>
+    <span class="tv__body" aria-hidden="true">
+      <span class="tv__screen"><span class="tv__ch">CH 1</span><span class="tv__name">TOPLAP</span></span>
+      <span class="tv__side"><span class="tv__knob"></span><span class="tv__knob"></span><span class="tv__grill"></span></span>
+    </span>
+  </button>
+  <span class="tv__hint" aria-live="polite">{fr ? '← zappez' : '← zap'}</span>
+</div>
+
+<svg class="tv__filters" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="tv-cga" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" />
+    <feComponentTransfer>
+      <feFuncR type="discrete" tableValues="0 0.333 1 1" />
+      <feFuncG type="discrete" tableValues="0 1 0.333 1" />
+      <feFuncB type="discrete" tableValues="0 1 1 1" />
+    </feComponentTransfer>
+  </filter>
+  <filter id="tv-ega" color-interpolation-filters="sRGB">
+    <feComponentTransfer>
+      <feFuncR type="discrete" tableValues="0 0.333 0.667 1" />
+      <feFuncG type="discrete" tableValues="0 0.333 0.667 1" />
+      <feFuncB type="discrete" tableValues="0 0.333 0.667 1" />
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<script is:inline>
+  (() => {
+    const tv = document.querySelector('.tv');
+    if (!tv) return;
+    const root = document.documentElement;
+    const channels = JSON.parse(tv.dataset.channels);
+    const hint = document.querySelector('.tv__hint');
+    const ch = tv.querySelector('.tv__ch'), name = tv.querySelector('.tv__name');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let at = Math.max(0, channels.findIndex(c => c.id === (root.dataset.palette || '')));
+    const show = () => { ch.textContent = `CH ${at + 1}`; name.textContent = channels[at].name; };
+    show();
+    tv.addEventListener('click', () => {
+      at = (at + 1) % channels.length;
+      const id = channels[at].id;
+      if (id) root.dataset.palette = id; else delete root.dataset.palette;
+      try { id ? localStorage.setItem('palette', id) : localStorage.removeItem('palette'); } catch {}
+      show();
+      hint.textContent = `${tv.dataset.now} ${at + 1} : ${channels[at].name}`;   // also read out by screen readers
+      if (!still) {
+        tv.classList.remove('tv--static'); root.classList.remove('tv-switch');
+        void tv.offsetWidth;
+        tv.classList.add('tv--static'); root.classList.add('tv-switch');
+        setTimeout(() => { tv.classList.remove('tv--static'); root.classList.remove('tv-switch'); }, 450);
+      }
+    });
+  })();
+</script>
+
+<style>
+  .retro-tv { display: flex; align-items: flex-end; gap: 0.6rem; }
+  .tv__filters { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .tv {
+    position: relative; display: block; padding: 14px 0 0; border: 0; background: none; cursor: pointer;
+    color: inherit; font: inherit;
+  }
+  /* two antennas */
+  .tv__antenna::before, .tv__antenna::after {
+    content: ''; position: absolute; top: 0; width: 3px; height: 17px; background: var(--line);
+    transform-origin: bottom center;
+  }
+  .tv__antenna::before { left: 30px; transform: rotate(-30deg); }
+  .tv__antenna::after { left: 42px; transform: rotate(30deg); }
+  .tv__body {
+    display: flex; gap: 5px; padding: 5px; width: 96px;
+    background: #3a3346; border: 3px solid var(--line); box-shadow: var(--px) var(--px) 0 var(--pop-2);
+    border-radius: 6px;
+  }
+  .tv:hover .tv__body, .tv:focus-visible .tv__body { box-shadow: calc(var(--px) + 2px) calc(var(--px) + 2px) 0 var(--pop-3); transform: translate(-2px, -2px); }
+  .tv__screen {
+    position: relative; flex: 1; height: 46px; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    background: var(--bg); border: 2px solid #000; border-radius: 9px / 12px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7);
+    font-size: 9px; line-height: 1.1; letter-spacing: 0.04em; font-weight: bold;
+  }
+  .tv__screen::after {   /* scanlines and glass */
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px),
+                radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.18), transparent 55%);
+  }
+  .tv__ch { color: var(--muted); }
+  .tv__name { color: var(--accent); text-shadow: 0 0 4px var(--accent); }
+  .tv__side { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 14px; padding-top: 2px; }
+  .tv__knob { width: 10px; height: 10px; border-radius: 50%; background: #c9c3d6; border: 2px solid #000; }
+  .tv__grill { width: 10px; flex: 1; background: repeating-linear-gradient(0deg, #000 0 2px, transparent 2px 4px); }
+  .tv__hint { font-size: 0.75rem; color: var(--muted); padding-bottom: 0.2rem; min-width: 17ch; }
+  /* channel switch: a burst of static on the little screen */
+  .tv--static .tv__screen::before {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0 2px, rgba(200, 200, 200, 0.8) 2px 3px, transparent 3px 5px);
+    animation: tv-noise 0.45s steps(6) both;
+  }
+  @keyframes tv-noise {
+    0% { background-position: 0 0, 0 0; opacity: 1; }
+    50% { background-position: 7px 3px, -4px 11px; opacity: 1; }
+    100% { background-position: -5px 9px, 6px -7px; opacity: 0; }
+  }
+</style>

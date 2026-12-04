@@ -1,10 +1,11 @@
 ---
 interface Props {
   label: string;
+  id?: string;   // an anchor, for links straight to this section
 }
-const { label } = Astro.props;
+const { label, id } = Astro.props;
 ---
-<div class="frise-heading">
+<div class="frise-heading" id={id}>
   <div class="frise-heading__label">{label}</div>
   <div class="frise-heading__brace"></div>
 </div>

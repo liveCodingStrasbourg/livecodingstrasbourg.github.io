@@ -29,7 +29,7 @@ const picks = await Promise.all(events.map(ev => pickDistinct(ev.data.photos, ev
 ---
 {events.length > 0 && (
   <>
-    <FriseHeading label={heading} />
+    <FriseHeading label={heading} id="events" />
     <div class="chaos-photos">
       {events.map((ev, n) => {
         const title = fr || !ev.data.title_en ? ev.data.title : ev.data.title_en;

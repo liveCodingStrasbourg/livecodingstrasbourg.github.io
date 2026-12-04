@@ -10,7 +10,7 @@ const { lang } = Astro.props;
 const code = (url: string) => url.match(/instagram\.com\/(?:[^/]+\/)?(?:p|reel)\/([^/?#]+)/)?.[1];
 const posts = (insta.posts as string[]).map(code).filter(Boolean) as string[];
 ---
-<FriseHeading label="Instagram" />
+<FriseHeading label="Instagram" id="instagram" />
 <a href={insta.profile} target="_blank" rel="noopener noreferrer" class="insta-follow">
   <span class="insta-follow__handle">{insta.handle}</span>
   <span class="insta-follow__text">

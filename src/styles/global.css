@@ -1665,6 +1665,21 @@ a.tag--link:hover { color: #000; border-color: #000; transform: translate(-1px, 
 .chaos-photos__event:nth-child(6n+5) { --pop: var(--pop-5); }
 .chaos-photos__event:nth-child(6n)   { --pop: var(--pop-6); }
 
+/* ── Media page: jump links to its sections ── */
+.page-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.page-jump a {
+  font-size: 0.8rem; padding: 0.3rem 0.7rem; color: var(--fg); text-decoration: none;
+  border: 2px solid var(--line); background: var(--bg); box-shadow: 3px 3px 0 var(--pop, var(--pop-1));
+}
+.page-jump a:nth-child(4n+1) { --pop: var(--pop-1); }
+.page-jump a:nth-child(4n+2) { --pop: var(--pop-2); }
+.page-jump a:nth-child(4n+3) { --pop: var(--pop-3); }
+.page-jump a:nth-child(4n)   { --pop: var(--pop-4); }
+.page-jump a:hover, .page-jump a:focus-visible { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--pop); }
+.frise-heading[id] { scroll-margin-top: 1rem; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
 /* ── Media page: Instagram ── */
 .insta-follow {
   display: flex;

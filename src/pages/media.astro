@@ -29,13 +29,19 @@ const groups = typeOrder.map(type => ({
 <Base title={t('media.title')}>
   <div class="page-header">
     <h1>{t('media.title')}</h1>
+    <nav class="page-jump" aria-label="Sur cette page">
+      <a href="#events">Soirées & ateliers</a>
+      <a href="#archive">Archives photo</a>
+      <a href="#instagram">Instagram</a>
+      <a href="#logo">Logo</a>
+    </nav>
   </div>
 
   <ChaosPhotos lang="fr" />
 
   {groups.map(({ type, items }) => (
     <>
-      <FriseHeading label={typeLabel[type]} />
+      <FriseHeading label={typeLabel[type]} id={type === 'image' ? 'archive' : type} />
       <div class={type === 'image' ? 'media-thumbs' : undefined}>
       {items.map(item => {
         const title = lang === 'en' && item.data.title_en ? item.data.title_en : item.data.title;
@@ -67,7 +73,7 @@ const groups = typeOrder.map(type => ({
     </>
   ))}
   <InstagramFeed lang="fr" />
-  <FriseHeading label="Logo" />
+  <FriseHeading label="Logo" id="logo" />
   <p class="logo-downloads__credit">Logo dessiné par <strong>Sébastien Poilvert</strong> (520STill). Libre d'utilisation pour parler de TOPLAP Strasbourg et de ses évènements. Cliquez sur un format pour le télécharger.</p>
   <div class="logo-downloads">
     <div class="logo-downloads__tile">

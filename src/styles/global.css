@@ -1448,6 +1448,40 @@ a:hover { text-decoration-color: var(--pop-2); }
 .site-header::after { bottom: 0; }
 .site-footer::before { top: 0; }
 
+/* The strip comes alive now and then: a script in Base.astro sets data-strip on the header or footer to one of
+   these short episodes, at random moments, and removes it when the episode ends. Each ends exactly as the still
+   strip looks, so nothing jumps. Nothing moves for people who ask for less motion. */
+[data-strip="chase"]::after, [data-strip="chase"]::before   { animation: strip-move 3.6s steps(6) both; }
+[data-strip="drift"]::after, [data-strip="drift"]::before   { animation: strip-move 4s ease-in-out both; }
+[data-strip="glitch"]::after, [data-strip="glitch"]::before { animation: strip-glitch 0.5s linear both; }
+[data-strip="sweep"]::after, [data-strip="sweep"]::before   { animation: strip-sweep 1s steps(16) both; }
+[data-strip="blink"]::after, [data-strip="blink"]::before {
+  background-image:
+    linear-gradient(90deg, transparent 0 32px, rgba(255, 255, 255, 0.9) 32px 64px, transparent 64px),
+    repeating-linear-gradient(90deg,
+      var(--pop-1) 0 32px, var(--pop-2) 32px 64px, var(--pop-3) 64px 96px,
+      var(--pop-4) 96px 128px, var(--pop-5) 128px 160px, var(--pop-6) 160px 192px);
+  animation: strip-blink 1.4s steps(1) both;
+}
+@keyframes strip-move { from { background-position: 0 0; } to { background-position: 192px 0; } }
+@keyframes strip-glitch {
+  0%, 100% { background-position: 0 0; filter: none; transform: none; }
+  20% { background-position: -48px 0; filter: invert(1); }
+  40% { background-position: 80px 0; transform: translateY(-2px); }
+  60% { background-position: -16px 0; filter: saturate(3); }
+  80% { background-position: 0 0; filter: none; transform: none; }
+}
+@keyframes strip-sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes strip-blink {
+  0%   { background-size: 224px 100%, auto; background-position: 32px 0, 0 0; }
+  20%  { background-size: 0 0, auto; }
+  35%  { background-size: 224px 100%, auto; background-position: 128px 0, 0 0; }
+  55%  { background-size: 0 0, auto; }
+  70%  { background-size: 224px 100%, auto; background-position: 64px 0, 0 0; }
+  90%, 100% { background-size: 0 0, auto; }
+}
+@media (prefers-reduced-motion: reduce) { [data-strip]::after, [data-strip]::before { animation: none !important; } }
+
 /* Navigation: the current page wears the logo (yellow block, black outline). */
 .site-nav { gap: 0.4rem 0.5rem; margin-top: 0.8rem; margin-bottom: 0.4rem; }
 .site-nav a {

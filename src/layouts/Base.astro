@@ -237,5 +237,27 @@ const navLinks = [
       sync();
     })();
   </script>
+  <script is:inline>
+    // The colour strips under the menu and above the footer play a short random episode now and then (chase, blink,
+    // drift, glitch or sweep; see global.css), each a surprise, never the same one twice in a row.
+    (() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const moves = ['chase', 'blink', 'drift', 'glitch', 'sweep'];
+      const pick = (not) => { let m; do m = moves[Math.floor(Math.random() * moves.length)]; while (m === not); return m; };
+      const run = (el, minGap, maxGap, first) => {
+        let last = '', done;
+        const stop = () => { clearTimeout(done); delete el.dataset.strip; };
+        el.addEventListener('animationend', (e) => { if (e.target === el && e.pseudoElement) stop(); });
+        const next = (wait) => setTimeout(() => {
+          if (!document.hidden) { last = pick(last); stop(); void el.offsetWidth; el.dataset.strip = last; done = setTimeout(stop, 6000); }
+          next(minGap + Math.random() * (maxGap - minGap));
+        }, wait);
+        next(first);
+      };
+      const header = document.querySelector('.site-header'), footer = document.querySelector('.site-footer');
+      if (header) run(header, 5000, 14000, Math.random() < 0.4 ? 300 : 2000 + Math.random() * 4000);
+      if (footer) run(footer, 8000, 20000, 6000 + Math.random() * 6000);
+    })();
+  </script>
 </body>
 </html>

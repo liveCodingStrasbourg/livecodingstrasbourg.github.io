@@ -1,5 +1,6 @@
 // Texts of the Lab page's resource sections (LabIndex.astro), in French and English: course and charter,
-// live coding around the world, and the Strasbourg friend network. Tools (ours and external) come from the
+// live coding around the world (international community, groups near us), and the Strasbourg link directory
+// (friend venues and collectives, musiques actuelles). Tools (ours and external) come from the
 // "tools" collection, projects from the "projects" collection.
 export type LinkItem = { name: string; url: string; desc: string; tag?: string };
 
@@ -77,6 +78,57 @@ const friendsEn: LinkItem[] = [
   { name: 'La Quadrature du Net', url: 'https://www.laquadrature.net/', desc: "French digital-rights advocacy group. Not Strasbourg-local, but a natural ally on privacy and net neutrality issues." },
 ];
 
+const chatFr: LinkItem[] = [
+  { name: "Discord TOPLAP", url: "https://discord.gg/D4Enr5u7Rp", desc: "Le serveur Discord de la communauté TOPLAP : discussions, entraide et annonces, en anglais surtout." },
+  { name: "TOPLAP Social", url: "https://social.toplap.org/", desc: "L'instance Mastodon de la communauté live coding, où beaucoup de groupes et d'artistes publient." },
+  { name: "Liste livecode", url: "https://we.lurk.org/postorius/lists/livecode.we.lurk.org/", desc: "La liste de diffusion historique du live coding, hébergée par lurk.org." },
+];
+
+const chatEn: LinkItem[] = [
+  { name: "TOPLAP Discord", url: "https://discord.gg/D4Enr5u7Rp", desc: "The TOPLAP community's Discord server: discussions, help and announcements, mostly in English." },
+  { name: "TOPLAP Social", url: "https://social.toplap.org/", desc: "The live coding community's Mastodon instance, where many groups and artists post." },
+  { name: "livecode list", url: "https://we.lurk.org/postorius/lists/livecode.we.lurk.org/", desc: "The long-running live coding mailing list, hosted by lurk.org." },
+];
+
+const nearFr: LinkItem[] = [
+  { name: "TOPLAP Karlsruhe", url: "https://toplap-ka.de/", desc: "Les voisins d'outre-Rhin : la communauté live coding de Karlsruhe, ses soirées et ses jams." },
+  { name: "Cookie Collective", url: "https://cookie.paris/", desc: "Collectif parisien d'artistes de la création en temps réel : live coding, demoscene, mapping, jeux vidéo, installations." },
+  { name: "TOPLAP Rennes", url: "https://toplap-rennes.fr/", desc: "Le groupe TOPLAP de Rennes : ateliers, soirées et algoraves en Bretagne." },
+  { name: "Ordinateur dans la tête", url: "https://ordinateurdanslatete.bandcamp.com/", desc: "Le nœud TOPLAP de Lyon : musiques live-codées, à écouter sur leur Bandcamp." },
+];
+
+const nearEn: LinkItem[] = [
+  { name: "TOPLAP Karlsruhe", url: "https://toplap-ka.de/", desc: "Our neighbours across the Rhine: the Karlsruhe live coding community, its nights and jams." },
+  { name: "Cookie Collective", url: "https://cookie.paris/", desc: "A Paris collective of real-time digital artists: live coding, demoscene, mapping, video games, installations." },
+  { name: "TOPLAP Rennes", url: "https://toplap-rennes.fr/", desc: "The Rennes TOPLAP group: workshops, nights and algoraves in Brittany." },
+  { name: "Ordinateur dans la tête", url: "https://ordinateurdanslatete.bandcamp.com/", desc: "The Lyon TOPLAP node: live-coded music, to listen to on their Bandcamp." },
+];
+
+const musicFr: LinkItem[] = [
+  { name: "La Laiterie (Artefact)", url: "https://www.artefact.org/", desc: "Artefact gère et programme depuis 1994 les salles de musiques actuelles de la ville, dont La Laiterie." },
+  { name: "Espace Django", url: "https://www.espacedjango.eu/", desc: "Salle de concerts du Neuhof : programmation, action culturelle et accompagnement d'artistes." },
+  { name: "L'Ososphère", url: "https://www.ososphere.org/", desc: "Évènements autour des cultures électroniques et numériques à Strasbourg." },
+  { name: "Pelpass", url: "https://www.pelpass.net/", desc: "Festival de découvertes au Jardin des Deux Rives, et toute une saison de concerts et de spectacles." },
+  { name: "Molodoï", url: "https://www.molodoi.net/", desc: "Centre autonome jeunes : salle culturelle et sociale autogérée, concerts et soirées." },
+  { name: "FEDELIMA", url: "https://www.fedelima.org/", desc: "Fédération nationale des lieux de musiques actuelles : plus de 150 lieux en France." },
+];
+
+const musicEn: LinkItem[] = [
+  { name: "La Laiterie (Artefact)", url: "https://www.artefact.org/", desc: "Since 1994, Artefact has run and programmed the city's contemporary music venues, including La Laiterie." },
+  { name: "Espace Django", url: "https://www.espacedjango.eu/", desc: "A concert venue in the Neuhof district: programming, cultural outreach and support for artists." },
+  { name: "L'Ososphère", url: "https://www.ososphere.org/", desc: "Events around electronic and digital cultures in Strasbourg." },
+  { name: "Pelpass", url: "https://www.pelpass.net/", desc: "A discovery festival at the Jardin des Deux Rives, and a whole season of concerts and shows." },
+  { name: "Molodoï", url: "https://www.molodoi.net/", desc: "A self-managed youth centre: cultural and social venue, concerts and parties." },
+  { name: "FEDELIMA", url: "https://www.fedelima.org/", desc: "The national federation of contemporary music venues: over 150 venues across France." },
+];
+
 export const docItems = (lang: 'fr' | 'en') => (lang === 'fr' ? docItemsFr : docItemsEn);
-export const world = (lang: 'fr' | 'en') => (lang === 'fr' ? worldFr : worldEn);
-export const friends = (lang: 'fr' | 'en') => (lang === 'fr' ? friendsFr : friendsEn);
+export type LinkGroup = { label: string; items: LinkItem[] };
+/** "Live coding worldwide": the international community (its sites, then where to talk), then groups near us. */
+export const world = (lang: 'fr' | 'en'): LinkGroup[] => lang === 'fr'
+  ? [{ label: 'Communauté internationale', items: [...worldFr, ...chatFr] }, { label: 'Près de chez nous', items: nearFr }]
+  : [{ label: 'International community', items: [...worldEn, ...chatEn] }, { label: 'Near us', items: nearEn }];
+/** The Strasbourg link directory: friend venues and collectives, then contemporary music (musiques actuelles). */
+export const friends = (lang: 'fr' | 'en'): LinkGroup[] => lang === 'fr'
+  ? [{ label: 'Lieux et collectifs amis', items: friendsFr }, { label: 'Musiques actuelles', items: musicFr }]
+  : [{ label: 'Friend venues and collectives', items: friendsEn }, { label: 'Contemporary music venues', items: musicEn }];

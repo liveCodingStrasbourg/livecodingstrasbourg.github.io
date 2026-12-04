@@ -74,13 +74,23 @@ const jumps = fr
   ))}
 
   <FriseHeading label={fr ? 'Le live coding dans le monde' : 'Live coding worldwide'} id="world" />
-  <FriseBar items={world(lang)} />
+  {world(lang).map(({ label, items }) => (
+    <>
+      <h3 class="lab-subhead">{label}</h3>
+      <FriseBar items={items} />
+    </>
+  ))}
 
   <FriseHeading label={fr ? 'Linkothèque' : 'Link directory'} id="links" />
   <p class="lab-note">{fr
-    ? 'Le réseau ami à Strasbourg : lieux, hackerspaces et collectifs proches de nos valeurs.'
-    : 'The friend network in Strasbourg: venues, hackerspaces and collectives close to our values.'}</p>
-  <FriseBar items={friends(lang)} />
+    ? 'Le réseau ami à Strasbourg : lieux, hackerspaces et collectifs proches de nos valeurs, et les scènes de musiques actuelles.'
+    : 'The friend network in Strasbourg: venues, hackerspaces and collectives close to our values, and the contemporary music scene.'}</p>
+  {friends(lang).map(({ label, items }) => (
+    <>
+      <h3 class="lab-subhead">{label}</h3>
+      <FriseBar items={items} />
+    </>
+  ))}
 </Base>
 
 <style>

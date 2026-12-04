@@ -27,8 +27,8 @@ const shareDesc = desc.length > 160 ? desc.slice(0, 157).replace(/\s+\S*$/, '') 
 ---
 <Base title={title} description={shareDesc} image={data.cover_image}>
   <p style="font-size:0.82rem;margin-bottom:1.2rem">
-    <a href={fr ? '/projects' : '/en/projects'}>← {fr ? 'Projets' : 'Projects'}</a>
-    {series && <> · <a href={`${fr ? '/projects' : '/en/projects'}#${data.series}`}>{fr ? series.title : series.title_en}</a></>}
+    <a href={fr ? '/lab#projects' : '/en/lab#projects'}>← Lab</a>
+    {series && <> · <a href={`${fr ? '/lab' : '/en/lab'}#${data.series}`}>{fr ? series.title : series.title_en}</a></>}
   </p>
 
   {data.cover_image && <img src={data.cover_image} alt={title} class="event-cover" />}

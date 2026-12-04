@@ -1,0 +1,91 @@
+---
+// The Lab page (FR and EN): what the community makes, then what to learn and where to go. It brings together
+// the former Projects and Ressources pages (their old addresses redirect here, see astro.config.mjs).
+//   #projects  open calls, works to play here (#play), series, other projects   (ProjectsBody)
+//   #our-tools tools made by the community                                      (tools collection, community: true)
+//   #learn     course and charter                                               (lib/resources.ts)
+//   #tools     external live coding environments, by category                   (tools collection)
+//   #world     live coding around the world: Algorave, TOPLAP…                  (lib/resources.ts)
+//   #links     the Strasbourg friend network                                    (lib/resources.ts)
+import Base from '../layouts/Base.astro';
+import FriseBar from './FriseBar.astro';
+import FriseHeading from './FriseHeading.astro';
+import ProjectsBody from './ProjectsBody.astro';
+import { getCollection } from 'astro:content';
+import { docItems, world, friends } from '../lib/resources';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+
+const allTools = await getCollection('tools');
+const toolItem = (tool: (typeof allTools)[number]) => ({
+  name: tool.data.name,
+  tag: tool.data.language,
+  desc: !fr && tool.data.description_en ? tool.data.description_en : tool.data.description,
+  url: tool.data.url,
+});
+const byName = (a: (typeof allTools)[number], b: (typeof allTools)[number]) => a.data.name.localeCompare(b.data.name);
+const ourTools = allTools.filter(tool => tool.data.community).sort(byName).map(toolItem);
+const categories = [
+  { cat: 'audio', label: 'Audio' },
+  { cat: 'visual', label: fr ? 'Visuel' : 'Visual' },
+  { cat: 'other', label: fr ? 'Autre' : 'Other' },
+] as const;
+const external = categories
+  .map(({ cat, label }) => ({ label, list: allTools.filter(tool => !tool.data.community && tool.data.category === cat).sort(byName).map(toolItem) }))
+  .filter(g => g.list.length > 0);
+
+const jumps = fr
+  ? [['play', 'Jouer'], ['projects', 'Projets'], ['our-tools', 'Nos outils'], ['learn', 'Apprendre'], ['tools', 'Environnements'], ['world', 'Dans le monde'], ['links', 'Linkothèque']]
+  : [['play', 'Play'], ['projects', 'Projects'], ['our-tools', 'Our tools'], ['learn', 'Learn'], ['tools', 'Environments'], ['world', 'Worldwide'], ['links', 'Link directory']];
+---
+<Base
+  title="Lab"
+  description={fr
+    ? 'Le lab de TOPLAP Strasbourg : projets de la communauté, œuvres à jouer dans le navigateur, outils maison, cours de live coding et liens.'
+    : 'The TOPLAP Strasbourg lab: community projects, works to play in your browser, home-made tools, a live coding course and links.'}
+>
+  <div class="page-header">
+    <h1>Lab</h1>
+    <p style="color:var(--muted)">{fr
+      ? 'Ce que la communauté fabrique, et de quoi apprendre et explorer le live coding.'
+      : 'What the community makes, and what you need to learn and explore live coding.'}</p>
+    <nav class="page-jump" aria-label={fr ? 'Sur cette page' : 'On this page'}>
+      {jumps.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </nav>
+  </div>
+
+  <FriseHeading label={fr ? 'Projets' : 'Projects'} id="projects" />
+  <ProjectsBody lang={lang} />
+
+  <FriseHeading label={fr ? 'Outils faits par la communauté' : 'Community-built tools'} id="our-tools" />
+  <FriseBar items={ourTools} />
+
+  <FriseHeading label={fr ? 'Apprendre' : 'Learn'} id="learn" />
+  <FriseBar items={docItems(lang)} />
+
+  <FriseHeading label={fr ? 'Environnements de live coding' : 'Live coding environments'} id="tools" />
+  {external.map(({ label, list }) => (
+    <>
+      <h3 class="lab-subhead">{label}</h3>
+      <FriseBar items={list} />
+    </>
+  ))}
+
+  <FriseHeading label={fr ? 'Le live coding dans le monde' : 'Live coding worldwide'} id="world" />
+  <FriseBar items={world(lang)} />
+
+  <FriseHeading label={fr ? 'Linkothèque' : 'Link directory'} id="links" />
+  <p class="lab-note">{fr
+    ? 'Le réseau ami à Strasbourg : lieux, hackerspaces et collectifs proches de nos valeurs.'
+    : 'The friend network in Strasbourg: venues, hackerspaces and collectives close to our values.'}</p>
+  <FriseBar items={friends(lang)} />
+</Base>
+
+<style>
+  .lab-subhead { color: var(--accent2); margin: 1rem 0 0.3rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .lab-note { font-size: 0.82rem; color: var(--muted); margin: 0.3rem 0 0.6rem; }
+  /* the "Play" section is reached from the jump menu: keep it clear of the top edge */
+  :global(#play) { scroll-margin-top: 1rem; }
+</style>

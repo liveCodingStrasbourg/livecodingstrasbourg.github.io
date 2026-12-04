@@ -1,14 +1,11 @@
 ---
-// Projects page (FR and EN): open calls first, then series as groups, then the
-// other projects. Every card links to the project's own page.
-import Base from '../layouts/Base.astro';
+// The projects part of the Lab page (LabIndex.astro): open calls first, then the works to play right here
+// (#play), series as groups, then the other projects. Every card links to the project's own page.
 import { getCollection } from 'astro:content';
-import { useTranslations } from '../i18n';
 import { SERIES, bySeriesOrder, isOpenCall, projectPath, projectTitle } from '../lib/projects';
 
 interface Props { lang: 'fr' | 'en' }
 const { lang } = Astro.props;
-const t = useTranslations(lang);
 
 const all = await getCollection('projects');
 const desc = (p: (typeof all)[number]) => (lang === 'en' && p.data.description_en) ? p.data.description_en : p.data.description;
@@ -29,12 +26,6 @@ const others = all
 
 const deadlineStr = (d: Date) => d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
-<Base title={t('projects.title')}>
-  <div class="page-header">
-    <h1>{t('projects.title')}</h1>
-    <p style="color:var(--muted)">{t('projects.subtitle')}</p>
-  </div>
-
   {open.map(p => (
     <a href={projectPath(p.id, lang)} class="card card--open-call project-open" id={p.id}>
       <div class="open-call__badge">{lang === 'fr' ? `Appel ouvert · jusqu'au ${deadlineStr(p.data.deadline!)}` : `Open call · until ${deadlineStr(p.data.deadline!)}`}</div>
@@ -45,7 +36,7 @@ const deadlineStr = (d: Date) => d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 
   ))}
 
   {playable.length > 0 && (
-    <section class="project-play">
+    <section class="project-play" id="play">
       <div class="project-series__head">
         <div class="project-series__label project-play__label">{lang === 'fr' ? 'En direct' : 'Live'}</div>
         <h2>{lang === 'fr' ? 'À essayer ici, maintenant' : 'Try it here, now'}</h2>
@@ -101,4 +92,3 @@ const deadlineStr = (d: Date) => d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 
       </a>
     ))}
   </div>
-</Base>

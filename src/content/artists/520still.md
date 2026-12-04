@@ -1,5 +1,6 @@
 ---
 slug: 520still
+image: "/images/artists/520still.webp"
 collective: true
 name: "520STill"
 tools:

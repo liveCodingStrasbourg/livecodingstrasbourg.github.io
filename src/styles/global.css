@@ -1491,10 +1491,17 @@ a:hover { text-decoration-color: var(--pop-2); }
 }
 .site-nav a:hover {
   color: #000;
-  background: var(--pop-3);
+  background: var(--pop, var(--pop-3));
   border-color: #000;
   text-decoration: none;
 }
+/* Each menu item lights up in its own strip colour, in the strip's order. */
+.site-nav a:nth-of-type(6n+1) { --pop: var(--pop-1); }
+.site-nav a:nth-of-type(6n+2) { --pop: var(--pop-2); }
+.site-nav a:nth-of-type(6n+3) { --pop: var(--pop-3); }
+.site-nav a:nth-of-type(6n+4) { --pop: var(--pop-4); }
+.site-nav a:nth-of-type(6n+5) { --pop: var(--pop-5); }
+.site-nav a:nth-of-type(6n)   { --pop: var(--pop-6); }
 .site-nav a[aria-current="page"] {
   color: #000;
   background: var(--toplap-yellow);

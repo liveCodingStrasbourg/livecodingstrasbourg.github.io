@@ -47,12 +47,13 @@ npm run build
 |---|---|
 | Events, workshops, Chaos Labs | `src/content/agenda/*.md` |
 | Artists (Artists page + pop-ups on events) | `src/content/artists/*.md` |
-| Software on the Resources page | `src/content/tools/*.md` |
+| Software on the Lab page (ours and external) | `src/content/tools/*.md` |
 | Photos / videos / audio on the Media page | `src/content/media/*.md` |
-| Projects page | `src/content/projects/*.md` |
+| Projects on the Lab page | `src/content/projects/*.md` |
 | Images | `public/images/…` |
 | Contact page (email, Discord, socials) | `src/pages/contact.astro` and `src/pages/en/contact.astro` |
-| Resources page: documentation row and "Linkothèque" | `src/pages/ressources.astro` and `src/pages/en/ressources.astro` |
+| Lab page: "Apprendre" row, "Live coding worldwide" and "Linkothèque" (FR and EN) | `src/lib/resources.ts` |
+| Lab page layout and section order | `src/components/LabIndex.astro` |
 | Charter | `src/pages/ressources/charte.astro` and `src/pages/en/ressources/charte.astro` |
 | Course "Introduction au live coding" | `src/pages/ressources/cours-live-coding.astro` |
 | Homepage text and buttons | `src/pages/index.astro` and `src/pages/en/index.astro` |
@@ -177,7 +178,7 @@ Details:
   (and on the homepage when it's the next event), instead of `cover_image`.
   For YouTube, use `video_url` instead.
 - **`tools`**: a tool links to its website when it has the same name as an
-  entry on the Resources page (`src/content/tools/`); otherwise it's plain text.
+  entry on the Lab page (`src/content/tools/`); otherwise it's plain text.
 - **`short`**: short address for flyers, e.g. `short: "chaos-lab-13"` gives
   livecodingstrasbourg.github.io/chaos-lab-13. Without it, an event gets one
   automatically from its file name minus the date, when that name is unique
@@ -239,7 +240,7 @@ bio_en: "English bio…"                # optional
 ## Resources: tools & software
 
 One file per tool in `src/content/tools/`, e.g. `ibniz.md`. They appear
-automatically on the Resources page, sorted alphabetically.
+automatically on the Lab page, sorted alphabetically.
 
 ```yaml
 ---
@@ -280,8 +281,8 @@ description_en: "…"                    # optional
 
 ## Projects
 
-One file per project in `src/content/projects/`, sorted alphabetically on the
-Projects page.
+One file per project in `src/content/projects/`, sorted alphabetically in the
+Projects part of the Lab page (`/lab`; the old `/projects` address redirects there).
 
 ```yaml
 ---
@@ -356,7 +357,7 @@ site from building:
 Adding a new value to a fixed category is a code change: add it in
 `src/content.config.ts` **and** give it a label in the page that displays it
 (`typeLabel` in `src/pages/agenda.astro` and `src/pages/en/agenda.astro`, or
-`categoryLabel` in the two `ressources.astro`, or `typeLabel` in the two
+`categories` in `src/components/LabIndex.astro`, or `typeLabel` in the two
 `media.astro`).
 
 ---
@@ -369,10 +370,10 @@ Adding a new value to a fixed category is a code change: add it in
 - **Contact page**: the list at the top of `src/pages/contact.astro` **and**
   `src/pages/en/contact.astro` (email, Discord, YouTube, Facebook). Each line has
   a `label`, the displayed `value`, and the `url`.
-- **Linkothèque** (friend venues & collectives on the Resources page): the
-  `friends` list in `src/pages/ressources.astro` **and** `src/pages/en/ressources.astro`.
-- **Documentation row** on the Resources page: the `docItems` list in the same
-  two files.
+- **Lab page links** (`/lab`, which replaced the Projects and Ressources pages):
+  everything is in `src/lib/resources.ts`, a French and an English list each:
+  `docItems` (the "Apprendre" row: course, charter), `world` (live coding
+  worldwide: Algorave, TOPLAP…) and `friends` (the Strasbourg "Linkothèque").
 - **Links between pages of the site** start with `/`: `/agenda`, `/contact`,
   `/ressources/charte`. For the English version, add `/en`: `/en/agenda`.
 - **Redirects** (when a page moved or was renamed): add a line in `redirects`

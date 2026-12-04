@@ -130,7 +130,7 @@ To *embed* one video in the page instead, use
    events where they're listed under `participants`, as long as it's spelled
    like `name`.
 
-### Add a tool / software to the Resources page
+### Add a tool / software to the Lab page
 
 Create `src/content/tools/tool-name.md` (copy `ibniz.md`). `category` must be
 `audio`, `visual` or `other`; `url` must start with `https://` or `http://`.
@@ -149,8 +149,8 @@ Edit the `links` list at the top of **both** `src/pages/contact.astro` and
 
 ### Change the friend venues list (Linkothèque)
 
-Edit the `friends` list in **both** `src/pages/ressources.astro` and
-`src/pages/en/ressources.astro`.
+Edit the `friendsFr` **and** `friendsEn` lists in `src/lib/resources.ts`
+(the worldwide links are `worldFr` / `worldEn` in the same file).
 
 ### Change the homepage text, FAQ, charter
 

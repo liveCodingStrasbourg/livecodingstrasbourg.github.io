@@ -22,6 +22,9 @@ export default defineConfig({
     '/en/projects': '/en/lab#projects',
     '/ressources': '/lab#learn',
     '/en/ressources': '/en/lab#learn',
+    // the 18 December event was first announced as a workshop showcase
+    '/agenda/2026-12-18-restitution-shadok': '/agenda/2026-12-18-concert-shadok',
+    '/en/agenda/2026-12-18-restitution-shadok': '/en/agenda/2026-12-18-concert-shadok',
     '/chaos-labs': '/agenda',
     '/en/chaos-labs': '/en/agenda',
     '/chaos-labs/2022-07-chaos-lab-1': '/agenda/2022-07-chaos-lab-1',

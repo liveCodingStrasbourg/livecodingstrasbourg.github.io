@@ -16,7 +16,7 @@ links:
   - label: "SoundCloud"
     url: "https://soundcloud.com/crashserver"
   - label: "Instagram"
-    url: "https://www.instagram.com/crashserver/"
+    url: "https://www.instagram.com/crashserverlive/"
   - label: "Mastodon"
     url: "https://mamot.fr/@crashserver"
 bio: "Duo de live coding strasbourgeois composé de SVDK & ZBDM. À la frontière de la noise, du transhumanisme et de l'IDM. Organisateurs et figures centrales de la scène Chaos Lab."

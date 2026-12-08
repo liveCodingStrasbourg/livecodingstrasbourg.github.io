@@ -19,7 +19,7 @@ details: |
 
   Plus de détails à venir, avec un retour plus approfondi.
 
-  Ce qui sera créé pendant le cycle d'ateliers pourra être joué lors de la restitution publique au Shadok, le 18 décembre.
+  Prochain rendez-vous au Shadok : [le concert du 18 décembre](/agenda/2026-12-18-concert-shadok), live coding, oscilloscopes et arts visuels.
 details_en: |
   We spent the evening on [shadokmapping](https://svdk.fr/work/shadokmapping/), the collaborative mapping tool TOPLAP Strasbourg made for the Shadok workshops. It was a bit chaotic, but easy to set up, with a real experimental-mode mood.
 

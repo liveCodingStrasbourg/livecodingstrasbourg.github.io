@@ -19,6 +19,6 @@ links:
     url: "https://www.instagram.com/crashserverlive/"
   - label: "Mastodon"
     url: "https://mamot.fr/@crashserver"
-bio: "Duo de live coding strasbourgeois composé de SVDK & ZBDM. À la frontière de la noise, du transhumanisme et de l'IDM. Organisateurs et figures centrales de la scène Chaos Lab."
-bio_en: "Strasbourg live coding duo made up of SVDK & ZBDM. At the crossroads of noise, transhumanism and IDM. Organisers and central figures of the Chaos Lab scene."
+bio: "Crash Server, composé de SVDK & ZBDM. Leur musique est créée en direct à l'aide de lignes de code informatique, transformant ainsi le langage de programmation en musique. En live, rien n'est prévu, rien n'est à prévoir. Il y a autant de probabilité que ça joue gabber à tendance rock que symphonie nihiliste à tendance new age. Ou autre chose. Ou le public décide. Ou le serveur. Tout est possible. Tant que le serveur CRASH."
+bio_en: "Crash Server is SVDK & ZBDM. Their music is made live with lines of computer code, turning a programming language into music. Live, nothing is planned and nothing can be. It is as likely to play rock-leaning gabber as a new-age-leaning nihilist symphony. Or something else. Or the audience decides. Or the server does. Anything is possible. As long as the server CRASHES."
 ---

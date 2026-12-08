@@ -1,0 +1,67 @@
+---
+// Event page: the key facts in one box (when, what time, where, how much).
+import { splitLocation } from '../lib/events';
+
+interface Props {
+  data: { date: Date; time_start?: string; time_end?: string; duration?: string; location?: string; price?: string; price_en?: string };
+  lang: 'fr' | 'en';
+}
+const { data, lang } = Astro.props;
+const fr = lang === 'fr';
+const date = new Date(data.date).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const time = data.time_start
+  ? (data.time_end ? `${data.time_start} – ${data.time_end}` : (fr ? `dès ${data.time_start}` : `from ${data.time_start}`))
+  : data.duration;
+const place = splitLocation(data.location);
+const map = data.location ? `https://www.openstreetmap.org/search?query=${encodeURIComponent(data.location)}` : undefined;
+const price = !fr && data.price_en ? data.price_en : data.price;
+---
+<dl class="event-facts">
+  <div class="event-facts__item" style="--pop: var(--pop-1)">
+    <dt>{fr ? 'Quand' : 'When'}</dt>
+    <dd>{date}</dd>
+  </div>
+  {time && (
+    <div class="event-facts__item" style="--pop: var(--pop-2)">
+      <dt>{fr ? 'Horaire' : 'Time'}</dt>
+      <dd>{time}</dd>
+    </div>
+  )}
+  {place && (
+    <div class="event-facts__item event-facts__item--wide" style="--pop: var(--pop-3)">
+      <dt>{fr ? 'Où' : 'Where'}</dt>
+      <dd>
+        <strong>{place.venue}</strong>
+        {place.address && <span class="event-facts__address">{place.address}</span>}
+        <a href={map} target="_blank" rel="noopener noreferrer" class="event-facts__map">{fr ? 'Plan ↗' : 'Map ↗'}</a>
+      </dd>
+    </div>
+  )}
+  {price && (
+    <div class="event-facts__item" style="--pop: var(--pop-4)">
+      <dt>{fr ? 'Entrée' : 'Entry'}</dt>
+      <dd>{price}</dd>
+    </div>
+  )}
+</dl>
+
+<style>
+  .event-facts {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px;
+    margin: 0 0 1.6rem; padding: 0;
+  }
+  .event-facts__item {
+    margin: 0; padding: 0.6rem 0.8rem 0.7rem;
+    border: 2px solid var(--line); border-top: var(--px) solid var(--pop);
+    box-shadow: 3px 3px 0 var(--pop); background: var(--bg);
+  }
+  .event-facts__item--wide { grid-column: span 2; }
+  @media (max-width: 520px) { .event-facts__item--wide { grid-column: auto; } }
+  .event-facts dt {
+    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.2rem;
+  }
+  .event-facts dd { margin: 0; font-weight: bold; line-height: 1.4; }
+  .event-facts dd::first-letter { text-transform: uppercase; }
+  .event-facts__address { display: block; font-weight: normal; font-size: 0.82rem; color: var(--muted); }
+  .event-facts__map { display: inline-block; margin-top: 0.25rem; font-size: 0.78rem; font-weight: normal; }
+</style>

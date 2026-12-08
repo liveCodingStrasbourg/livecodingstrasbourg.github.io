@@ -1,0 +1,98 @@
+---
+// Homepage (FR and EN): the highlight event in a big card, then the other upcoming dates in a short list.
+// The highlight is the next concert, Chaos Lab or jam (a workshop happening before it is listed just below),
+// or simply the next event when no such night is planned.
+import { getCollection } from 'astro:content';
+import EventCover from './EventCover.astro';
+import { isUpcoming, typeLabel, splitLocation, splitParticipant } from '../lib/events';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const base = fr ? '/agenda/' : '/en/agenda/';
+
+const upcoming = (await getCollection('agenda'))
+  .filter(e => isUpcoming(e.data.date))
+  .sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+type Ev = (typeof upcoming)[number];
+const featured = upcoming.find(e => e.data.type !== 'atelier' && e.data.type !== 'other') ?? upcoming[0];
+const others = upcoming.filter(e => e !== featured).slice(0, 3);
+
+const title = (ev: Ev) => (!fr && ev.data.title_en ? ev.data.title_en : ev.data.title);
+const date = (ev: Ev, opts: Intl.DateTimeFormatOptions) => ev.data.date.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { timeZone: 'UTC', ...opts });
+const lineup = featured?.data.participants.map(splitParticipant).filter(p => !p.role).map(p => p.name) ?? [];
+const price = featured && (!fr && featured.data.price_en ? featured.data.price_en : featured.data.price);
+const isNext = featured === upcoming[0];
+---
+{featured && (
+  <a href={`${base}${featured.id}`} class="next-event">
+    <EventCover event={featured} alt={title(featured)} class="next-event__cover" ratio="1/1" />
+    <div class="next-event__body">
+      <div class="next-event__eyebrow">
+        {isNext ? (fr ? 'Prochain évènement' : 'Next event') : (fr ? 'À ne pas manquer' : 'Don’t miss')} · {typeLabel(featured.data.type, lang)}
+      </div>
+      <div class="next-event__title">{title(featured)}</div>
+      <div class="next-event__meta">
+        <strong class="next-event__date">{date(featured, { weekday: 'long', day: 'numeric', month: 'long' })}</strong>
+        {featured.data.time_start && ` · ${featured.data.time_start}`}
+        {featured.data.location && ` · ${splitLocation(featured.data.location)!.venue}`}
+        {price && ` · ${price}`}
+      </div>
+      {lineup.length > 0 && <div class="next-event__lineup">{lineup.join(' · ')}</div>}
+      <span class="next-event__more">{fr ? 'Programme et infos →' : 'Line-up and details →'}</span>
+    </div>
+  </a>
+)}
+
+{others.length > 0 && (
+  <div class="home-dates">
+    <div class="home-dates__label">{fr ? 'Aussi au programme' : 'Also coming up'}</div>
+    <ul>
+      {others.map((ev, i) => (
+        <li style={`--pop: var(--pop-${(i % 5) + 3})`}>
+          <a href={`${base}${ev.id}`}>
+            <span class="home-dates__stamp">
+              <span class="home-dates__day">{date(ev, { day: 'numeric' })}</span>
+              <span class="home-dates__month">{date(ev, { month: 'short' }).replace('.', '')}</span>
+            </span>
+            <span class="home-dates__text">
+              <span class="home-dates__title">{title(ev)}</span>
+              <span class="home-dates__meta">
+                {typeLabel(ev.data.type, lang)}
+                {ev.data.time_start && ` · ${ev.data.time_start}`}
+                {ev.data.location && ` · ${splitLocation(ev.data.location)!.venue}`}
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a href={fr ? '/agenda' : '/en/agenda'} class="home-dates__all">{fr ? 'Tout l’agenda →' : 'Full agenda →'}</a>
+  </div>
+)}
+
+<style>
+  .next-event__meta { line-height: 1.5; }
+  .next-event__date::first-letter { text-transform: uppercase; }
+  .next-event__lineup { margin-top: 0.6rem; font-size: 0.85rem; line-height: 1.5; color: var(--fg); }
+  .next-event__more { display: inline-block; margin-top: 0.8rem; font-size: 0.8rem; color: var(--accent); }
+  .home-dates { margin: -0.6rem 0 2rem; }
+  .home-dates__label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.5rem; }
+  .home-dates ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .home-dates li a {
+    display: flex; align-items: center; gap: 0.9rem; padding: 0.45rem 0.7rem; text-decoration: none; color: inherit;
+    border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--pop);
+  }
+  .home-dates li a:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--pop); }
+  .home-dates li a:hover .home-dates__title { color: var(--accent); }
+  .home-dates__stamp {
+    flex: none; width: 3.2rem; text-align: center; line-height: 1.05; padding: 0.2rem 0;
+    background: var(--pop); color: #000; border: 2px solid #000;
+  }
+  .home-dates__day { display: block; font-size: 1.15rem; font-weight: bold; }
+  .home-dates__month { display: block; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .home-dates__text { display: flex; flex-direction: column; min-width: 0; }
+  .home-dates__title { font-weight: bold; }
+  .home-dates__meta { font-size: 0.78rem; color: var(--muted); }
+  .home-dates__all { display: inline-block; margin-top: 0.6rem; font-size: 0.82rem; }
+</style>

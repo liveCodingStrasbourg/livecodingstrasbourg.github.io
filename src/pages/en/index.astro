@@ -1,10 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
-import GeneratedCover from '../../components/GeneratedCover.astro';
-import EventCover from '../../components/EventCover.astro';
 import ToplapLogo from '../../components/ToplapLogo.astro';
 import FriseHeading from '../../components/FriseHeading.astro';
 import OpenCallNote from '../../components/OpenCallNote.astro';
+import HomeEvents from '../../components/HomeEvents.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n';
 import { getCollection } from 'astro:content';
 import { isUpcoming } from '../../lib/events';
@@ -12,25 +11,7 @@ import { isUpcoming } from '../../lib/events';
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const allEvents = await getCollection('agenda');
-const upcoming = allEvents
-  .filter(e => isUpcoming(e.data.date))
-  .sort((a, b) => new Date(a.data.date).getTime() - new Date(b.data.date).getTime())
-  .slice(0, 4);
-
-const [next, ...rest] = upcoming;
-
-function eventTitle(ev: (typeof upcoming)[number]) {
-  return ev.data.title_en ?? ev.data.title;
-}
-function eventDesc(ev: (typeof upcoming)[number]) {
-  return ev.data.description_en ?? ev.data.description;
-}
-function eventDate(ev: (typeof upcoming)[number]) {
-  return new Date(ev.data.date).toLocaleDateString('en-GB', {
-    day: 'numeric', month: 'long', year: 'numeric'
-  });
-}
+const upcoming = (await getCollection('agenda')).filter(e => isUpcoming(e.data.date));
 ---
 <Base>
   <div class="home-hero">
@@ -42,20 +23,7 @@ function eventDate(ev: (typeof upcoming)[number]) {
     </div>
   </div>
 
-  {next && (
-    <a href={`/en/agenda/${next.id}`} class="next-event">
-      <EventCover event={next} alt={eventTitle(next)} class="next-event__cover" ratio="1/1" />
-      <div class="next-event__body">
-        <div class="next-event__eyebrow">Next event</div>
-        <div class="next-event__title">{eventTitle(next)}</div>
-        <div class="next-event__meta">
-          {eventDate(next)}
-          {next.data.time_start ? ` — ${next.data.time_start}` : ''}
-          {next.data.location ? ` — ${next.data.location}` : ''}
-        </div>
-      </div>
-    </a>
-  )}
+  <HomeEvents lang={lang} />
 
   <OpenCallNote lang="en" />
 
@@ -73,25 +41,6 @@ function eventDate(ev: (typeof upcoming)[number]) {
     Our recurring events — the <strong>Chaos Labs</strong> — bring together live coders, VJs and audiences in an algorave spirit: projected code, music generated live, real-time image. Between shows, <strong>workshops</strong> open to all levels keep transmission going day to day.
   </p>
 
-  {rest.length > 0 && (
-    <>
-      <FriseHeading label="Also coming up" />
-      <div class="card-grid">
-        {rest.map(ev => (
-          <div class="card">
-            <div class="card__meta">
-              {eventDate(ev)}
-              {ev.data.time_start ? ` — ${ev.data.time_start}` : ''}
-              {ev.data.location ? ` — ${ev.data.location}` : ''}
-            </div>
-            <div class="card__title">{eventTitle(ev)}</div>
-            <p style="font-size:0.85rem;color:var(--muted);margin:0">{eventDesc(ev)}</p>
-            {ev.data.tags?.map((tag: string) => <span class="tag">{tag}</span>)}
-          </div>
-        ))}
-      </div>
-    </>
-  )}
 
   {upcoming.length === 0 && (
     <>

@@ -132,6 +132,8 @@ time_start: "18h"                                       # optional
 time_end: "22h"                                         # optional
 duration: "21h++"                                       # optional, free text, instead of times
 location: "Le Shadok, 25 Presqu'île André Malraux, 67100 Strasbourg"   # optional
+price: "Prix libre"                                     # optional – entry, shown in the info boxes
+price_en: "Pay what you want"                           # optional
 subtitle: "Thème : les filtres"                         # optional, shown in orange under the title
 subtitle_en: "Theme: filters"                           # optional
 description: "Texte en français…"                       # required
@@ -167,10 +169,18 @@ Details:
 
 - **`type`** must be one of: `atelier` (default), `chaos-lab`, `concert`,
   `jam`, `other`. It sets the label on the card ("Atelier", "Chaos Lab", …).
-- **`participants`**: if a name matches an artist file (see [Artists](#artists)),
-  it becomes clickable and opens a pop-up with the bio and links. Matching
-  ignores case, spaces and anything in parentheses, so
-  `Crash Server (Strasbourg, FR)` still matches `Crash Server`.
+- **Event page layout**: the type label and title, then four info boxes (date,
+  time, place with a map link, `price`), the `description` as the lead text,
+  then `details`, then the line-up.
+- **`participants`**: shown on the event page as line-up cards with the
+  artist's picture, bio and links when the name matches an artist file (see
+  [Artists](#artists)); without one, the card just shows the name ("Présentation
+  à venir" for upcoming events). Matching ignores case, spaces and anything in
+  parentheses. Text in parentheses is shown as a role label, and people with a
+  role come last: `Aurélie Verdun (scénographie)`.
+- **Homepage**: the big card shows the next concert, Chaos Lab or jam (with its
+  line-up and price), even if a workshop comes first; the next other dates are
+  listed just below it.
 - **`teaser`** is for a video *file* (e.g. a square teaser): put the `.mp4` in
   `public/videos/` (H.264, ideally under ~15 MB — export a "web" version) and
   write its path starting with `/videos/`. It shows with play controls under the

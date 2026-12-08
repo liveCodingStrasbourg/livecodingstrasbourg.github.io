@@ -1,0 +1,79 @@
+---
+// Event page: the line-up as cards (picture, name, role, bio, links), from the artists collection.
+// Names are matched like everywhere else (case, spaces and "(role)" ignored); a role in brackets
+// ("Aurélie Verdun (scénographie)") is shown as a label. People without an artist entry get a plain card.
+import { getCollection } from 'astro:content';
+import GeneratedCover from './GeneratedCover.astro';
+import FriseHeading from './FriseHeading.astro';
+import { artistKey, hasArtistPage, artistPagePath } from '../lib/artists';
+import { splitParticipant } from '../lib/events';
+
+interface Props { participants: string[]; lang: 'fr' | 'en'; upcoming?: boolean }
+const { participants, lang, upcoming = false } = Astro.props;
+const fr = lang === 'fr';
+const artists = await getCollection('artists');
+const byKey = new Map(artists.map(a => [artistKey(a.data.name), a]));
+
+const people = participants.map(raw => {
+  const { name, role } = splitParticipant(raw);
+  const artist = byKey.get(artistKey(name));
+  const bio = artist && (!fr && artist.data.bio_en ? artist.data.bio_en : artist.data.bio);
+  return { name: artist?.data.name ?? name, role, artist, bio };
+});
+// Performers first, then the people with a role (scenography, sound…), each in the given order.
+const ordered = [...people.filter(p => !p.role), ...people.filter(p => p.role)];
+const pops = ['--pop-1', '--pop-2', '--pop-3', '--pop-4', '--pop-5', '--pop-6'];
+---
+<section class="lineup">
+  <FriseHeading label={fr ? 'Line-up' : 'Line-up'} id="line-up" />
+  <ul class="lineup__grid">
+    {ordered.map((p, i) => (
+      <li class="lineup__card" style={`--pop: var(${pops[i % pops.length]})`}>
+        <div class="lineup__pic">
+          {p.artist?.data.image ? <img src={p.artist.data.image} alt="" loading="lazy" /> : <GeneratedCover seed={p.name} ratio="1/1" />}
+        </div>
+        <div class="lineup__body">
+          <h3 class="lineup__name">
+            {p.artist && hasArtistPage(p.artist) ? <a href={artistPagePath(p.artist.id, lang)}>{p.name}</a> : p.name}
+          </h3>
+          {p.role && <span class="lineup__role">{p.role}</span>}
+          {p.bio
+            ? <p class="lineup__bio">{p.bio}</p>
+            : upcoming && <p class="lineup__bio lineup__bio--soon">{fr ? 'Présentation à venir.' : 'More soon.'}</p>}
+          {(p.artist?.data.links.length ?? 0) > 0 && (
+            <div class="lineup__links">
+              {p.artist!.data.links.map(l => <a href={l.url} target="_blank" rel="noopener noreferrer">↗ {l.label}</a>)}
+            </div>
+          )}
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .lineup { margin-top: 2rem; }
+  .lineup__grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); gap: 14px; align-items: start;
+  }
+  .lineup__card {
+    display: grid; grid-template-columns: 110px 1fr; gap: 0.9rem; align-items: start;
+    padding: 0.7rem; border: 2px solid var(--line); box-shadow: var(--px) var(--px) 0 var(--pop); background: var(--bg);
+  }
+  .lineup__pic { width: 110px; aspect-ratio: 1; overflow: hidden; border: 2px solid var(--line); }
+  .lineup__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lineup__name { margin: 0 0 0.25rem; font-size: 1rem; line-height: 1.25; }
+  .lineup__name a { color: inherit; }
+  .lineup__role {
+    display: inline-block; margin-bottom: 0.35rem; padding: 0 0.35rem; font-size: 0.7rem;
+    text-transform: uppercase; letter-spacing: 0.08em; background: var(--pop); color: #000; border: 1px solid #000;
+  }
+  .lineup__bio { margin: 0; font-size: 0.82rem; line-height: 1.55; color: var(--muted); }
+  .lineup__bio--soon { font-style: italic; }
+  @media (max-width: 520px) {
+    .lineup__card { grid-template-columns: 72px 1fr; }
+    .lineup__pic { width: 72px; }
+  }
+  .lineup__links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.7rem; margin-top: 0.45rem; font-size: 0.75rem; }
+</style>

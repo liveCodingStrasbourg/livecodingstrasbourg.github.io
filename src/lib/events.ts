@@ -23,3 +23,24 @@ export const detailParagraphs = (details: string): DetailPart[][] =>
     if (last < text.length) parts.push({ text: text.slice(last) });
     return parts;
   });
+
+// Event type as a short label ("Concert", "Atelier"…).
+const typeLabels = {
+  fr: { atelier: 'Atelier', 'chaos-lab': 'Chaos Lab', concert: 'Concert', jam: 'Jam', other: 'Évènement' },
+  en: { atelier: 'Workshop', 'chaos-lab': 'Chaos Lab', concert: 'Concert', jam: 'Jam', other: 'Event' },
+} as const;
+export const typeLabel = (type: keyof typeof typeLabels.fr, lang: string) =>
+  typeLabels[lang === 'en' ? 'en' : 'fr'][type] ?? type;
+
+// "Le Shadok, 25 Presqu'île André Malraux, 67100 Strasbourg" → venue "Le Shadok" + address.
+export const splitLocation = (location?: string) => {
+  if (!location) return undefined;
+  const [venue, ...rest] = location.split(',').map(s => s.trim());
+  return { venue, address: rest.join(', ') };
+};
+
+// A participant line can carry a role: "Aurélie Verdun (scénographie)".
+export const splitParticipant = (raw: string) => {
+  const m = raw.match(/^(.*?)\s*\((.*?)\)\s*$/);
+  return m ? { name: m[1], role: m[2] } : { name: raw.trim(), role: undefined };
+};

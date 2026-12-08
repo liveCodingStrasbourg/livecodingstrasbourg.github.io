@@ -12,6 +12,9 @@ const agenda = defineCollection({
     time_end: z.string().optional(),
     duration: z.string().optional(),
     location: z.string().optional(),
+    // Entry price, shown in the event's key facts ("Prix libre", "3€++"…).
+    price: z.string().optional(),
+    price_en: z.string().optional(),
     subtitle: z.string().optional(),
     subtitle_en: z.string().optional(),
     description: z.string(),

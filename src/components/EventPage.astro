@@ -39,7 +39,8 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
     <a href={fr ? '/agenda' : '/en/agenda'}>← {t('nav.agenda')}</a>
   </p>
 
-  {data.cover_image && <img src={data.cover_image} alt={title} class="event-cover" />}
+  {/* with a teaser, the cover is the video's poster (and the shared-link picture) rather than a second image */}
+  {data.cover_image && !data.teaser && <img src={data.cover_image} alt={title} class="event-cover" />}
 
   <div class="page-header event-head">
     <span class="event-head__type">{typeLabel(data.type, lang)}{upcoming ? '' : label(' · passé', ' · past')}</span>
@@ -61,7 +62,7 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
     </div>
   )}
 
-  {data.teaser && <video class="event-teaser" src={data.teaser} controls playsinline preload="metadata"></video>}
+  {data.teaser && <video class="event-teaser" src={data.teaser} poster={data.cover_image} controls playsinline preload="metadata"></video>}
 
   {data.participants.length > 0 && <EventLineup participants={data.participants} lang={lang} upcoming={upcoming} />}
 

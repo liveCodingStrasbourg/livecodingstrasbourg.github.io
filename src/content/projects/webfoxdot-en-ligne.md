@@ -17,6 +17,10 @@ tech: |
 
   Une version allégée (8,5 Mo) : le code de l'application, le moteur et les synthés. Les échantillons (batterie, etc.) sont ceux de [FoxDot](https://github.com/Qirky/FoxDot) (licence CC BY-SA 4.0), servis par le site lui-même et chargés au premier usage de chaque lettre.
 
+  ### Licence
+
+  Logiciel libre sous [GPL-3.0 ou ultérieure](/lab/webfoxdot/LICENSE.txt), comme SuperCollider (scsynth) et la version de SuperSonic qu'il embarque. Synthés de Sonic Pi sous licence MIT, échantillons de FoxDot sous CC BY-SA 4.0 ([détails](/lab/webfoxdot/THIRD-PARTY-NOTICES.txt)).
+
   ### Soutenir
 
   crashDot est développé par [Crash Server](https://crashserver.fr) et [Svdk](https://svdk.fr), qui y passent beaucoup de temps. Pour soutenir ce travail : [svdk.fr](https://svdk.fr/about/#support).

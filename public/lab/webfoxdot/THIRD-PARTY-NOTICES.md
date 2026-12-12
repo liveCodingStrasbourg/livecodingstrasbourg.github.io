@@ -37,10 +37,11 @@ FoxDot by Ryan Kirkbride — <https://github.com/Qirky/FoxDot>. CC-BY-SA-4.0 mat
 is one-way compatible with GPLv3 (per Creative Commons' compatibility declaration),
 so crashDot's GPL-3.0 licensing is compatible with it.
 
-## Samples
+## Samples — CC-BY-SA-4.0
 Audio samples are **not** bundled in this repository; they load separately from the
-sample kit and carry their own licenses (many are CC0 / public-domain from
-freesound.org). See the kit repository for details.
+sample kit (webfoxdot-kit, <https://github.com/CrashServer/webfoxdot-kit>). That kit is
+the original FoxDot sample bank (`FoxDot/snd`) by Ryan Kirkbride and contributors,
+<https://github.com/Qirky/FoxDot>, under CC-BY-SA-4.0.
 
 ---
 crashDot — Copyright (C) 2026 CrashServer and contributors.

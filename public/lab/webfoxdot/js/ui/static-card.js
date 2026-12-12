@@ -9,7 +9,7 @@ const TEXT = {
     fr: {
         title: 'crashDot, version web',
         by: 'Développé par <a href="https://crashserver.fr" target="_blank" rel="noopener">Crash Server</a> et <a href="https://svdk.fr" target="_blank" rel="noopener">Svdk</a>.',
-        open: 'Le code est ouvert.',
+        open: 'Logiciel libre (<a href="./LICENSE.txt" target="_blank" rel="noopener">GPL-3.0 ou ultérieure</a>), basé sur SuperCollider et SuperSonic (<a href="./THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener">détails</a>).',
         support: 'Nous passons beaucoup de temps à le développer : si crashDot vous plaît, soutenez-nous.',
         solo: 'Cette version tourne seule dans votre navigateur ; les jams à plusieurs demandent la version complète.',
         supportBtn: '♥ Soutenir sur svdk.fr',
@@ -19,7 +19,7 @@ const TEXT = {
     en: {
         title: 'crashDot, web version',
         by: 'Developed by <a href="https://crashserver.fr" target="_blank" rel="noopener">Crash Server</a> and <a href="https://svdk.fr" target="_blank" rel="noopener">Svdk</a>.',
-        open: 'The code is open.',
+        open: 'Free software (<a href="./LICENSE.txt" target="_blank" rel="noopener">GPL-3.0 or later</a>), built on SuperCollider and SuperSonic (<a href="./THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener">details</a>).',
         support: 'We spend a lot of time developing it: if you like crashDot, please support us.',
         solo: 'This version runs on its own in your browser; multiplayer jams need the full version.',
         supportBtn: '♥ Support on svdk.fr',

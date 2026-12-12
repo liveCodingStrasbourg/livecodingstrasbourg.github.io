@@ -2852,9 +2852,9 @@ start_guided_tour()
 #   Ctrl+; stops all · Alt+Up/Down nudges a number live · Best in Chromium · [ docs ] = the manual.
 # ────────────────────────────────────────────────────────────────────────
 
-# ── load the default kit — evaluate ONE of these (cursor on it, Ctrl+Enter)
-loadpack("https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/pack.json")
-# loadpack("https://raw.githubusercontent.com/CrashServer/webfoxdot-kit/v1/pack.json")
+# ── load the default kit — evaluate this (cursor on it, Ctrl+Enter)
+loadpack("/lab/webfoxdot-kit/pack.json")
+
 
 Clock.bpm = 124
 Scale.default = "minor"
@@ -3415,7 +3415,7 @@ b4 >> play(x..., fbdelay=0.5, fbtime=0.375, fbfeed=0.6, amp=0.5)
     // ── Load the default sample pack (webfoxdot-kit) from GitHub, one click ──────
     // `auto` = a silent restore after a refresh (we remembered the kit was loaded);
     // it skips the "boot first" nag and narrates as "restoring".
-    const DEFAULT_KIT_URL = 'https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/pack.json';
+    const DEFAULT_KIT_URL = '/lab/webfoxdot-kit/pack.json';
     function loadKit(auto = false) {
         if (document.getElementById('status-dot')?.className !== 'ready') {
             if (!auto) log('load kit: boot audio first (top-left)', 'info');

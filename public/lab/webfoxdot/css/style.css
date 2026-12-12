@@ -2157,6 +2157,8 @@ body.is-static #btn-galaxy {
     pointer-events: none;
     filter: grayscale(0.6);
 }
+/* …and the desktop layout is left out of it altogether. */
+body.is-static #btn-desktop { display: none; }
 #pwa-offline-badge {
     color: var(--yellow); border: 1px solid var(--yellow);
     background: transparent; border-radius: 5px; font-size: 11px; padding: 1px 7px; cursor: default;

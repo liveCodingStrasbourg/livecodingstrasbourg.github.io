@@ -243,6 +243,8 @@ const MODE_KEY = 'wfd-ui-mode';
 
 export function desktopModeOn() {
     try {
+        // The static web build (scripts/build-pages.sh) is classic layout only.
+        if (document.querySelector('meta[name="wfd-host"]')?.content === 'static') return false;
         const q = new URLSearchParams(location.search).get('ui');
         if (q === 'desktop') return true;
         if (q === 'classic') return false;

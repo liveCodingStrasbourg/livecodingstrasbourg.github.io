@@ -119,7 +119,7 @@ p1 >> pluck([0, 2, 4, 7], dur=1/2, amp=0.5, oct=5, pan=[-0.5, 0.5])
 #
 # ▶ Load the default kit — evaluate this and WAIT a few seconds for it to finish
 #   (progress shows in the log, bottom-left):
-loadpack("https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/pack.json")
+loadpack("/lab/webfoxdot-kit/pack.json")
 #
 # Once it says loaded, evaluate  next()  for drums.`),
 
@@ -899,7 +899,7 @@ p1 >> pluck([0, 2, 4, 7], dur=1/2, amp=0.5, oct=5, pan=[-0.5, 0.5])
 #
 # ▶ Charge le kit par défaut — évalue ceci et ATTENDS quelques secondes qu'il finisse
 #   (la progression s'affiche dans le journal, en bas à gauche) :
-loadpack("https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/pack.json")
+loadpack("/lab/webfoxdot-kit/pack.json")
 #
 # Quand il affiche « loaded », évalue  next()  pour la batterie.`, 'fr'),
 
@@ -1683,7 +1683,7 @@ p1 >> pluck([0, 2, 4, 7], dur=1/2, amp=0.5, oct=5, pan=[-0.5, 0.5])
 #
 # ▶ Lade das Standard-Kit — führe dies aus und WARTE ein paar Sekunden, bis es fertig ist
 #   (der Fortschritt erscheint im Log, unten links):
-loadpack("https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/pack.json")
+loadpack("/lab/webfoxdot-kit/pack.json")
 #
 # Wenn „loaded" erscheint, werte  next()  für die Drums aus.`, 'de'),
 
@@ -2460,7 +2460,7 @@ p1 >> pluck([0, 2, 4, 7], dur=1/2, amp=0.5, oct=5, pan=[-0.5, 0.5])
 #
 # ▶ Carga el kit por defecto — ejecútalo y ESPERA unos segundos a que termine
 #   (el progreso aparece en el log, abajo a la izquierda):
-loadpack("https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/pack.json")
+loadpack("/lab/webfoxdot-kit/pack.json")
 #
 # Cuando aparezca «loaded», evalúa  next()  para las baterías.`, 'es'),
 
@@ -3236,7 +3236,7 @@ p1 >> pluck([0, 2, 4, 7], dur=1/2, amp=0.5, oct=5, pan=[-0.5, 0.5])
 #
 # ▶ デフォルトのキットを読み込む — 実行して数秒「待つ」（完了するまで）
 #   （進捗は左下のログに出る）：
-loadpack("https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/pack.json")
+loadpack("/lab/webfoxdot-kit/pack.json")
 #
 # 「loaded」と出たら、 next()  を評価してドラムへ。`, 'ja'),
 

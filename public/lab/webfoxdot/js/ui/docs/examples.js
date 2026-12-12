@@ -25,10 +25,9 @@ export function buildExamples() {
     const welcome = section('Introduction — boot, load the kit, run #@intro', `
         ${note('Hiya! <b>1.</b> Click <b>boot</b> (top-left). <b>2.</b> Put the cursor on a <code>loadpack</code> line below and press <b>Ctrl+Enter</b> to load the sound kit. <b>3.</b> Put the cursor on <code>#@intro(16)</code> and press Ctrl+Enter — the set plays and auto-advances (it branches with <code>#@goto</code>, so it never plays the same way twice). <b>Ctrl+;</b> stops everything.')}
         ${note('Best in Chromium / Brave / Edge — Firefox has audio + sample issues. Keys: Ctrl+Enter run line · Ctrl+Alt+Enter run block · Alt+X stop · Alt+↑/↓ nudge a number live. In a <code>?session=</code> room, say hi in the chat (right panel) — leave a comment if you connect!')}
-        ${code(`# load the kit — evaluate ONE of these (cursor on it, Ctrl+Enter)
-loadpack("https://raw.githubusercontent.com/CrashServer/webfoxdot-kit/v1/pack.json")
-# CDN mirror (faster, but sometimes cold — hard-refresh & try the other if silent):
-# loadpack("https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/pack.json")`)}
+        ${code(`# load the kit — evaluate this (cursor on it, Ctrl+Enter)
+loadpack("/lab/webfoxdot-kit/pack.json")
+`)}
         ${code(`#@#@ welcome_set
 
 #@intro(16)
@@ -351,10 +350,9 @@ p1 >> saw([0,4,7], oct=4, formant=0.8, formant_vowel=1)         # vowel filter (
         ${note('Boot the default kit (the original FoxDot bank, hosted on our public <b>webfoxdot-kit</b> repo) with one <code>loadpack</code>. In multiplayer, put it at the <b>top of the shared doc</b> so every peer loads the same samples from the same URL.')}
         ${note('⚠️ <b>Firefox:</b> sample loading can be unstable in Firefox (shared-memory WASM growth). Chrome / Chromium / Edge are recommended for sample-heavy or multiplayer sets.')}
         ${code(`# default kit via CDN (jsDelivr — fast, cached)
-loadpack("https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/pack.json")
+loadpack("/lab/webfoxdot-kit/pack.json")
 
-# …or straight from GitHub (raw) if the CDN is cold:
-# loadpack("https://raw.githubusercontent.com/CrashServer/webfoxdot-kit/v1/pack.json")
+
 
 b1 >> play(x-o-, amp=0.9)
 b2 >> play([X.][o.] <-->, amp=0.7)`)}

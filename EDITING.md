@@ -331,7 +331,8 @@ button (its first link). Three apps live in the site itself:
   into `public/lab/webfoxdot/` (don't edit it there). To update it after the app changed:
   `./scripts/webfoxdot.sh` (needs `~/webfoxDot` on its `pages-build` branch), then
   publish. Jams need the full app and its server; this copy is solo only. Drum samples
-  come from the webfoxdot-kit git repo through jsDelivr.
+  (FoxDot's bank, CC BY-SA 4.0) are in `public/lab/webfoxdot-kit/`; the script points the
+  app at that folder.
 
 ---
 

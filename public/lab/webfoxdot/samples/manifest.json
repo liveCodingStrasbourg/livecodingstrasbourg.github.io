@@ -1,738 +1,738 @@
 {
  "a": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/a/lower/gb_hihat%200.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/a/lower/gb_hihat%201.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/a/lower/gb_hihat%202.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/a/lower/gb_hihat%203.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/a/lower/gb_hihat%204.wav"
+   "/lab/webfoxdot-kit/snd/a/lower/gb_hihat%200.wav",
+   "/lab/webfoxdot-kit/snd/a/lower/gb_hihat%201.wav",
+   "/lab/webfoxdot-kit/snd/a/lower/gb_hihat%202.wav",
+   "/lab/webfoxdot-kit/snd/a/lower/gb_hihat%203.wav",
+   "/lab/webfoxdot-kit/snd/a/lower/gb_hihat%204.wav"
   ],
   "bufStart": 0,
   "count": 5
  },
  "A": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/a/upper/0_dist_kick.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/a/upper/1_dist_kick.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/a/upper/2_dist_kick.wav"
+   "/lab/webfoxdot-kit/snd/a/upper/0_dist_kick.wav",
+   "/lab/webfoxdot-kit/snd/a/upper/1_dist_kick.wav",
+   "/lab/webfoxdot-kit/snd/a/upper/2_dist_kick.wav"
   ],
   "bufStart": 5,
   "count": 3
  },
  "b": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/b/lower/beep%20%283%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/b/lower/dot%20%281%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/b/lower/dot%20%282%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/b/lower/dot%20%283%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/b/lower/dot%20%284%29.wav"
+   "/lab/webfoxdot-kit/snd/b/lower/beep%20%283%29.wav",
+   "/lab/webfoxdot-kit/snd/b/lower/dot%20%281%29.wav",
+   "/lab/webfoxdot-kit/snd/b/lower/dot%20%282%29.wav",
+   "/lab/webfoxdot-kit/snd/b/lower/dot%20%283%29.wav",
+   "/lab/webfoxdot-kit/snd/b/lower/dot%20%284%29.wav"
   ],
   "bufStart": 8,
   "count": 5
  },
  "B": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/b/upper/0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/b/upper/56.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/b/upper/57.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/b/upper/beep%20%285%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/b/upper/beep%20%286%29.wav"
+   "/lab/webfoxdot-kit/snd/b/upper/0.wav",
+   "/lab/webfoxdot-kit/snd/b/upper/56.wav",
+   "/lab/webfoxdot-kit/snd/b/upper/57.wav",
+   "/lab/webfoxdot-kit/snd/b/upper/beep%20%285%29.wav",
+   "/lab/webfoxdot-kit/snd/b/upper/beep%20%286%29.wav"
   ],
   "bufStart": 13,
   "count": 5
  },
  "C": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/c/upper/voice_1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/c/upper/voice_2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/c/upper/voice_3.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/c/upper/voice_4.wav"
+   "/lab/webfoxdot-kit/snd/c/upper/voice_1.wav",
+   "/lab/webfoxdot-kit/snd/c/upper/voice_2.wav",
+   "/lab/webfoxdot-kit/snd/c/upper/voice_3.wav",
+   "/lab/webfoxdot-kit/snd/c/upper/voice_4.wav"
   ],
   "bufStart": 18,
   "count": 4
  },
  "d": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/d/lower/0_wood.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/d/lower/1_wood.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/d/lower/2_wood.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/d/lower/3_wood.wav"
+   "/lab/webfoxdot-kit/snd/d/lower/0_wood.wav",
+   "/lab/webfoxdot-kit/snd/d/lower/1_wood.wav",
+   "/lab/webfoxdot-kit/snd/d/lower/2_wood.wav",
+   "/lab/webfoxdot-kit/snd/d/lower/3_wood.wav"
   ],
   "bufStart": 22,
   "count": 4
  },
  "D": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/d/upper/alt_snare_0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/d/upper/alt_snare_1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/d/upper/alt_snare_2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/d/upper/alt_snare_3.wav"
+   "/lab/webfoxdot-kit/snd/d/upper/alt_snare_0.wav",
+   "/lab/webfoxdot-kit/snd/d/upper/alt_snare_1.wav",
+   "/lab/webfoxdot-kit/snd/d/upper/alt_snare_2.wav",
+   "/lab/webfoxdot-kit/snd/d/upper/alt_snare_3.wav"
   ],
   "bufStart": 26,
   "count": 4
  },
  "e": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/e/lower/cb0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/e/lower/cb1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/e/lower/cb2.wav"
+   "/lab/webfoxdot-kit/snd/e/lower/cb0.wav",
+   "/lab/webfoxdot-kit/snd/e/lower/cb1.wav",
+   "/lab/webfoxdot-kit/snd/e/lower/cb2.wav"
   ],
   "bufStart": 30,
   "count": 3
  },
  "E": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/e/upper/E1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/e/upper/E2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/e/upper/E3.wav"
+   "/lab/webfoxdot-kit/snd/e/upper/E1.wav",
+   "/lab/webfoxdot-kit/snd/e/upper/E2.wav",
+   "/lab/webfoxdot-kit/snd/e/upper/E3.wav"
   ],
   "bufStart": 33,
   "count": 3
  },
  "f": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/f/lower/Perc00.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/f/lower/Perc01.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/f/lower/Perc02.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/f/lower/Perc03.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/f/lower/Perc04.wav"
+   "/lab/webfoxdot-kit/snd/f/lower/Perc00.wav",
+   "/lab/webfoxdot-kit/snd/f/lower/Perc01.wav",
+   "/lab/webfoxdot-kit/snd/f/lower/Perc02.wav",
+   "/lab/webfoxdot-kit/snd/f/lower/Perc03.wav",
+   "/lab/webfoxdot-kit/snd/f/lower/Perc04.wav"
   ],
   "bufStart": 36,
   "count": 5
  },
  "F": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/f/upper/brand%20new.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/f/upper/flared%20funk1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/f/upper/horn%20swipe.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/f/upper/Stab%207.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/f/upper/z_airhorn.wav"
+   "/lab/webfoxdot-kit/snd/f/upper/brand%20new.wav",
+   "/lab/webfoxdot-kit/snd/f/upper/flared%20funk1.wav",
+   "/lab/webfoxdot-kit/snd/f/upper/horn%20swipe.wav",
+   "/lab/webfoxdot-kit/snd/f/upper/Stab%207.wav",
+   "/lab/webfoxdot-kit/snd/f/upper/z_airhorn.wav"
   ],
   "bufStart": 41,
   "count": 5
  },
  "g": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/g/lower/om0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/g/lower/om1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/g/lower/om2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/g/lower/om3.wav"
+   "/lab/webfoxdot-kit/snd/g/lower/om0.wav",
+   "/lab/webfoxdot-kit/snd/g/lower/om1.wav",
+   "/lab/webfoxdot-kit/snd/g/lower/om2.wav",
+   "/lab/webfoxdot-kit/snd/g/lower/om3.wav"
   ],
   "bufStart": 46,
   "count": 4
  },
  "G": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/g/upper/0_Stab.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/g/upper/GHOST.wav"
+   "/lab/webfoxdot-kit/snd/g/upper/0_Stab.wav",
+   "/lab/webfoxdot-kit/snd/g/upper/GHOST.wav"
   ],
   "bufStart": 50,
   "count": 2
  },
  "h": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/h/lower/snap_0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/h/lower/snap_1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/h/lower/snap_2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/h/lower/snap_3.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/h/lower/snap_4.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/h/lower/snap_.wav"
+   "/lab/webfoxdot-kit/snd/h/lower/snap_0.wav",
+   "/lab/webfoxdot-kit/snd/h/lower/snap_1.wav",
+   "/lab/webfoxdot-kit/snd/h/lower/snap_2.wav",
+   "/lab/webfoxdot-kit/snd/h/lower/snap_3.wav",
+   "/lab/webfoxdot-kit/snd/h/lower/snap_4.wav",
+   "/lab/webfoxdot-kit/snd/h/lower/snap_.wav"
   ],
   "bufStart": 52,
   "count": 6
  },
  "H": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/h/upper/clap_0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/h/upper/clap_1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/h/upper/clap_2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/h/upper/clap_3.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/h/upper/clap_4.wav"
+   "/lab/webfoxdot-kit/snd/h/upper/clap_0.wav",
+   "/lab/webfoxdot-kit/snd/h/upper/clap_1.wav",
+   "/lab/webfoxdot-kit/snd/h/upper/clap_2.wav",
+   "/lab/webfoxdot-kit/snd/h/upper/clap_3.wav",
+   "/lab/webfoxdot-kit/snd/h/upper/clap_4.wav"
   ],
   "bufStart": 58,
   "count": 5
  },
  "i": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/i/lower/0_jungle_snare.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/i/lower/1_jungle_snare.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/i/lower/2_jungle_snare.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/i/lower/3_jungle_snare.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/i/lower/4_jungle_snare.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/i/lower/6_jungle_snare.wav"
+   "/lab/webfoxdot-kit/snd/i/lower/0_jungle_snare.wav",
+   "/lab/webfoxdot-kit/snd/i/lower/1_jungle_snare.wav",
+   "/lab/webfoxdot-kit/snd/i/lower/2_jungle_snare.wav",
+   "/lab/webfoxdot-kit/snd/i/lower/3_jungle_snare.wav",
+   "/lab/webfoxdot-kit/snd/i/lower/4_jungle_snare.wav",
+   "/lab/webfoxdot-kit/snd/i/lower/6_jungle_snare.wav"
   ],
   "bufStart": 63,
   "count": 6
  },
  "I": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/i/upper/0_rock_snare.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/i/upper/1_rock_snare.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/i/upper/1_snare_drum.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/i/upper/2_rock_snare.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/i/upper/3_rock_snare.wav"
+   "/lab/webfoxdot-kit/snd/i/upper/0_rock_snare.wav",
+   "/lab/webfoxdot-kit/snd/i/upper/1_rock_snare.wav",
+   "/lab/webfoxdot-kit/snd/i/upper/1_snare_drum.wav",
+   "/lab/webfoxdot-kit/snd/i/upper/2_rock_snare.wav",
+   "/lab/webfoxdot-kit/snd/i/upper/3_rock_snare.wav"
   ],
   "bufStart": 69,
   "count": 5
  },
  "j": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/j/lower/0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/j/lower/44.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/j/lower/45.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/j/lower/46.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/j/lower/47.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/j/lower/48.wav"
+   "/lab/webfoxdot-kit/snd/j/lower/0.wav",
+   "/lab/webfoxdot-kit/snd/j/lower/44.wav",
+   "/lab/webfoxdot-kit/snd/j/lower/45.wav",
+   "/lab/webfoxdot-kit/snd/j/lower/46.wav",
+   "/lab/webfoxdot-kit/snd/j/lower/47.wav",
+   "/lab/webfoxdot-kit/snd/j/lower/48.wav"
   ],
   "bufStart": 74,
   "count": 6
  },
  "J": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/j/upper/11.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/j/upper/76.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/j/upper/81.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/j/upper/145.wav"
+   "/lab/webfoxdot-kit/snd/j/upper/11.wav",
+   "/lab/webfoxdot-kit/snd/j/upper/76.wav",
+   "/lab/webfoxdot-kit/snd/j/upper/81.wav",
+   "/lab/webfoxdot-kit/snd/j/upper/145.wav"
   ],
   "bufStart": 80,
   "count": 4
  },
  "k": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/k/lower/keys_0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/k/lower/keys_1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/k/lower/keys_2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/k/lower/keys_3.wav"
+   "/lab/webfoxdot-kit/snd/k/lower/keys_0.wav",
+   "/lab/webfoxdot-kit/snd/k/lower/keys_1.wav",
+   "/lab/webfoxdot-kit/snd/k/lower/keys_2.wav",
+   "/lab/webfoxdot-kit/snd/k/lower/keys_3.wav"
   ],
   "bufStart": 84,
   "count": 4
  },
  "K": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/k/upper/0_misc.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/k/upper/1_misc.wav"
+   "/lab/webfoxdot-kit/snd/k/upper/0_misc.wav",
+   "/lab/webfoxdot-kit/snd/k/upper/1_misc.wav"
   ],
   "bufStart": 88,
   "count": 2
  },
  "l": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/l/lower/perc_0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/l/lower/perc_1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/l/lower/perc_2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/l/lower/perc_3.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/l/lower/perc_4.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/l/lower/perc_5.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/l/lower/perc_6.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/l/lower/perc_7.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/l/lower/perc_8.wav"
+   "/lab/webfoxdot-kit/snd/l/lower/perc_0.wav",
+   "/lab/webfoxdot-kit/snd/l/lower/perc_1.wav",
+   "/lab/webfoxdot-kit/snd/l/lower/perc_2.wav",
+   "/lab/webfoxdot-kit/snd/l/lower/perc_3.wav",
+   "/lab/webfoxdot-kit/snd/l/lower/perc_4.wav",
+   "/lab/webfoxdot-kit/snd/l/lower/perc_5.wav",
+   "/lab/webfoxdot-kit/snd/l/lower/perc_6.wav",
+   "/lab/webfoxdot-kit/snd/l/lower/perc_7.wav",
+   "/lab/webfoxdot-kit/snd/l/lower/perc_8.wav"
   ],
   "bufStart": 90,
   "count": 9
  },
  "L": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/l/upper/glitch_0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/l/upper/glitch_1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/l/upper/glitch_2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/l/upper/glitch_3.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/l/upper/glitch_4.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/l/upper/glitch_40.wav"
+   "/lab/webfoxdot-kit/snd/l/upper/glitch_0.wav",
+   "/lab/webfoxdot-kit/snd/l/upper/glitch_1.wav",
+   "/lab/webfoxdot-kit/snd/l/upper/glitch_2.wav",
+   "/lab/webfoxdot-kit/snd/l/upper/glitch_3.wav",
+   "/lab/webfoxdot-kit/snd/l/upper/glitch_4.wav",
+   "/lab/webfoxdot-kit/snd/l/upper/glitch_40.wav"
   ],
   "bufStart": 99,
   "count": 6
  },
  "m": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/m/lower/0_tom.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/m/lower/1_tom.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/m/lower/2_tom.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/m/lower/3_tom.WAV"
+   "/lab/webfoxdot-kit/snd/m/lower/0_tom.wav",
+   "/lab/webfoxdot-kit/snd/m/lower/1_tom.wav",
+   "/lab/webfoxdot-kit/snd/m/lower/2_tom.wav",
+   "/lab/webfoxdot-kit/snd/m/lower/3_tom.WAV"
   ],
   "bufStart": 105,
   "count": 4
  },
  "M": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/m/upper/tom%20%281%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/m/upper/tom%20%282%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/m/upper/tom%20%283%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/m/upper/tom%20%284%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/m/upper/tom%20%285%29.wav"
+   "/lab/webfoxdot-kit/snd/m/upper/tom%20%281%29.wav",
+   "/lab/webfoxdot-kit/snd/m/upper/tom%20%282%29.wav",
+   "/lab/webfoxdot-kit/snd/m/upper/tom%20%283%29.wav",
+   "/lab/webfoxdot-kit/snd/m/upper/tom%20%284%29.wav",
+   "/lab/webfoxdot-kit/snd/m/upper/tom%20%285%29.wav"
   ],
   "bufStart": 109,
   "count": 5
  },
  "n": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/n/lower/Closedhat02.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/n/lower/Closedhat04.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/n/lower/Closedhat05.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/n/lower/Closedhat06.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/n/lower/Closedhat08.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/n/lower/Closedhat10.wav"
+   "/lab/webfoxdot-kit/snd/n/lower/Closedhat02.wav",
+   "/lab/webfoxdot-kit/snd/n/lower/Closedhat04.wav",
+   "/lab/webfoxdot-kit/snd/n/lower/Closedhat05.wav",
+   "/lab/webfoxdot-kit/snd/n/lower/Closedhat06.wav",
+   "/lab/webfoxdot-kit/snd/n/lower/Closedhat08.wav",
+   "/lab/webfoxdot-kit/snd/n/lower/Closedhat10.wav"
   ],
   "bufStart": 114,
   "count": 6
  },
  "N": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/n/upper/noise_hat_open_0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/n/upper/Openhat01.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/n/upper/Openhat03.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/n/upper/Openhat08.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/n/upper/Openhat09.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/n/upper/Openhat10.wav"
+   "/lab/webfoxdot-kit/snd/n/upper/noise_hat_open_0.wav",
+   "/lab/webfoxdot-kit/snd/n/upper/Openhat01.wav",
+   "/lab/webfoxdot-kit/snd/n/upper/Openhat03.wav",
+   "/lab/webfoxdot-kit/snd/n/upper/Openhat08.wav",
+   "/lab/webfoxdot-kit/snd/n/upper/Openhat09.wav",
+   "/lab/webfoxdot-kit/snd/n/upper/Openhat10.wav"
   ],
   "bufStart": 120,
   "count": 6
  },
  "o": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/o/lower/0_snare_drum.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/o/lower/1_snare_drum.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/o/lower/2_snare_drum.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/o/lower/3_snare_drum.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/o/lower/4_snare_drum.wav"
+   "/lab/webfoxdot-kit/snd/o/lower/0_snare_drum.wav",
+   "/lab/webfoxdot-kit/snd/o/lower/1_snare_drum.wav",
+   "/lab/webfoxdot-kit/snd/o/lower/2_snare_drum.wav",
+   "/lab/webfoxdot-kit/snd/o/lower/3_snare_drum.wav",
+   "/lab/webfoxdot-kit/snd/o/lower/4_snare_drum.wav"
   ],
   "bufStart": 126,
   "count": 5
  },
  "O": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/o/upper/O%20%281%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/o/upper/O%20%282%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/o/upper/O%20%284%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/o/upper/O%20%285%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/o/upper/O%20%286%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/o/upper/O%20%287%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/o/upper/O%20%288%29.wav"
+   "/lab/webfoxdot-kit/snd/o/upper/O%20%281%29.wav",
+   "/lab/webfoxdot-kit/snd/o/upper/O%20%282%29.wav",
+   "/lab/webfoxdot-kit/snd/o/upper/O%20%284%29.wav",
+   "/lab/webfoxdot-kit/snd/o/upper/O%20%285%29.wav",
+   "/lab/webfoxdot-kit/snd/o/upper/O%20%286%29.wav",
+   "/lab/webfoxdot-kit/snd/o/upper/O%20%287%29.wav",
+   "/lab/webfoxdot-kit/snd/o/upper/O%20%288%29.wav"
   ],
   "bufStart": 131,
   "count": 7
  },
  "p": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/p/lower/0_tabla.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/p/lower/1_tabla.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/p/lower/2_tabla.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/p/lower/3_tabla.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/p/lower/11-tabla_te1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/p/lower/12-tabla_te2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/p/lower/13-tabla_te_m.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/p/lower/14-tabla_te_ne.wav"
+   "/lab/webfoxdot-kit/snd/p/lower/0_tabla.wav",
+   "/lab/webfoxdot-kit/snd/p/lower/1_tabla.wav",
+   "/lab/webfoxdot-kit/snd/p/lower/2_tabla.wav",
+   "/lab/webfoxdot-kit/snd/p/lower/3_tabla.wav",
+   "/lab/webfoxdot-kit/snd/p/lower/11-tabla_te1.wav",
+   "/lab/webfoxdot-kit/snd/p/lower/12-tabla_te2.wav",
+   "/lab/webfoxdot-kit/snd/p/lower/13-tabla_te_m.wav",
+   "/lab/webfoxdot-kit/snd/p/lower/14-tabla_te_ne.wav"
   ],
   "bufStart": 138,
   "count": 8
  },
  "P": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/p/upper/08-tabla_tas1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/p/upper/09-tabla_tas2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/p/upper/10-tabla_tas3.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/p/upper/15-tabla_tun1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/p/upper/16-tabla_tun2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/p/upper/17-tabla_tun3.wav"
+   "/lab/webfoxdot-kit/snd/p/upper/08-tabla_tas1.wav",
+   "/lab/webfoxdot-kit/snd/p/upper/09-tabla_tas2.wav",
+   "/lab/webfoxdot-kit/snd/p/upper/10-tabla_tas3.wav",
+   "/lab/webfoxdot-kit/snd/p/upper/15-tabla_tun1.wav",
+   "/lab/webfoxdot-kit/snd/p/upper/16-tabla_tun2.wav",
+   "/lab/webfoxdot-kit/snd/p/upper/17-tabla_tun3.wav"
   ],
   "bufStart": 146,
   "count": 6
  },
  "q": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/q/lower/113.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/q/lower/Apex%20%26%20Motivation%20Synth%201.wav"
+   "/lab/webfoxdot-kit/snd/q/lower/113.wav",
+   "/lab/webfoxdot-kit/snd/q/lower/Apex%20%26%20Motivation%20Synth%201.wav"
   ],
   "bufStart": 152,
   "count": 2
  },
  "Q": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/q/upper/G1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/q/upper/G2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/q/upper/G3.wav"
+   "/lab/webfoxdot-kit/snd/q/upper/G1.wav",
+   "/lab/webfoxdot-kit/snd/q/upper/G2.wav",
+   "/lab/webfoxdot-kit/snd/q/upper/G3.wav"
   ],
   "bufStart": 154,
   "count": 3
  },
  "r": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/r/lower/0_metal.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/r/lower/1_metal.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/r/lower/2_metal.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/r/lower/4_metal.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/r/lower/5_metal.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/r/lower/6_metal.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/r/lower/7_metal.wav"
+   "/lab/webfoxdot-kit/snd/r/lower/0_metal.wav",
+   "/lab/webfoxdot-kit/snd/r/lower/1_metal.wav",
+   "/lab/webfoxdot-kit/snd/r/lower/2_metal.wav",
+   "/lab/webfoxdot-kit/snd/r/lower/4_metal.wav",
+   "/lab/webfoxdot-kit/snd/r/lower/5_metal.wav",
+   "/lab/webfoxdot-kit/snd/r/lower/6_metal.wav",
+   "/lab/webfoxdot-kit/snd/r/lower/7_metal.wav"
   ],
   "bufStart": 157,
   "count": 7
  },
  "R": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/r/upper/0_metallic.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/r/upper/2_metallic.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/r/upper/3_metallic.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/r/upper/4_metallic.wav"
+   "/lab/webfoxdot-kit/snd/r/upper/0_metallic.wav",
+   "/lab/webfoxdot-kit/snd/r/upper/2_metallic.wav",
+   "/lab/webfoxdot-kit/snd/r/upper/3_metallic.wav",
+   "/lab/webfoxdot-kit/snd/r/upper/4_metallic.wav"
   ],
   "bufStart": 164,
   "count": 4
  },
  "s": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/s/lower/0_shaker.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/s/lower/1_shaker.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/s/lower/2_shaker.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/s/lower/3_shaker.wav"
+   "/lab/webfoxdot-kit/snd/s/lower/0_shaker.wav",
+   "/lab/webfoxdot-kit/snd/s/lower/1_shaker.wav",
+   "/lab/webfoxdot-kit/snd/s/lower/2_shaker.wav",
+   "/lab/webfoxdot-kit/snd/s/lower/3_shaker.wav"
   ],
   "bufStart": 168,
   "count": 4
  },
  "S": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/s/upper/0_tamborine.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/s/upper/1_tamborine.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/s/upper/2_tamborine.wav"
+   "/lab/webfoxdot-kit/snd/s/upper/0_tamborine.wav",
+   "/lab/webfoxdot-kit/snd/s/upper/1_tamborine.wav",
+   "/lab/webfoxdot-kit/snd/s/upper/2_tamborine.wav"
   ],
   "bufStart": 172,
   "count": 3
  },
  "t": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/t/lower/alt_rimshot_0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/t/lower/alt_rimshot_1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/t/lower/alt_rimshot_2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/t/lower/alt_rimshot_3.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/t/lower/rimshot_01.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/t/lower/rimshot_02.wav"
+   "/lab/webfoxdot-kit/snd/t/lower/alt_rimshot_0.wav",
+   "/lab/webfoxdot-kit/snd/t/lower/alt_rimshot_1.wav",
+   "/lab/webfoxdot-kit/snd/t/lower/alt_rimshot_2.wav",
+   "/lab/webfoxdot-kit/snd/t/lower/alt_rimshot_3.wav",
+   "/lab/webfoxdot-kit/snd/t/lower/rimshot_01.wav",
+   "/lab/webfoxdot-kit/snd/t/lower/rimshot_02.wav"
   ],
   "bufStart": 175,
   "count": 6
  },
  "T": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/t/upper/0_metal_cowbell.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/t/upper/cowbell_1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/t/upper/cowbell_2.wav"
+   "/lab/webfoxdot-kit/snd/t/upper/0_metal_cowbell.wav",
+   "/lab/webfoxdot-kit/snd/t/upper/cowbell_1.wav",
+   "/lab/webfoxdot-kit/snd/t/upper/cowbell_2.wav"
   ],
   "bufStart": 181,
   "count": 3
  },
  "u": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/u/lower/soft_snare_0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/u/lower/soft_snare_1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/u/lower/soft_snare_2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/u/lower/soft_snare_3.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/u/lower/soft_snare_4.wav"
+   "/lab/webfoxdot-kit/snd/u/lower/soft_snare_0.wav",
+   "/lab/webfoxdot-kit/snd/u/lower/soft_snare_1.wav",
+   "/lab/webfoxdot-kit/snd/u/lower/soft_snare_2.wav",
+   "/lab/webfoxdot-kit/snd/u/lower/soft_snare_3.wav",
+   "/lab/webfoxdot-kit/snd/u/lower/soft_snare_4.wav"
   ],
   "bufStart": 184,
   "count": 5
  },
  "U": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/u/upper/0_misc.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/u/upper/1_misc.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/u/upper/2_misc.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/u/upper/3_misc.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/u/upper/4_misc.wav"
+   "/lab/webfoxdot-kit/snd/u/upper/0_misc.wav",
+   "/lab/webfoxdot-kit/snd/u/upper/1_misc.wav",
+   "/lab/webfoxdot-kit/snd/u/upper/2_misc.wav",
+   "/lab/webfoxdot-kit/snd/u/upper/3_misc.wav",
+   "/lab/webfoxdot-kit/snd/u/upper/4_misc.wav"
   ],
   "bufStart": 189,
   "count": 5
  },
  "v": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/v/lower/0_low_bass.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/v/lower/1_low_bass.wav"
+   "/lab/webfoxdot-kit/snd/v/lower/0_low_bass.wav",
+   "/lab/webfoxdot-kit/snd/v/lower/1_low_bass.wav"
   ],
   "bufStart": 194,
   "count": 2
  },
  "V": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/v/upper/heavy%200.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/v/upper/heavy%201.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/v/upper/heavy%202.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/v/upper/heavy%203.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/v/upper/heavy%206.wav"
+   "/lab/webfoxdot-kit/snd/v/upper/heavy%200.wav",
+   "/lab/webfoxdot-kit/snd/v/upper/heavy%201.wav",
+   "/lab/webfoxdot-kit/snd/v/upper/heavy%202.wav",
+   "/lab/webfoxdot-kit/snd/v/upper/heavy%203.wav",
+   "/lab/webfoxdot-kit/snd/v/upper/heavy%206.wav"
   ],
   "bufStart": 196,
   "count": 5
  },
  "w": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/w/lower/w1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/w/lower/w2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/w/lower/w3.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/w/lower/w4.wav"
+   "/lab/webfoxdot-kit/snd/w/lower/w1.wav",
+   "/lab/webfoxdot-kit/snd/w/lower/w2.wav",
+   "/lab/webfoxdot-kit/snd/w/lower/w3.wav",
+   "/lab/webfoxdot-kit/snd/w/lower/w4.wav"
   ],
   "bufStart": 201,
   "count": 4
  },
  "W": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/w/upper/gb_kick%201.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/w/upper/gb_kick%203.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/w/upper/gb_kick%204.wav"
+   "/lab/webfoxdot-kit/snd/w/upper/gb_kick%201.wav",
+   "/lab/webfoxdot-kit/snd/w/upper/gb_kick%203.wav",
+   "/lab/webfoxdot-kit/snd/w/upper/gb_kick%204.wav"
   ],
   "bufStart": 205,
   "count": 3
  },
  "x": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/x/lower/0_kick_drum.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/x/lower/1_kick_drum.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/x/lower/3_kick_drum.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/x/lower/4_kick_drum.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/x/lower/5_kick_drum.wav"
+   "/lab/webfoxdot-kit/snd/x/lower/0_kick_drum.wav",
+   "/lab/webfoxdot-kit/snd/x/lower/1_kick_drum.wav",
+   "/lab/webfoxdot-kit/snd/x/lower/3_kick_drum.wav",
+   "/lab/webfoxdot-kit/snd/x/lower/4_kick_drum.wav",
+   "/lab/webfoxdot-kit/snd/x/lower/5_kick_drum.wav"
   ],
   "bufStart": 208,
   "count": 5
  },
  "X": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/x/upper/0_kick_drum.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/x/upper/1_bass_drum.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/x/upper/3_kick_drum_lo.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/x/upper/4_deep_drum.wav"
+   "/lab/webfoxdot-kit/snd/x/upper/0_kick_drum.wav",
+   "/lab/webfoxdot-kit/snd/x/upper/1_bass_drum.wav",
+   "/lab/webfoxdot-kit/snd/x/upper/3_kick_drum_lo.wav",
+   "/lab/webfoxdot-kit/snd/x/upper/4_deep_drum.wav"
   ],
   "bufStart": 213,
   "count": 4
  },
  "y": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/y/lower/can_0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/y/lower/can_1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/y/lower/can_2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/y/lower/can_4.wav"
+   "/lab/webfoxdot-kit/snd/y/lower/can_0.wav",
+   "/lab/webfoxdot-kit/snd/y/lower/can_1.wav",
+   "/lab/webfoxdot-kit/snd/y/lower/can_2.wav",
+   "/lab/webfoxdot-kit/snd/y/lower/can_4.wav"
   ],
   "bufStart": 217,
   "count": 4
  },
  "Y": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/y/upper/bleep_0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/y/upper/bleep_1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/y/upper/bleep_2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/y/upper/bleep_3.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/y/upper/bleep_4.wav"
+   "/lab/webfoxdot-kit/snd/y/upper/bleep_0.wav",
+   "/lab/webfoxdot-kit/snd/y/upper/bleep_1.wav",
+   "/lab/webfoxdot-kit/snd/y/upper/bleep_2.wav",
+   "/lab/webfoxdot-kit/snd/y/upper/bleep_3.wav",
+   "/lab/webfoxdot-kit/snd/y/upper/bleep_4.wav"
   ],
   "bufStart": 221,
   "count": 5
  },
  "z": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/z/lower/0_scratch.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/z/lower/1_scratch.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/z/lower/2_scratch.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/z/lower/rewind-rewind.wav"
+   "/lab/webfoxdot-kit/snd/z/lower/0_scratch.wav",
+   "/lab/webfoxdot-kit/snd/z/lower/1_scratch.wav",
+   "/lab/webfoxdot-kit/snd/z/lower/2_scratch.wav",
+   "/lab/webfoxdot-kit/snd/z/lower/rewind-rewind.wav"
   ],
   "bufStart": 226,
   "count": 4
  },
  "Z": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/z/upper/K1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/z/upper/K2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/z/upper/K3.wav"
+   "/lab/webfoxdot-kit/snd/z/upper/K1.wav",
+   "/lab/webfoxdot-kit/snd/z/upper/K2.wav",
+   "/lab/webfoxdot-kit/snd/z/upper/K3.wav"
   ],
   "bufStart": 230,
   "count": 3
  },
  "&": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/ampersand/2_triangle.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/ampersand/3_triangle.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/ampersand/4_metal.wav"
+   "/lab/webfoxdot-kit/snd/_/ampersand/2_triangle.wav",
+   "/lab/webfoxdot-kit/snd/_/ampersand/3_triangle.wav",
+   "/lab/webfoxdot-kit/snd/_/ampersand/4_metal.wav"
   ],
   "bufStart": 233,
   "count": 3
  },
  "*": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/asterix/0_clap.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/asterix/1_clap.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/asterix/2_clap.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/asterix/4_clap.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/asterix/5_clap.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/asterix/6_clap.wav"
+   "/lab/webfoxdot-kit/snd/_/asterix/0_clap.wav",
+   "/lab/webfoxdot-kit/snd/_/asterix/1_clap.wav",
+   "/lab/webfoxdot-kit/snd/_/asterix/2_clap.wav",
+   "/lab/webfoxdot-kit/snd/_/asterix/4_clap.wav",
+   "/lab/webfoxdot-kit/snd/_/asterix/5_clap.wav",
+   "/lab/webfoxdot-kit/snd/_/asterix/6_clap.wav"
   ],
   "bufStart": 236,
   "count": 6
  },
  "@": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/at/gb_noise%20%281%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/at/gb_noise%20%282%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/at/gb_noise%20%283%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/at/gb_noise%20%284%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/at/gb_noise%20%285%29.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/at/gb_noise%20%286%29.wav"
+   "/lab/webfoxdot-kit/snd/_/at/gb_noise%20%281%29.wav",
+   "/lab/webfoxdot-kit/snd/_/at/gb_noise%20%282%29.wav",
+   "/lab/webfoxdot-kit/snd/_/at/gb_noise%20%283%29.wav",
+   "/lab/webfoxdot-kit/snd/_/at/gb_noise%20%284%29.wav",
+   "/lab/webfoxdot-kit/snd/_/at/gb_noise%20%285%29.wav",
+   "/lab/webfoxdot-kit/snd/_/at/gb_noise%20%286%29.wav"
   ],
   "bufStart": 242,
   "count": 6
  },
  "^": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/caret/0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/caret/1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/caret/2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/caret/3.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/caret/4.wav"
+   "/lab/webfoxdot-kit/snd/_/caret/0.wav",
+   "/lab/webfoxdot-kit/snd/_/caret/1.wav",
+   "/lab/webfoxdot-kit/snd/_/caret/2.wav",
+   "/lab/webfoxdot-kit/snd/_/caret/3.wav",
+   "/lab/webfoxdot-kit/snd/_/caret/4.wav"
   ],
   "bufStart": 248,
   "count": 5
  },
  ":": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/colon/hh01.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/colon/hh02.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/colon/hh03.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/colon/hh04.wav"
+   "/lab/webfoxdot-kit/snd/_/colon/hh01.wav",
+   "/lab/webfoxdot-kit/snd/_/colon/hh02.wav",
+   "/lab/webfoxdot-kit/snd/_/colon/hh03.wav",
+   "/lab/webfoxdot-kit/snd/_/colon/hh04.wav"
   ],
   "bufStart": 253,
   "count": 4
  },
  "$": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/dollar/0_bb_kick.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/dollar/1_bb_hihat.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/dollar/2_bb_snare.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/dollar/3_bb_shake.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/dollar/4_bb_big_kick.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/dollar/5_bb_voice.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/dollar/6_bb_snare.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/dollar/7_bb_openhihat.wav"
+   "/lab/webfoxdot-kit/snd/_/dollar/0_bb_kick.wav",
+   "/lab/webfoxdot-kit/snd/_/dollar/1_bb_hihat.wav",
+   "/lab/webfoxdot-kit/snd/_/dollar/2_bb_snare.wav",
+   "/lab/webfoxdot-kit/snd/_/dollar/3_bb_shake.wav",
+   "/lab/webfoxdot-kit/snd/_/dollar/4_bb_big_kick.wav",
+   "/lab/webfoxdot-kit/snd/_/dollar/5_bb_voice.wav",
+   "/lab/webfoxdot-kit/snd/_/dollar/6_bb_snare.wav",
+   "/lab/webfoxdot-kit/snd/_/dollar/7_bb_openhihat.wav"
   ],
   "bufStart": 257,
   "count": 8
  },
  "=": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/equals/0_hihat_open.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/equals/1_hihat_open.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/equals/3_hihat_open.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/equals/9_hihat_open.wav"
+   "/lab/webfoxdot-kit/snd/_/equals/0_hihat_open.wav",
+   "/lab/webfoxdot-kit/snd/_/equals/1_hihat_open.wav",
+   "/lab/webfoxdot-kit/snd/_/equals/3_hihat_open.wav",
+   "/lab/webfoxdot-kit/snd/_/equals/9_hihat_open.wav"
   ],
   "bufStart": 265,
   "count": 4
  },
  "!": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/exclamation/ayy_0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/exclamation/ayy_1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/exclamation/yeah_0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/exclamation/yeah_1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/exclamation/yeah_3.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/exclamation/yeah_4.wav"
+   "/lab/webfoxdot-kit/snd/_/exclamation/ayy_0.wav",
+   "/lab/webfoxdot-kit/snd/_/exclamation/ayy_1.wav",
+   "/lab/webfoxdot-kit/snd/_/exclamation/yeah_0.wav",
+   "/lab/webfoxdot-kit/snd/_/exclamation/yeah_1.wav",
+   "/lab/webfoxdot-kit/snd/_/exclamation/yeah_3.wav",
+   "/lab/webfoxdot-kit/snd/_/exclamation/yeah_4.wav"
   ],
   "bufStart": 269,
   "count": 6
  },
  "/": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/forwardslash/0_cymrev.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/forwardslash/1_rev.wav"
+   "/lab/webfoxdot-kit/snd/_/forwardslash/0_cymrev.wav",
+   "/lab/webfoxdot-kit/snd/_/forwardslash/1_rev.wav"
   ],
   "bufStart": 275,
   "count": 2
  },
  "#": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/hash/0_crash.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/hash/1_crash.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/hash/2_crash.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/hash/3_crash.wav"
+   "/lab/webfoxdot-kit/snd/_/hash/0_crash.wav",
+   "/lab/webfoxdot-kit/snd/_/hash/1_crash.wav",
+   "/lab/webfoxdot-kit/snd/_/hash/2_crash.wav",
+   "/lab/webfoxdot-kit/snd/_/hash/3_crash.wav"
   ],
   "bufStart": 277,
   "count": 4
  },
  "-": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/hyphen/0_hihat_closed.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/hyphen/1_hihat_closed.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/hyphen/2_hihat_closed.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/hyphen/3_hihat_closed.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/hyphen/4_hihat_closed.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/hyphen/5_hihat_closed.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/hyphen/9_hihat_closed.wav"
+   "/lab/webfoxdot-kit/snd/_/hyphen/0_hihat_closed.wav",
+   "/lab/webfoxdot-kit/snd/_/hyphen/1_hihat_closed.wav",
+   "/lab/webfoxdot-kit/snd/_/hyphen/2_hihat_closed.wav",
+   "/lab/webfoxdot-kit/snd/_/hyphen/3_hihat_closed.wav",
+   "/lab/webfoxdot-kit/snd/_/hyphen/4_hihat_closed.wav",
+   "/lab/webfoxdot-kit/snd/_/hyphen/5_hihat_closed.wav",
+   "/lab/webfoxdot-kit/snd/_/hyphen/9_hihat_closed.wav"
   ],
   "bufStart": 281,
   "count": 7
  },
  "%": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/percent/noise_0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/percent/noise_1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/percent/noise_2.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/percent/noise_3.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/percent/noise_4.wav"
+   "/lab/webfoxdot-kit/snd/_/percent/noise_0.wav",
+   "/lab/webfoxdot-kit/snd/_/percent/noise_1.wav",
+   "/lab/webfoxdot-kit/snd/_/percent/noise_2.wav",
+   "/lab/webfoxdot-kit/snd/_/percent/noise_3.wav",
+   "/lab/webfoxdot-kit/snd/_/percent/noise_4.wav"
   ],
   "bufStart": 288,
   "count": 5
  },
  "+": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/plus/wb_0.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/plus/wb_1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/plus/wb_2.wav"
+   "/lab/webfoxdot-kit/snd/_/plus/wb_0.wav",
+   "/lab/webfoxdot-kit/snd/_/plus/wb_1.wav",
+   "/lab/webfoxdot-kit/snd/_/plus/wb_2.wav"
   ],
   "bufStart": 293,
   "count": 3
  },
  "?": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/question/0.wav"
+   "/lab/webfoxdot-kit/snd/_/question/0.wav"
   ],
   "bufStart": 296,
   "count": 1
  },
  "~": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/tilde/0_ride.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/tilde/1_ride.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/tilde/2_ride.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/tilde/4_ride.wav"
+   "/lab/webfoxdot-kit/snd/_/tilde/0_ride.wav",
+   "/lab/webfoxdot-kit/snd/_/tilde/1_ride.wav",
+   "/lab/webfoxdot-kit/snd/_/tilde/2_ride.wav",
+   "/lab/webfoxdot-kit/snd/_/tilde/4_ride.wav"
   ],
   "bufStart": 297,
   "count": 4
  },
  "\\": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/backslash/0_lazer.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/backslash/1_lazer.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/backslash/2_lazer.wav"
+   "/lab/webfoxdot-kit/snd/_/backslash/0_lazer.wav",
+   "/lab/webfoxdot-kit/snd/_/backslash/1_lazer.wav",
+   "/lab/webfoxdot-kit/snd/_/backslash/2_lazer.wav"
   ],
   "bufStart": 301,
   "count": 3
  },
  "1": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/1/one1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/1/one2.wav"
+   "/lab/webfoxdot-kit/snd/_/1/one1.wav",
+   "/lab/webfoxdot-kit/snd/_/1/one2.wav"
   ],
   "bufStart": 304,
   "count": 2
  },
  "2": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/2/two1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/2/two2.wav"
+   "/lab/webfoxdot-kit/snd/_/2/two1.wav",
+   "/lab/webfoxdot-kit/snd/_/2/two2.wav"
   ],
   "bufStart": 306,
   "count": 2
  },
  "3": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/3/three1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/3/three2.wav"
+   "/lab/webfoxdot-kit/snd/_/3/three1.wav",
+   "/lab/webfoxdot-kit/snd/_/3/three2.wav"
   ],
   "bufStart": 308,
   "count": 2
  },
  "4": {
   "urls": [
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/4/four1.wav",
-   "https://cdn.jsdelivr.net/gh/CrashServer/webfoxdot-kit@v1/snd/_/4/four2.wav"
+   "/lab/webfoxdot-kit/snd/_/4/four1.wav",
+   "/lab/webfoxdot-kit/snd/_/4/four2.wav"
   ],
   "bufStart": 310,
   "count": 2

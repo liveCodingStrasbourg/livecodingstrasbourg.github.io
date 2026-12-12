@@ -7,5 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 WFD="${WFD:-$HOME/webfoxDot}"
 [ -x "$WFD/scripts/build-pages.sh" ] || { echo "no $WFD/scripts/build-pages.sh (switch that repo to its pages-build branch)" >&2; exit 1; }
-"$WFD/scripts/build-pages.sh" "$(pwd)/public/lab/webfoxdot"
+# Samples come from the copy of the kit in public/lab/webfoxdot-kit/ (FoxDot bank, CC BY-SA 4.0).
+WFD_KIT=/lab/webfoxdot-kit/ WFD_KIT_PACK="$(pwd)/public/lab/webfoxdot-kit/pack.json" \
+  "$WFD/scripts/build-pages.sh" "$(pwd)/public/lab/webfoxdot"
 echo "webFoxDot $(git -C "$WFD" rev-parse --short HEAD) → public/lab/webfoxdot — now ./publish.sh"

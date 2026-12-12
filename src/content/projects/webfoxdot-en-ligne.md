@@ -15,11 +15,11 @@ tech: |
 
   ### La version du site
 
-  Une version allégée (8,5 Mo) : le code de l'application, le moteur et les synthés. Les échantillons (batterie, etc.) sont chargés depuis un dépôt git public, au premier usage de chaque lettre. Le bouton « share » de l'application met le code dans le lien : on le partage comme un message.
+  Une version allégée (8,5 Mo) : le code de l'application, le moteur et les synthés. Les échantillons (batterie, etc.) sont ceux de [FoxDot](https://github.com/Qirky/FoxDot) (licence CC BY-SA 4.0), servis par le site lui-même et chargés au premier usage de chaque lettre. Le bouton « share » de l'application met le code dans le lien : on le partage comme un message.
 
   ### Limites
 
-  Pas de jams à plusieurs ni de « galaxy » : il leur faut un serveur, que cette version n'a pas. Les sons de batterie ne sont pas exactement ceux de la version complète. Testé surtout avec Chrome.
+  Pas de jams à plusieurs ni de « galaxy » : il leur faut un serveur, que cette version n'a pas. Testé surtout avec Chrome.
 
   Licence GPL-3.0.
 ---

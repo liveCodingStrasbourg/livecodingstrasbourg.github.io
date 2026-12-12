@@ -8,22 +8,31 @@
 //   #world     live coding around the world: Algorave, TOPLAP…                  (lib/resources.ts)
 //   #links     the Strasbourg friend network                                    (lib/resources.ts)
 import Base from '../layouts/Base.astro';
-import FriseBar from './FriseBar.astro';
+import LinkGrid from './LinkGrid.astro';
 import FriseHeading from './FriseHeading.astro';
 import ProjectsBody from './ProjectsBody.astro';
 import { getCollection } from 'astro:content';
 import { docItems, world, friends } from '../lib/resources';
+import { hasArtistPage, artistPagePath } from '../lib/artists';
 
 interface Props { lang: 'fr' | 'en' }
 const { lang } = Astro.props;
 const fr = lang === 'fr';
 
 const allTools = await getCollection('tools');
+// Community members who play with a tool (the "tools" of their artist file), shown on its card.
+const members = (await getCollection('artists')).filter(a => a.data.collective);
+const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const playersOf = (name: string) => members
+  .filter(a => a.data.tools.some(t => key(t) === key(name)))
+  .map(a => ({ name: a.data.name, href: hasArtistPage(a) ? artistPagePath(a.id, lang) : `${fr ? '' : '/en'}/artists#${a.id}` }));
 const toolItem = (tool: (typeof allTools)[number]) => ({
   name: tool.data.name,
   tag: tool.data.language,
   desc: !fr && tool.data.description_en ? tool.data.description_en : tool.data.description,
   url: tool.data.url,
+  guide: tool.data.guide,
+  players: playersOf(tool.data.name),
 });
 const byName = (a: (typeof allTools)[number], b: (typeof allTools)[number]) => a.data.name.localeCompare(b.data.name);
 const ourTools = allTools.filter(tool => tool.data.community).sort(byName).map(toolItem);
@@ -54,30 +63,36 @@ const jumps = fr
     <nav class="page-jump" aria-label={fr ? 'Sur cette page' : 'On this page'}>
       {jumps.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
     </nav>
+    <div class="lab-filter" hidden>
+      <label for="lab-filter-input">{fr ? 'Filtrer les outils et liens' : 'Filter tools and links'}</label>
+      <input id="lab-filter-input" type="search" autocomplete="off"
+             placeholder={fr ? 'hydra, son, visuel, strasbourg…' : 'hydra, sound, visual, strasbourg…'} />
+      <span class="lab-filter__count" aria-live="polite"></span>
+    </div>
   </div>
 
   <FriseHeading label={fr ? 'Projets' : 'Projects'} id="projects" />
   <ProjectsBody lang={lang} />
 
   <FriseHeading label={fr ? 'Outils faits par la communauté' : 'Community-built tools'} id="our-tools" />
-  <FriseBar items={ourTools} />
+  <LinkGrid items={ourTools} lang={lang} />
 
   <FriseHeading label={fr ? 'Apprendre' : 'Learn'} id="learn" />
-  <FriseBar items={docItems(lang)} />
+  <LinkGrid items={docItems(lang)} lang={lang} />
 
   <FriseHeading label={fr ? 'Environnements de live coding' : 'Live coding environments'} id="tools" />
   {external.map(({ label, list }) => (
     <>
-      <h3 class="lab-subhead">{label}</h3>
-      <FriseBar items={list} />
+      <h3 class="lab-subhead" data-filter-head>{label}</h3>
+      <LinkGrid items={list} lang={lang} />
     </>
   ))}
 
   <FriseHeading label={fr ? 'Le live coding dans le monde' : 'Live coding worldwide'} id="world" />
   {world(lang).map(({ label, items }) => (
     <>
-      <h3 class="lab-subhead">{label}</h3>
-      <FriseBar items={items} />
+      <h3 class="lab-subhead" data-filter-head>{label}</h3>
+      <LinkGrid items={items} lang={lang} />
     </>
   ))}
 
@@ -87,14 +102,45 @@ const jumps = fr
     : 'The friend network in Strasbourg: venues, hackerspaces and collectives close to our values, and the contemporary music scene.'}</p>
   {friends(lang).map(({ label, items }) => (
     <>
-      <h3 class="lab-subhead">{label}</h3>
-      <FriseBar items={items} />
+      <h3 class="lab-subhead" data-filter-head>{label}</h3>
+      <LinkGrid items={items} lang={lang} />
     </>
   ))}
 </Base>
 
+<script is:inline>
+  // Filter box: hides the link cards that don't contain every typed word, and the subheadings left empty.
+  (() => {
+    const box = document.querySelector('.lab-filter');
+    if (!box) return;
+    box.hidden = false;
+    const input = box.querySelector('input'), count = box.querySelector('.lab-filter__count');
+    const cards = [...document.querySelectorAll('.link-card')];
+    const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const texts = cards.map(c => norm(c.dataset.search));
+    input.addEventListener('input', () => {
+      const words = norm(input.value).split(/\s+/).filter(Boolean);
+      let shown = 0;
+      cards.forEach((c, i) => { const ok = words.every(w => texts[i].includes(w)); c.hidden = !ok; if (ok) shown++; });
+      document.querySelectorAll('.link-grid').forEach(g => {
+        const empty = ![...g.children].some(c => !c.hidden);
+        g.hidden = empty;
+        const head = g.previousElementSibling;
+        if (head?.matches('[data-filter-head]')) head.hidden = empty;
+      });
+      count.textContent = words.length ? `${shown} ${document.documentElement.lang === 'en' ? 'found' : 'trouvé(s)'}` : '';
+    });
+  })();
+</script>
+
 <style>
   .lab-subhead { color: var(--accent2); margin: 1rem 0 0.3rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .lab-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; margin-top: 0.9rem; }
+  .lab-filter label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .lab-filter input { flex: 1; min-width: 14rem; max-width: 26rem; font: inherit; font-size: 0.9rem; padding: 0.35rem 0.6rem; color: var(--fg); background: var(--bg); border: 2px solid var(--line); }
+  .lab-filter input:focus { outline: none; box-shadow: 3px 3px 0 var(--toplap-yellow); }
+  .lab-filter__count { font-size: 0.8rem; color: var(--muted); }
+  :global(.link-card[hidden]), :global(.link-grid[hidden]), :global(.lab-subhead[hidden]) { display: none; }
   .lab-note { font-size: 0.82rem; color: var(--muted); margin: 0.3rem 0 0.6rem; }
   /* the "Play" section is reached from the jump menu: keep it clear of the top edge */
   :global(#play) { scroll-margin-top: 1rem; }

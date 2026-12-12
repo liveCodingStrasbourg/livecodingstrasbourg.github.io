@@ -54,7 +54,7 @@ npm run build
 | Contact page (email, Discord, socials) | `src/pages/contact.astro` and `src/pages/en/contact.astro` |
 | Lab page: "Apprendre" row, "Live coding worldwide" and "Linkothèque" (FR and EN) | `src/lib/resources.ts` |
 | Lab page layout and section order | `src/components/LabIndex.astro` |
-| Charter | `src/pages/ressources/charte.astro` and `src/pages/en/ressources/charte.astro` |
+| Charter | `src/pages/charte.astro` and `src/pages/en/charter.astro` |
 | Course "Introduction au live coding" | `src/pages/ressources/cours-live-coding.astro` |
 | Homepage text and buttons | `src/pages/index.astro` and `src/pages/en/index.astro` |
 | Menu labels, page titles, tagline | `src/i18n/index.ts` |
@@ -262,12 +262,18 @@ name: "IBNIZ"                                   # required
 category: "other"                               # required: audio | visual | other
 community: false                                # optional – true = "made by the community" row
 url: "http://viznut.fi/ibniz/"                  # required – must be a full https:// or http:// link
-language: "Stack-based (Forth-like)"            # optional – small grey label in the pop-up
+language: "Stack-based (Forth-like)"            # optional – coloured label on the card
 description: "Description en français…"         # required
 description_en: "English description…"         # optional
+guide: "/ressources/ibniz"                      # optional – our own guide, a "Notre guide" button on the card
 ---
 ```
 
+- Each tool is a card on the Lab page (name, label, description, web address).
+  A filter box at the top of the Lab finds tools and links by any word.
+- **"Dans la communauté"** on a card lists the community members whose artist
+  file has this tool in its `tools` list (same spelling, case ignored): add the
+  tool to an artist to show them there.
 - `category` decides the group: **Audio**, **Visuel / Visual**, **Autre / Other**.
 - `community: true` moves it to the "Outils faits par la communauté" row.
 - To remove a tool, delete its file.
@@ -397,7 +403,7 @@ Adding a new value to a fixed category is a code change: add it in
   `docItems` (the "Apprendre" row: course, charter), `world` (live coding
   worldwide: Algorave, TOPLAP…) and `friends` (the Strasbourg "Linkothèque").
 - **Links between pages of the site** start with `/`: `/agenda`, `/contact`,
-  `/ressources/charte`. For the English version, add `/en`: `/en/agenda`.
+  `/charte`. For the English version, add `/en`: `/en/agenda`.
 - **Redirects** (when a page moved or was renamed): add a line in `redirects`
   in `astro.config.mjs`:
 
@@ -419,7 +425,7 @@ or between `{ }` as it is.
 | Homepage (hero buttons, intro text) | `src/pages/index.astro` | `src/pages/en/index.astro` |
 | Contact | `src/pages/contact.astro` | `src/pages/en/contact.astro` |
 | Book us (both languages in one file) | `src/components/BookUs.astro` | same file |
-| Charter | `src/pages/ressources/charte.astro` | `src/pages/en/ressources/charte.astro` |
+| Charter | `src/pages/charte.astro` | `src/pages/en/charter.astro` |
 | Course (FR only) | `src/pages/ressources/cours-live-coding.astro` | — |
 | 404 page (the "crashing" terminal; FR and EN lines at the top of the file) | `src/pages/404.astro` | same file |
 
@@ -444,7 +450,7 @@ dark theme, the two blocks after it are the light theme (keep them identical).
 
 ## Adding a new page
 
-1. Copy a simple page, e.g. `src/pages/ressources/charte.astro`, to a new name:
+1. Copy a simple page, e.g. `src/pages/charte.astro`, to a new name:
    `src/pages/ressources/mon-guide.astro` → URL `/ressources/mon-guide`.
 2. Do the same for English under `src/pages/en/…` (fix the `../` in the
    `import` line at the top: one more `../` per folder level).

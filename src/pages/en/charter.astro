@@ -1,7 +1,8 @@
 ---
-import Base from '../../../layouts/Base.astro';
+import Base from '../../layouts/Base.astro';
 ---
 <Base
+  alternate="/charte"
   title="TOPLAP Strasbourg charter"
   description="Values and ground rules of the TOPLAP Strasbourg association: openness, sharing, experimentation, community."
 >
@@ -14,23 +15,23 @@ import Base from '../../../layouts/Base.astro';
     <p style="color:var(--muted)">What we stand for, and how we want to share our events, workshops and spaces together.</p>
   </div>
 
-  <section class="doc-section" style="border-bottom:none">
+  <section class="doc-section" style="border-bottom:none" id="values">
     <h2>Our values</h2>
 
-    <h3>Openness and accessibility</h3>
+    <h3 id="openness">Openness and accessibility</h3>
     <p>Live coding and digital arts should be accessible to everyone, whatever their level. We never assume you need to "already know how to code" to join us: our workshops are designed so you can come in through music, visuals, or plain curiosity.</p>
 
-    <h3>Sharing and free culture</h3>
+    <h3 id="sharing">Sharing and free culture</h3>
     <p>In the spirit of the international TOPLAP network, we encourage sharing knowledge, tools and source code. What gets made at our events is meant to circulate: code published, recordings shared, know-how documented rather than kept to ourselves.</p>
 
-    <h3>Creation and experimentation</h3>
+    <h3 id="experimentation">Creation and experimentation</h3>
     <p>We support artistic research and innovation in the digital arts. Errors, bugs and crashes are part of the game — a performance that goes wrong is not a failure, it's a risk taken on purpose.</p>
 
-    <h3>Community</h3>
+    <h3 id="community">Community</h3>
     <p>We bring together an open, caring and collaborative collective. Nobody plays alone: artists, technicians, audience — everyone contributes to what happens in the room.</p>
   </section>
 
-  <section class="doc-section" style="border-bottom:none">
+  <section class="doc-section" style="border-bottom:none" id="rules">
     <h2>Ground rules</h2>
     <ul>
       <li><strong>Respect.</strong> No discriminatory, harassing or disrespectful behaviour is tolerated, towards anyone — artist, volunteer, audience. This applies online (Discord, social media) as much as in the room.</li>
@@ -42,7 +43,7 @@ import Base from '../../../layouts/Base.astro';
     </ul>
   </section>
 
-  <section class="doc-section" style="border-bottom:none">
+  <section class="doc-section" style="border-bottom:none" id="problem">
     <h2>A problem, a conflict?</h2>
     <p>If something isn't right during an event or in our online spaces, you can talk to any board member or reach us through the <a href="/en/contact">contact</a> page. We'd much rather hear about it early than find out about a problem afterwards.</p>
   </section>

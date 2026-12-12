@@ -1,0 +1,47 @@
+---
+// Homepage, under "Who we are": the four values of the charter as tiles, each opening its part of the charter.
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const base = fr ? '/charte' : '/en/charter';
+const values = fr ? [
+  { id: 'ouverture', icon: '◇', title: 'Ouverture', text: 'Accessible à toutes et à tous, sans savoir coder.' },
+  { id: 'partage', icon: '⇄', title: 'Culture libre', text: 'Outils, codes et savoirs partagés.' },
+  { id: 'experimentation', icon: '⚡', title: 'Expérimentation', text: 'Le bug et le crash font partie du jeu.' },
+  { id: 'communaute', icon: '♥', title: 'Communauté', text: 'Bienveillance, respect et consentement.' },
+] : [
+  { id: 'openness', icon: '◇', title: 'Openness', text: 'Open to everyone, no coding needed.' },
+  { id: 'sharing', icon: '⇄', title: 'Free culture', text: 'Tools, code and know-how, shared.' },
+  { id: 'experimentation', icon: '⚡', title: 'Experimentation', text: 'Bugs and crashes are part of the game.' },
+  { id: 'community', icon: '♥', title: 'Community', text: 'Kindness, respect and consent.' },
+];
+---
+<ul class="home-values">
+  {values.map((v, i) => (
+    <li style={`--pop: var(--pop-${i + 2})`}>
+      <a href={`${base}#${v.id}`}>
+        <span class="home-values__icon" aria-hidden="true">{v.icon}</span>
+        <strong>{v.title}</strong>
+        <span class="home-values__text">{v.text}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+<p class="home-values__more"><a href={base}>{fr ? 'Lire notre charte : valeurs et règles de vie →' : 'Read our charter: values and ground rules →'}</a></p>
+
+<style>
+  .home-values { list-style: none; margin: 1.2rem 0 0.4rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px; }
+  .home-values a {
+    display: flex; flex-direction: column; gap: 0.25rem; height: 100%; box-sizing: border-box; padding: 0.7rem 0.8rem;
+    text-decoration: none; color: inherit; border: 2px solid var(--line); border-top: var(--px) solid var(--pop);
+    box-shadow: 3px 3px 0 var(--pop); background: var(--bg);
+  }
+  .home-values a:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--pop); }
+  .home-values a:hover strong { color: var(--accent); }
+  .home-values__icon {
+    display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; margin-bottom: 0.2rem;
+    background: var(--pop); color: #000; border: 2px solid #000;
+  }
+  .home-values__text { font-size: 0.8rem; line-height: 1.45; color: var(--muted); }
+  .home-values__more { font-size: 0.85rem; margin: 0.6rem 0 0; }
+</style>

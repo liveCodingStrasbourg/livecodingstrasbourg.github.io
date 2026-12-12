@@ -124,6 +124,7 @@ const navLinks = [
   <footer class="site-footer">
     <p>
       LiveCoding Strasbourg &mdash; {new Date().getFullYear()}
+      &nbsp;·&nbsp; <a href={lang === 'fr' ? '/charte' : '/en/charter'}>{lang === 'fr' ? 'Charte' : 'Charter'}</a>
       &nbsp;·&nbsp; <a href="/rss.xml">RSS</a>
     </p>
     <RetroTV lang={lang} />

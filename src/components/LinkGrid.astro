@@ -1,0 +1,87 @@
+---
+// Lab page: a group of links as cards (name, tag, description, web address), replacing the old name-only strip.
+// Optional per item: `guide` (our own beginner's guide for it) and `players` (community members who use it).
+// Every card carries its words in data-search, for the Lab's filter box (LabIndex.astro).
+export interface LinkCard {
+  name: string;
+  url?: string;
+  desc?: string;
+  tag?: string;
+  guide?: string;
+  players?: { name: string; href: string }[];
+}
+interface Props { items: LinkCard[]; lang: 'fr' | 'en' }
+const { items, lang } = Astro.props;
+const fr = lang === 'fr';
+const pops = ['--pop-1', '--pop-2', '--pop-3', '--pop-4', '--pop-5', '--pop-6'];
+const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 0);
+const host = (url?: string) => {
+  if (!url) return '';
+  if (url.startsWith('/')) return 'livecodingstrasbourg';
+  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return ''; }
+};
+const external = (url?: string) => !!url && !url.startsWith('/');
+---
+<ul class="link-grid">
+  {items.map((it, i) => (
+    <li class="link-card" style={`--pop: var(${pops[(hash(it.name) + i) % pops.length]})`}
+        data-search={[it.name, it.tag, it.desc, host(it.url), ...(it.players ?? []).map(p => p.name)].filter(Boolean).join(' ').toLowerCase()}>
+      <div class="link-card__head">
+        <h3 class="link-card__name">
+          {it.url
+            ? <a href={it.url} target={external(it.url) ? '_blank' : undefined} rel={external(it.url) ? 'noopener noreferrer' : undefined}>{it.name}</a>
+            : it.name}
+        </h3>
+        {it.tag && <span class="link-card__tag">{it.tag}</span>}
+      </div>
+      {it.desc && <p class="link-card__desc">{it.desc}</p>}
+      <div class="link-card__foot">
+        {it.url && <span class="link-card__host">{host(it.url)}{external(it.url) ? ' ↗' : ' →'}</span>}
+        {it.guide && <a class="link-card__guide" href={it.guide}>{fr ? 'Notre guide' : 'Our guide (FR)'}</a>}
+      </div>
+      {it.players && it.players.length > 0 && (
+        <p class="link-card__players">
+          {fr ? 'Dans la communauté : ' : 'In the community: '}
+          {it.players.map((p, j) => <>{j > 0 && ', '}<a href={p.href}>{p.name}</a></>)}
+        </p>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .link-grid {
+    list-style: none; margin: 0.4rem 0 1.4rem; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 12px;
+  }
+  .link-card {
+    position: relative; display: flex; flex-direction: column; gap: 0.35rem; padding: 0.7rem 0.8rem 0.65rem;
+    border: 2px solid var(--line); border-top: var(--px) solid var(--pop); box-shadow: 3px 3px 0 var(--pop); background: var(--bg);
+  }
+  .link-card:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--pop); }
+  @media (prefers-reduced-motion: no-preference) { .link-card { transition: transform 0.1s steps(2), box-shadow 0.1s steps(2); } }
+  .link-card__head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+  .link-card__name { margin: 0; font-size: 0.98rem; line-height: 1.3; }
+  .link-card__name a { color: var(--fg); text-decoration: none; }
+  /* the whole card opens the link; the guide and member links sit above it */
+  .link-card__name a::after { content: ''; position: absolute; inset: 0; }
+  .link-card:hover .link-card__name a { color: var(--accent); }
+  .link-card__tag {
+    flex: none; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; padding: 0 0.35rem;
+    background: var(--pop); color: #000; border: 1px solid #000;
+  }
+  .link-card__desc {
+    margin: 0; font-size: 0.8rem; line-height: 1.5; color: var(--muted);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+  }
+  .link-card__desc:hover { -webkit-line-clamp: unset; line-clamp: unset; }
+  .link-card__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.72rem; }
+  .link-card__host { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .link-card__guide, .link-card__players a { position: relative; z-index: 1; }
+  .link-card__guide {
+    flex: none; padding: 0.05rem 0.45rem; font-weight: bold; text-decoration: none;
+    background: var(--toplap-yellow); color: #000; border: 2px solid #000; box-shadow: 2px 2px 0 var(--pop-2);
+  }
+  .link-card__players { margin: 0; font-size: 0.72rem; color: var(--muted); }
+</style>

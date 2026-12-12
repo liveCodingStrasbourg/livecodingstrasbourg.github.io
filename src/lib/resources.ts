@@ -12,10 +12,16 @@ const docItemsFr: LinkItem[] = [
     url: '/ressources/cours-live-coding',
   },
   {
+    name: 'IBNIZ pour débutant·es',
+    tag: 'Guide',
+    desc: "Image et son avec quelques caractères de code : la pile, les instructions de base, cinq programmes à essayer, les commandes de l'éditeur.",
+    url: '/ressources/ibniz',
+  },
+  {
     name: 'Charte TOPLAP Strasbourg',
     tag: 'Règlement',
     desc: "Les valeurs et règles de vie de l'association : ouverture, partage, expérimentation, communauté.",
-    url: '/ressources/charte',
+    url: '/charte',
   },
 ];
 
@@ -27,10 +33,16 @@ const docItemsEn: LinkItem[] = [
     url: '/ressources/cours-live-coding',
   },
   {
+    name: 'IBNIZ for beginners',
+    tag: 'Guide (FR)',
+    desc: 'Image and sound from a few characters of code: the stack, the basic instructions, five programs to try, the editor keys.',
+    url: '/ressources/ibniz',
+  },
+  {
     name: 'TOPLAP Strasbourg charter',
     tag: 'Charter',
     desc: "The association's values and ground rules: openness, sharing, experimentation, community.",
-    url: '/en/ressources/charte',
+    url: '/en/charter',
   },
 ];
 

@@ -25,6 +25,11 @@ export default defineConfig({
     // the 18 December event was first announced as a workshop showcase
     '/agenda/2026-12-18-restitution-shadok': '/agenda/2026-12-18-concert-shadok',
     '/en/agenda/2026-12-18-restitution-shadok': '/en/agenda/2026-12-18-concert-shadok',
+    // the charter moved to a short address
+    '/ressources/charte': '/charte',
+    '/en/ressources/charte': '/en/charter',
+    '/en/charte': '/en/charter',
+    '/charter': '/en/charter',
     '/chaos-labs': '/agenda',
     '/en/chaos-labs': '/en/agenda',
     '/chaos-labs/2022-07-chaos-lab-1': '/agenda/2022-07-chaos-lab-1',

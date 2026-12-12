@@ -51,6 +51,15 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
 
   <EventFacts data={data} lang={lang} />
 
+  {upcoming && (
+    <p class="event-charter">
+      <span class="event-charter__icon" aria-hidden="true">♥</span>
+      <span>{fr
+        ? <>Nos évènements suivent <a href="/charte">notre charte</a> : bienveillance, consentement, respect de chacun·e. Un souci sur place ? Parlez-en à un membre de l’équipe, ou <a href="/charte#souci">voici comment nous joindre</a>.</>
+        : <>Our events follow <a href="/en/charter">our charter</a>: kindness, consent, respect for everyone. A problem on site? Talk to anyone from the team, or <a href="/en/charter#problem">here is how to reach us</a>.</>}</span>
+    </p>
+  )}
+
   <p class="event-lead">{desc}</p>
 
   {details && (
@@ -153,6 +162,14 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
   .event-lead {
     font-size: 1.05rem; line-height: 1.7; max-width: 72ch; margin: 0 0 1rem;
     padding-left: 0.9rem; border-left: var(--px) solid var(--pop-5);
+  }
+  .event-charter {
+    display: flex; gap: 0.7rem; align-items: flex-start; margin: -0.4rem 0 1.6rem; padding: 0.6rem 0.8rem;
+    font-size: 0.85rem; line-height: 1.55; border: 2px dashed var(--line); max-width: 72ch;
+  }
+  .event-charter__icon {
+    flex: none; display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem;
+    background: var(--pop-2); color: #000; border: 2px solid #000; font-size: 0.85rem;
   }
   .event-meta { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1.8rem; }
   .event-meta__label {

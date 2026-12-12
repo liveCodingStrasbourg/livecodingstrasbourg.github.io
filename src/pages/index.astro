@@ -4,6 +4,7 @@ import ToplapLogo from '../components/ToplapLogo.astro';
 import FriseHeading from '../components/FriseHeading.astro';
 import OpenCallNote from '../components/OpenCallNote.astro';
 import HomeEvents from '../components/HomeEvents.astro';
+import HomeValues from '../components/HomeValues.astro';
 import { getLangFromUrl, useTranslations } from '../i18n';
 import { getCollection } from 'astro:content';
 import { isUpcoming } from '../lib/events';
@@ -41,6 +42,8 @@ const upcoming = (await getCollection('agenda')).filter(e => isUpcoming(e.data.d
   <p style="line-height:1.7;color:var(--muted);font-size:0.9rem">
     Nos rendez-vous réguliers — les <strong>Chaos Labs</strong> — rassemblent live codeurs, VJ et public dans une logique d'algorave : code projeté, musique générée en direct, image en temps réel. Entre deux soirées, des <strong>ateliers</strong> ouverts à tous les niveaux font vivre la transmission au quotidien.
   </p>
+
+  <HomeValues lang={lang} />
 
 
   {upcoming.length === 0 && (

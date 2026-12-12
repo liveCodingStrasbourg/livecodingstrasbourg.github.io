@@ -159,7 +159,7 @@ Edit the text between the tags in the French file **and** its English twin:
 | | French | English |
 |---|---|---|
 | Homepage + FAQ | `src/pages/index.astro` | `src/pages/en/index.astro` |
-| Charter | `src/pages/ressources/charte.astro` | `src/pages/en/ressources/charte.astro` |
+| Charter | `src/pages/charte.astro` | `src/pages/en/charter.astro` |
 
 Only change words between `>` and `<`; leave the tags and anything in `{ }` alone.
 

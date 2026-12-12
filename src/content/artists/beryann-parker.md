@@ -6,6 +6,7 @@ tools:
   - Mercury
   - Sonic Pi
   - SuperCollider
+  - IBNIZ
 links:
   - label: "Linktree"
     url: "https://linktr.ee/beryann.parker"

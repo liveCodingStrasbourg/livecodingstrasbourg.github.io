@@ -1,0 +1,3677 @@
+/* ── CSS Custom Properties — Dark (default) ─────────────────────────────── */
+:root {
+    --bg-1:        #0a0c10;
+    --bg-2:        #11151c;
+    --bg-3:        #1a1f27;
+    --border-1:    #262c36;
+    --border-2:    #3d444d;
+    --text-1:      #cdd6e0;
+    --text-2:      #7d8794;
+    --green:       #3fb950;
+    --green-dim:   rgba(63,185,80,0.15);
+    --glow:        rgba(63,185,80,0.35);
+    --blue:        #58a6ff;
+    --yellow:      #d29922;
+    --red:         #f85149;
+    --purple:      #d2a8ff;
+    --orange:      #ffa657;
+    --flash-col:   rgba(88,166,255,0.25);
+    --synth-col:   #7ee787;
+    --pattern-col: #d2a8ff;
+    --timevar-col: #ffa657;
+    --keyword-col: #79c0ff;
+    --cp-width:    240px;
+    /* CodeMirror token colors — theme-aware */
+    --cm-keyword:  #ff7b72;
+    --cm-number:   #79c0ff;
+    --cm-string:   #a5d6ff;
+    --cm-def:      #7ee787;
+}
+
+:root.cyberpunk {
+    --bg-1:        #0a0a16;
+    --bg-2:        #1a1a2e;
+    --bg-3:        #0a0a1e;
+    --border-1:    #ff2e97;
+    --border-2:    #00f6ff;
+    --text-1:      #00ff9f;
+    --text-2:      #cc6699;
+    --green:       #00ff9f;
+    --green-dim:   rgba(0,255,159,0.15);
+    --glow:        rgba(0,255,159,0.45);
+    --blue:        #00f6ff;
+    --yellow:      #ffff00;
+    --red:         #ff0054;
+    --purple:      #ff2e97;
+    --orange:      #ff9900;
+    --flash-col:   rgba(255,46,151,0.35);
+    --synth-col:   #00ff9f;
+    --pattern-col: #ff2e97;
+    --timevar-col: #ffff00;
+    --keyword-col: #00f6ff;
+    --cm-keyword:  #ff2e97;
+    --cm-number:   #00f6ff;
+    --cm-string:   #00ff9f;
+    --cm-def:      #ffff00;
+}
+
+/* Nova — a beta-01 celebration: indigo night, gold + aurora-teal + rose. */
+:root.nova {
+    --bg-1:        #0b0a1e;
+    --bg-2:        #141230;
+    --bg-3:        #1d1a44;
+    --border-1:    #322a5e;
+    --border-2:    #ffcf6b;
+    --text-1:      #f4ecff;
+    --text-2:      #a99fd6;
+    --green:       #5ff0c8;
+    --green-dim:   rgba(95,240,200,0.16);
+    --glow:        rgba(255,207,107,0.4);
+    --blue:        #7cc4ff;
+    --yellow:      #ffd76b;
+    --red:         #ff6b9d;
+    --purple:      #c9a0ff;
+    --orange:      #ff9e64;
+    --flash-col:   rgba(255,207,107,0.3);
+    --synth-col:   #5ff0c8;
+    --pattern-col: #c9a0ff;
+    --timevar-col: #ffd76b;
+    --keyword-col: #7cc4ff;
+    --cm-keyword:  #ff6b9d;
+    --cm-number:   #7cc4ff;
+    --cm-string:   #5ff0c8;
+    --cm-def:      #ffd76b;
+}
+
+:root.synthwave {
+    --bg-1:        #241734;
+    --bg-2:        #2b1d44;
+    --bg-3:        #1a102a;
+    --border-1:    #6a3fa8;
+    --border-2:    #9d5cd0;
+    --text-1:      #f3e6ff;
+    --text-2:      #c09de0;
+    --green:       #72f1b8;
+    --green-dim:   rgba(114,241,184,0.15);
+    --glow:        rgba(114,241,184,0.4);
+    --blue:        #36f9f6;
+    --yellow:      #fede5d;
+    --red:         #fe4450;
+    --purple:      #e040fb;
+    --orange:      #fd971f;
+    --flash-col:   rgba(224,64,251,0.3);
+    --synth-col:   #72f1b8;
+    --pattern-col: #e040fb;
+    --timevar-col: #fede5d;
+    --keyword-col: #36f9f6;
+    --cm-keyword:  #fe4450;
+    --cm-number:   #36f9f6;
+    --cm-string:   #72f1b8;
+    --cm-def:      #fede5d;
+}
+
+/* Paper & Ink — warm cream paper, dark sepia ink, muted ink accents (light theme). */
+:root.paper {
+    --bg-1:        #f2ead6;   /* page / editor — warm paper   */
+    --bg-2:        #e8dcc0;   /* toolbar / panels — tan frame */
+    --bg-3:        #faf4e6;   /* buttons / insets — raised paper */
+    --border-1:    #d8c9a8;
+    --border-2:    #b6a37e;
+    --text-1:      #2c2620;   /* ink   */
+    --text-2:      #7c6f58;   /* faded ink */
+    --green:       #2f7d4f;   /* green ink */
+    --green-dim:   rgba(47,125,79,0.14);
+    --glow:        rgba(90,70,45,0.14);   /* soft warm halo, not neon */
+    --blue:        #2f5aa8;   /* fountain-pen blue */
+    --yellow:      #b07d12;   /* ochre */
+    --red:         #b23a2e;   /* vermillion ink */
+    --purple:      #7a4fa0;   /* violet ink */
+    --orange:      #c0662b;   /* burnt sienna */
+    --flash-col:   rgba(47,90,168,0.16);
+    --synth-col:   #2f7d4f;
+    --pattern-col: #7a4fa0;
+    --timevar-col: #c0662b;
+    --keyword-col: #2f5aa8;
+    --cm-keyword:  #b23a2e;
+    --cm-number:   #2f5aa8;
+    --cm-string:   #2f7d4f;
+    --cm-def:      #8a5a1e;   /* sienna — distinct from string green */
+}
+
+/* Hacker — pure black, electric matrix green, neon cyan, alert red. Phosphor glow. */
+:root.hacker {
+    --bg-1:        #000000;
+    --bg-2:        #010a01;
+    --bg-3:        #021302;
+    --border-1:    #0d3d0d;
+    --border-2:    #00ff41;
+    --text-1:      #00ff41;
+    --text-2:      #06a828;
+    --green:       #00ff41;
+    --green-dim:   rgba(0,255,65,0.14);
+    --glow:        rgba(0,255,65,0.55);
+    --blue:        #00e5ff;
+    --yellow:      #d6ff00;
+    --red:         #ff003c;
+    --purple:      #64ff8f;
+    --orange:      #ff6a00;
+    --flash-col:   rgba(0,255,65,0.25);
+    --synth-col:   #00ff41;
+    --pattern-col: #00e5ff;
+    --timevar-col: #d6ff00;
+    --keyword-col: #ff003c;
+    --cm-keyword:  #ff003c;
+    --cm-number:   #00e5ff;
+    --cm-string:   #7dff9e;
+    --cm-def:      #00ff41;
+}
+/* signature: phosphor glow on the wordmark, beat readout and active player names */
+:root.hacker .title,
+:root.hacker #cp-beat { text-shadow: 0 0 7px var(--glow), 0 0 2px var(--glow); }
+:root.hacker .fd-player { text-shadow: 0 0 5px var(--glow); }
+
+/* Brutalist — raw, stark, blocky. Monochrome + one loud accent, zero rounding. */
+:root.brutalist {
+    --bg-1:        #0c0c0c;
+    --bg-2:        #161616;
+    --bg-3:        #202020;
+    --border-1:    #4a4a4a;
+    --border-2:    #ededed;
+    --text-1:      #ededed;
+    --text-2:      #8a8a8a;
+    --green:       #ededed;              /* monochrome — UI "green" goes stark white */
+    --green-dim:   rgba(237,237,237,0.12);
+    --glow:        rgba(0,0,0,0);        /* brutalism does not glow */
+    --blue:        #ededed;
+    --yellow:      #ffee00;              /* the ONE loud accent */
+    --red:         #ff2200;
+    --purple:      #ededed;
+    --orange:      #ffee00;
+    --flash-col:   rgba(255,238,0,0.22);
+    --synth-col:   #ffee00;              /* code reads white / acid-yellow / red on black */
+    --pattern-col: #ededed;
+    --timevar-col: #ff2200;
+    --keyword-col: #ffee00;
+    --cm-keyword:  #ffee00;
+    --cm-number:   #ededed;
+    --cm-string:   #8a8a8a;
+    --cm-def:      #ffee00;
+}
+/* signature: no rounded corners, thicker raw borders, no soft glow */
+:root.brutalist button, :root.brutalist input, :root.brutalist select,
+:root.brutalist textarea, :root.brutalist .cp-section, :root.brutalist #crash-panel,
+:root.brutalist #toolbar, :root.brutalist .listing-toggle, :root.brutalist #docs-panel,
+:root.brutalist .cp-select, :root.brutalist #bpm-input { border-radius: 0 !important; }
+:root.brutalist button, :root.brutalist .cp-btn, :root.brutalist input, :root.brutalist select { border-width: 2px !important; }
+:root.brutalist .title { text-shadow: none !important; letter-spacing: 1px; }
+
+/* Sakura — soft blossom-pink daylight: plum ink on pink paper, no glow (light theme). */
+:root.sakura {
+    --bg-1:        #fff0f5;   /* page / editor — blossom white   */
+    --bg-2:        #ffe2ee;   /* toolbar / panels — soft pink frame */
+    --bg-3:        #fff8fb;   /* buttons / insets — raised petal  */
+    --border-1:    #f4c6da;
+    --border-2:    #e05a8c;
+    --text-1:      #4a2c3d;   /* plum ink */
+    --text-2:      #9c7488;   /* faded mauve */
+    --green:       #2fa98a;   /* mint */
+    --green-dim:   rgba(47,169,138,0.14);
+    --glow:        rgba(224,90,140,0.18);   /* soft pink halo, not neon */
+    --blue:        #5b8fd6;   /* spring sky */
+    --yellow:      #d99441;   /* apricot gold */
+    --red:         #d6455f;   /* cherry */
+    --purple:      #9b5bb0;   /* plum */
+    --orange:      #e07a4a;   /* coral */
+    --flash-col:   rgba(224,90,140,0.16);
+    --synth-col:   #2fa98a;
+    --pattern-col: #9b5bb0;
+    --timevar-col: #c0842b;   /* deeper gold — readable on light bg */
+    --keyword-col: #5b8fd6;
+    --cm-keyword:  #d6455f;   /* cherry */
+    --cm-number:   #5b8fd6;   /* sky */
+    --cm-string:   #2fa98a;   /* mint */
+    --cm-def:      #c06a2b;   /* sienna — distinct from string mint */
+}
+/* signature: a whisper of blossom pink under the wordmark — soft, never neon */
+:root.sakura .title { text-shadow: 0 0 6px rgba(224,90,140,0.25); }
+
+/* Fiesta — the beta 4 celebration skin. Deep aubergine night strung with confetti:
+   magenta ribbon, mint / cyan / gold / coral accents. Festive, high-contrast, and
+   unlike anything else in the set. */
+:root.fiesta {
+    --bg-1:        #170824;   /* aubergine night */
+    --bg-2:        #24103a;   /* raised plum     */
+    --bg-3:        #311650;   /* button plum     */
+    --border-1:    #4a2170;
+    --border-2:    #ff5fa2;   /* magenta ribbon  */
+    --text-1:      #fff2fb;
+    --text-2:      #c79fd8;
+    --green:       #4dffb0;   /* mint confetti   */
+    --green-dim:   rgba(77,255,176,0.16);
+    --glow:        rgba(255,95,162,0.45);
+    --blue:        #45d9ff;   /* cyan confetti   */
+    --yellow:      #ffd93d;   /* gold confetti   */
+    --red:         #ff5c7a;   /* coral           */
+    --purple:      #c774ff;
+    --orange:      #ff9f45;
+    --flash-col:   rgba(255,217,61,0.32);   /* gold flash */
+    --synth-col:   #4dffb0;
+    --pattern-col: #c774ff;
+    --timevar-col: #ffd93d;
+    --keyword-col: #45d9ff;
+    --cm-keyword:  #ff5fa2;   /* magenta */
+    --cm-number:   #45d9ff;   /* cyan    */
+    --cm-string:   #4dffb0;   /* mint    */
+    --cm-def:      #ffd93d;   /* gold    */
+}
+/* signature: a two-tone confetti glow — magenta over gold — under the wordmark */
+:root.fiesta .title { text-shadow: 0 0 8px rgba(255,95,162,0.5), 0 0 3px rgba(255,217,61,0.45); }
+
+/* Solar Opposites — complementary contrast: warm solar accents (orange · gold · coral)
+   burning against a cold deep-space teal. The two opposite ends of the wheel. */
+:root.solar {
+    --bg-1:        #071417;   /* deep space teal-black */
+    --bg-2:        #0e2227;   /* raised teal panel     */
+    --bg-3:        #0b1c21;   /* button teal           */
+    --border-1:    #1c3b42;
+    --border-2:    #ff8c42;   /* solar-flare orange    */
+    --text-1:      #ffece0;   /* warm sunlight cream   */
+    --text-2:      #79a7aa;   /* cool muted teal-grey  */
+    --green:       #23e0c4;   /* aqua-teal (cool side) */
+    --green-dim:   rgba(35,224,196,0.16);
+    --glow:        rgba(255,140,66,0.42);   /* orange corona */
+    --blue:        #35c9ff;   /* cyan (cool side)      */
+    --yellow:      #ffcf33;   /* solar gold            */
+    --red:         #ff5a45;   /* solar red             */
+    --purple:      #ff8fb0;   /* warm coral-pink       */
+    --orange:      #ff8c42;   /* the star              */
+    --flash-col:   rgba(255,140,66,0.3);    /* orange flash */
+    --synth-col:   #23e0c4;   /* teal   */
+    --pattern-col: #ff9a3c;   /* orange */
+    --timevar-col: #ffcf33;   /* gold   */
+    --keyword-col: #35c9ff;   /* cyan   */
+    --cm-keyword:  #ff5a45;   /* solar red */
+    --cm-number:   #35c9ff;   /* cyan      */
+    --cm-string:   #23e0c4;   /* teal      */
+    --cm-def:      #ffcf33;   /* gold      */
+}
+/* signature: a warm corona — orange over gold — burning under the wordmark */
+:root.solar .title { text-shadow: 0 0 9px rgba(255,140,66,0.55), 0 0 3px rgba(255,207,51,0.45); }
+
+/* ── Reset ────────────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Discreet scrollbars ────────────────────────────────────────────────────── */
+* { scrollbar-width: thin; scrollbar-color: var(--border-1) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-1); border-radius: 4px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-2); background-clip: padding-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+
+/* ── Layout ───────────────────────────────────────────────────────────────── */
+body {
+    background: var(--bg-1);
+    color: var(--text-1);
+    font-family: 'Courier New', monospace;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+}
+
+#editor-container {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    position: relative;
+}
+
+/* ── Toolbar ──────────────────────────────────────────────────────────────── */
+#toolbar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    row-gap: 6px;
+    padding: 6px 12px;
+    background: linear-gradient(var(--bg-2), var(--bg-1));
+    border-bottom: 1px solid var(--border-1);
+    flex-shrink: 0;
+    flex-wrap: wrap;          /* too narrow → flow onto a second row, nothing clipped */
+}
+#toolbar > * { flex-shrink: 0; }   /* nothing collapses/resizes as text changes */
+/* One flat vocabulary in the top bar: words, uppercase, no glyphs. Done here rather
+   than in the markup so the labels a button rewrites at runtime — "booting…",
+   "kit 3/12", "retry boot" — come out in the same voice without the JS knowing. */
+#toolbar button, #toolbar #examples-btn,
+.wfd-bar button, .wfd-bar #examples-btn {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 3px 9px;          /* words are wider than the glyphs were — buy the row back */
+}
+#btn-perform { display: none; }    /* Perform Mode is a touch feature — shown only on coarse pointers */
+/* On narrow screens, tighten spacing so more fits per row before wrapping. */
+@media (max-width: 760px) {
+    #toolbar { gap: 5px; row-gap: 5px; padding: 6px 8px; }
+    #toolbar button, #toolbar #examples-btn { padding: 3px 8px; font-size: 10px; }
+}
+
+.title {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: bold;
+    margin-right: 4px;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 8px var(--glow);
+}
+.title::before { content: '▸ '; opacity: 0.7; }
+
+button {
+    background: var(--bg-3);
+    color: var(--text-1);
+    border: 1px solid var(--border-1);
+    padding: 3px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 11px;
+    transition: background 0.12s, border-color 0.12s, color 0.12s;
+    white-space: nowrap;
+}
+button:hover  { background: var(--bg-2); border-color: var(--border-2); color: #fff; }
+button:active { background: var(--green-dim); border-color: var(--green); }
+button:disabled { opacity: 0.3; cursor: default; }
+button:disabled:hover { background: var(--bg-3); border-color: var(--border-1); color: var(--text-1); }
+button#btn-boot.booted { background: var(--green-dim); border-color: var(--green); color: var(--green); text-shadow: 0 0 6px var(--glow); }
+
+#bpm-input {
+    width: 52px;
+    background: var(--bg-1);
+    color: var(--text-1);
+    border: 1px solid var(--border-1);
+    padding: 2px 5px;
+    font-family: monospace;
+    font-size: 11px;
+    border-radius: 4px;
+    text-align: center;
+    transition: border-color 0.12s, box-shadow 0.12s;
+    -moz-appearance: textfield;     /* hide the native number spinners (Firefox) */
+    appearance: textfield;
+}
+/* hide the native number spinners (WebKit/Blink) */
+#bpm-input::-webkit-outer-spin-button,
+#bpm-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+#bpm-input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 2px var(--green-dim); }
+
+#status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border-2); flex-shrink: 0; transition: background 0.2s; }
+#status-dot.booting { background: var(--yellow); box-shadow: 0 0 6px var(--yellow); }
+#status-dot.ready   { background: var(--green); box-shadow: 0 0 6px var(--glow); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+
+#synth-status { font-size: 10px; color: var(--text-2); }
+
+#load-meter { font-size: 10px; color: var(--text-2); font-family: monospace; white-space: nowrap; }
+#load-meter.ok  { color: var(--green); }
+#load-meter.mid { color: var(--yellow); }
+#load-meter.hi  { color: var(--red); }
+
+/* Galaxy listing toggle — listed (public) vs unlisted (link-only) */
+.listing-toggle {
+    display: block; width: 100%; margin-bottom: 8px;
+    padding: 5px 8px; font: inherit; font-size: 12px; text-align: left;
+    background: var(--bg-1); color: var(--text-1);
+    border: 1px solid var(--border-2); border-radius: 5px; cursor: pointer;
+    white-space: normal;   /* wrap inside the panel instead of spilling out when narrow */
+}
+.listing-toggle:hover { border-color: var(--green, #63b982); }
+.listing-toggle.is-private {
+    background: color-mix(in srgb, var(--bg-1) 82%, #b08300 18%);
+    border-color: color-mix(in srgb, var(--border-2) 55%, #c99a00 45%);
+}
+
+/* User identity — lives in the sidebar Session section */
+#user-box { display: flex; align-items: center; gap: 5px; margin-bottom: 6px; }
+#user-name {
+    flex: 1; min-width: 0; width: auto;
+    background: var(--bg-1);
+    color: var(--text-1);
+    border: 1px solid var(--border-1);
+    padding: 2px 7px;
+    font-family: monospace;
+    font-size: 11px;
+    border-radius: 4px;
+    transition: border-color 0.12s, box-shadow 0.12s;
+}
+#user-name:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 2px var(--green-dim); }
+#user-color {
+    width: 18px; height: 18px; padding: 0;
+    border: 1px solid var(--border-1); border-radius: 4px;
+    background: none; cursor: pointer; flex-shrink: 0;
+}
+
+/* Custom examples dropdown (fully themed — a native select popup can't be styled) */
+#examples-dd { position: relative; display: inline-block; }
+#examples-btn {
+    background: var(--bg-3);
+    color: var(--text-1);
+    border: 1px solid var(--border-1);
+    font-family: monospace;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    max-width: 190px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: border-color 0.12s, background 0.12s;
+}
+#examples-btn:hover { border-color: var(--blue); background: var(--bg-2); }
+#examples-pop {
+    position: fixed;          /* lives on <body>, positioned from the button in JS */
+    display: flex;            /* two panes: categories | items (items on the right) */
+    flex-wrap: wrap;          /* …with the destination row above them, see .ex-dest */
+    align-items: stretch;
+    max-height: 72vh;
+    background: var(--bg-2);
+    border: 1px solid var(--border-1);
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+    padding: 0;
+    z-index: 100000;
+}
+#examples-pop[hidden] { display: none; }
+/* Left pane — the foldable category list (fixed width so it never reflows) */
+#examples-pop .ex-cats {
+    width: 168px;
+    flex: 0 0 168px;
+    max-height: 72vh;
+    overflow-y: auto;
+    padding: 4px;
+    border-right: 1px solid var(--border-1);
+    background: var(--bg-2);
+}
+/* Right pane — examples unfold here. Fixed width so switching categories never
+   resizes the popup (long names get an ellipsis instead of pushing it wider). */
+#examples-pop .ex-items-pane {
+    width: 300px;
+    flex: 0 0 300px;
+    max-height: 72vh;
+    overflow-y: auto;
+    padding: 4px;
+    background: var(--bg-1);
+}
+#examples-pop .ex-cat {
+    color: var(--text-1);
+    font: 11px monospace;
+    letter-spacing: 0.3px;
+    padding: 6px 22px 6px 9px;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+#examples-pop .ex-cat .ex-caret { color: var(--muted, #778); font-size: 10px; }
+#examples-pop .ex-cat:hover { background: var(--bg-3); color: #fff; }
+#examples-pop .ex-cat.active {
+    background: var(--bg-3);
+    color: var(--blue);
+    border-left: 2px solid var(--blue);
+    padding-left: 7px;
+}
+#examples-pop .ex-cat.active .ex-caret { color: var(--blue); }
+#examples-pop .ex-item {
+    color: var(--text-1);
+    font: 11px monospace;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;   /* long names clip instead of widening the popup */
+}
+#examples-pop .ex-item:hover {
+    background: var(--bg-3);
+    color: #fff;
+    border-left: 2px solid var(--blue);
+    padding-left: 8px;
+}
+#examples-pop .ex-item-desc {
+    color: var(--muted, #889);
+    font: 10px monospace;
+    padding: 3px 10px 6px;
+    white-space: normal;
+    line-height: 1.35;
+    border-bottom: 1px solid var(--border-1);
+    margin-bottom: 3px;
+}
+/* Brief flash of the .sometimes(…)/.every(…) call when a modifier fires. */
+.wfd-trigger { background: rgba(240, 200, 70, 0.42) !important; border-radius: 3px; box-shadow: 0 0 6px rgba(240, 200, 70, 0.5); }
+/* Live TimeVar sliding bar — a thin marker gliding across a sinvar/linvar [min,max]
+   array at the current value. Positioned per-frame via transform inside the sizer. */
+.wfd-var-layer { position: absolute; top: 0; left: 0; z-index: 6; pointer-events: none; }
+.wfd-var-bar {
+    position: absolute; top: 0; left: 0; width: 2px; height: 16px;
+    background: var(--green, #3fb950);
+    box-shadow: 0 0 6px var(--green, #3fb950);
+    border-radius: 1px; opacity: 0.9; pointer-events: none; will-change: transform;
+}
+/* Step-hold vars (var / Pvar) jump between discrete values rather than gliding, so
+   the live one is BOXED instead of getting a sliding needle — a needle there would
+   imply a glide that is not happening. Amber, matching the <a b> alternation mark. */
+.wfd-var-box {
+    position: absolute; top: 0; left: 0; height: 16px;
+    border: 1px solid var(--yellow, #d29922); border-radius: 2px;
+    background: rgba(210, 153, 34, 0.16);
+    box-sizing: border-box; pointer-events: none; will-change: transform, width;
+}
+/* "⇱ show in code" sits with Define / use-it; same shape, quieter colour since it
+   changes nothing — it only pastes. */
+.modular-show { color: var(--text-2); }
+.modular-show:hover { color: var(--yellow); border-color: var(--yellow); }
+/* rec buttons sit side by side in the sidebar Settings section */
+/* rec buttons: share the row, but shrink (min-width:0) and wrap onto two lines
+   rather than spilling out of the panel when it's dragged narrow. */
+#cp-settings .cp-row .cp-btn { flex: 1 1 84px; width: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.rec-row { flex-wrap: wrap; }   /* narrow panel → the two buttons stack, full labels intact */
+
+/* Interface size: −  100%  +  reset. The three buttons are square-ish and the
+   readout holds a fixed width so the row does not twitch as the number changes. */
+/* A name with more than one meaning (attack the function vs attack the envelope
+   parameter) shows every sense, separated. */
+.wfd-tip-sep {
+    height: 1px; margin: 7px 0 6px;
+    background: var(--border-2); opacity: .6;
+}
+
+/* A file being dragged over the editor — say it will be accepted before it is
+   dropped, or the gesture is a guess. */
+.wfd-drop { outline: 2px dashed var(--accent, var(--text-1)); outline-offset: -4px; }
+.wfd-drop::after {
+    content: 'drop a set to open it';
+    position: absolute; left: 50%; top: 12px; transform: translateX(-50%);
+    background: var(--bg-1); color: var(--text-1);
+    font: 11px monospace; padding: 3px 10px; border: 1px solid var(--border-2);
+    pointer-events: none; z-index: 50;
+}
+#editor-wrap { position: relative; }
+
+
+
+/* A key that is not in the current scale, while "in key" is on.
+
+   DEADENED, not hidden. Hiding it was the obvious reading of "hide the keys that
+   are not available", and it is wrong on a keyboard: a black key is only legible
+   because of the white keys either side of it, so removing a white one leaves its
+   neighbours floating and two blacks reading as adjacent. The result is not a
+   piano with fewer keys, it is not a piano. The geometry has to survive.
+
+   So the key keeps its place and stops being playable: unlit, unlabelled, inert.
+   What is in the scale is what stands out, which was the point. */
+.pk.pk-out:not(.pk-black) {
+    background: linear-gradient(#9a9ea6 0%, #83878f 70%, #6e727a 100%);
+    pointer-events: none;
+}
+.pk.pk-out.pk-black {
+    background: linear-gradient(#262a30, #111318);
+    pointer-events: none;
+}
+/* A greyed key keeps its note name — knowing WHICH note the scale leaves out is
+   most of the point of greying it. It has no degree, and that absence is the
+   reason it is grey. */
+.pk.pk-out .pk-name { color: #4a4d53; }
+
+
+/* Which controller a CC came from — the CC number alone is ambiguous the moment
+   there are two boxes on the desk. */
+.midi-dev { font-size: 9px; color: var(--text-2); opacity: 0.85; min-width: 62px;
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.piano-root {
+    font-size: 10px; color: var(--green); letter-spacing: 0.04em;
+    padding: 1px 4px; border: 1px solid var(--border-1); border-radius: 3px;
+}
+.piano-scale {
+    font-size: 10px; color: var(--green);
+    background: var(--bg-2); border: 1px solid var(--border-1); border-radius: 3px;
+    padding: 1px 2px; max-width: 120px;
+}
+/* Pinned reads differently from following, because the difference matters: the
+   keyboard is no longer showing the scale the set is playing in. */
+.piano-scale.pinned { color: var(--bg-1); background: var(--green); font-weight: 700; }
+
+/* ── webTroop watcher ─────────────────────────────────────────────────────── */
+/* Latency trim. Small, because it lives in a header and is turned by ear. */
+.troop-nudge { display: inline-flex; align-items: center; gap: 3px; margin-left: 4px; }
+.troop-nudge button { width: 16px; height: 16px; line-height: 1; padding: 0; font-size: 12px; cursor: pointer; }
+.troop-nudge-val { min-width: 40px; text-align: center; font-size: 10px; cursor: pointer; color: var(--text-2); }
+#troop-modal {
+    position: fixed; left: 60px; top: 80px; z-index: 130;
+    width: 720px; max-width: 94vw; height: 520px; max-height: 84vh;
+    background: var(--bg-2); border: 1px solid var(--border-2);
+    box-shadow: 0 6px 26px rgba(0,0,0,.5);
+    font-family: monospace; font-size: 11px;
+    display: flex; flex-direction: column;
+}
+.troop-head {
+    display: flex; align-items: center; gap: 8px; padding: 4px 8px; cursor: move;
+    background: var(--bg-1); border-bottom: 1px solid var(--border-2);
+}
+.troop-title { color: var(--text-1); font-weight: bold; }
+.troop-dot { color: var(--text-2); letter-spacing: 1px; }
+.troop-dot.up { color: var(--accent, #6d6); }
+.troop-host { color: var(--text-2); font-size: 10px; }
+.troop-vis { margin-left: auto; color: var(--text-2); font-size: 10px; cursor: pointer; user-select: none; }
+.troop-close { background: none; border: none; color: var(--text-2); cursor: pointer; }
+.troop-close:hover { color: var(--text-1); }
+.troop-stats {
+    display: flex; flex-wrap: wrap; gap: 10px; padding: 4px 8px;
+    border-bottom: 1px solid var(--border-2); background: var(--bg-1);
+}
+.troop-stat { color: var(--text-1); font-size: 10.5px; }
+.troop-stat b { color: var(--text-2); font-weight: normal; margin-right: 4px; text-transform: uppercase; font-size: 9px; }
+.troop-stat.hot { color: #e66; }
+.troop-body { flex: 1; display: flex; min-height: 0; }
+.troop-code {
+    flex: 1; margin: 0; padding: 4px 0; overflow: auto;
+    font-size: 11px; line-height: 1.45; color: var(--text-1); background: transparent;
+}
+/* One row per line, with the line number in the gutter and a coloured edge where
+   somebody's cursor is — which line a person is ON is most of what you want at a
+   glance, more than the text, which you can read at leisure. */
+.troop-line { display: block; padding-left: 8px; border-left: 2px solid transparent; white-space: pre; }
+.troop-line i { display: inline-block; width: 30px; color: var(--text-2); opacity: .5; font-style: normal; text-align: right; margin-right: 8px; }
+.troop-line.here { background: rgba(255,255,255,.045); }
+.troop-line em { color: var(--text-2); font-style: normal; font-size: 9px; margin-left: 8px; opacity: .8; }
+.troop-peers {
+    flex: 0 0 210px; border-left: 1px solid var(--border-2); overflow: auto; padding: 4px 6px;
+}
+.troop-peer { margin-bottom: 6px; }
+.troop-peer-name { font-weight: bold; }
+.troop-peer-line { color: var(--text-2); font-size: 9px; margin-left: 5px; }
+.troop-peer code { display: block; color: var(--text-2); font-size: 10px; white-space: pre-wrap; word-break: break-all; }
+.troop-none { color: var(--text-2); font-size: 10px; }
+
+
+/* ── Scene browser — the contact sheet ───────────────────────────────────── */
+#scenes-modal {
+    position: fixed; left: 40px; top: 60px; z-index: 130;
+    width: 860px; max-width: 94vw; height: 560px; max-height: 84vh;
+    background: var(--bg-2); border: 1px solid var(--border-2);
+    box-shadow: 0 6px 26px rgba(0, 0, 0, 0.5);
+    font-family: monospace; font-size: 11px;
+    display: flex; flex-direction: column;
+}
+.scenes-head {
+    display: flex; align-items: center; gap: 8px;
+    padding: 4px 8px; cursor: move;
+    background: var(--bg-1); border-bottom: 1px solid var(--border-2);
+}
+.scenes-title { color: var(--text-1); font-weight: bold; }
+.scenes-filter {
+    margin-left: auto; min-width: 120px;
+    background: var(--bg-2); color: var(--text-1);
+    border: 1px solid var(--border-2); border-radius: 2px;
+    font-family: monospace; font-size: 11px; padding: 2px 6px;
+}
+.scenes-count { color: var(--text-2); font-size: 10px; min-width: 56px; text-align: right; }
+.scenes-close { background: none; border: none; color: var(--text-2); cursor: pointer; font-size: 12px; }
+.scenes-close:hover { color: var(--text-1); }
+.scenes-grid {
+    flex: 1; overflow-y: auto; padding: 8px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px;
+    align-content: start;
+}
+.scene-cell { cursor: pointer; border: 1px solid transparent; background: #000; }
+.scene-cell canvas { display: block; width: 100%; height: auto; background: #000; }
+.scene-cell:hover { border-color: var(--accent, var(--text-1)); }
+.scene-name {
+    font-size: 9.5px; color: var(--text-2); padding: 2px 3px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    background: var(--bg-1);
+}
+.scene-cell:hover .scene-name { color: var(--text-1); }
+/* A layer that threw while drawing its thumbnail — say so, rather than show a black
+   square that reads exactly like a scene which happens to start dark. */
+.scene-dead canvas { opacity: .25; }
+.scene-dead .scene-name::after { content: ' \26A0'; color: var(--text-2); }
+.scenes-hint { padding: 3px 8px; color: var(--text-2); font-size: 9.5px; border-top: 1px solid var(--border-2); }
+
+
+/* ── Docs search ─────────────────────────────────────────────────────────── */
+#docs-search {
+    margin-left: auto; margin-right: 6px; min-width: 130px; max-width: 220px;
+    background: var(--bg-1); color: var(--text-1);
+    border: 1px solid var(--border-2); border-radius: 2px;
+    font-family: monospace; font-size: 11px; padding: 2px 6px;
+}
+#docs-search:focus { outline: none; border-color: var(--accent, var(--text-1)); }
+.docs-results { display: flex; flex-direction: column; gap: 1px; }
+.docs-hit {
+    display: grid; grid-template-columns: 62px 190px 1fr; gap: 8px; align-items: baseline;
+    padding: 4px 8px; cursor: pointer; border-left: 2px solid transparent;
+}
+.docs-hit:hover { background: var(--bg-2); border-left-color: var(--accent, var(--text-1)); }
+.docs-hit-kind {
+    font-size: 9px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--text-2); text-align: right;
+}
+.docs-hit-name { font-family: monospace; font-size: 11px; color: var(--text-1); }
+.docs-hit-desc {
+    font-size: 10.5px; color: var(--text-2); line-height: 1.35;
+    overflow: hidden; text-overflow: ellipsis;
+}
+.docs-hit mark { background: none; color: var(--accent, #ffd166); font-weight: bold; }
+@media (max-width: 760px) { .docs-hit { grid-template-columns: 54px 1fr; } .docs-hit-desc { grid-column: 1 / -1; } }
+
+.ui-size-row { gap: 4px; margin-top: 4px; }
+#cp-settings .ui-size-row .cp-btn { flex: 0 0 auto; min-width: 22px; padding: 1px 6px; }
+#cp-settings .ui-size-row #btn-uisize-reset { flex: 0 1 auto; }
+.ui-size-lab { color: var(--text-2); font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
+#uisize-val {
+    flex: 0 0 auto; min-width: 38px; text-align: center;
+    font-family: monospace; font-size: 10px; color: var(--text-1);
+}
+
+/* ── Editor ───────────────────────────────────────────────────────────────── */
+/* ── Editor tabs — the set + local scratch buffers (js/ui/tabs.js) ─────────── */
+#editor-tabs {
+    user-select: none; -webkit-user-drag: none;
+    display: flex;
+    align-items: stretch;
+    gap: 1px;
+    padding: 0 8px;
+    background: var(--bg-1);
+    border-bottom: 1px solid var(--border-1);
+    flex-shrink: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+#editor-tabs::-webkit-scrollbar { display: none; }
+
+.ed-tab {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    font-size: 10.5px;
+    letter-spacing: 0.4px;
+    color: var(--text-2);
+    background: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.1s, border-color 0.1s;
+}
+.ed-tab:hover   { color: var(--text-1); }
+.ed-tab.active  { color: var(--green); border-bottom-color: var(--green); }
+/* The set reads as the anchor: a touch brighter even when another buffer is up. */
+.ed-tab.is-main .ed-tab-name { font-weight: 600; }
+.ed-tab.is-main.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+.ed-tab-close {
+    background: none;
+    border: none;
+    padding: 0 1px;
+    font-size: 12px;
+    line-height: 1;
+    color: var(--text-2);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.1s, color 0.1s;
+}
+.ed-tab:hover .ed-tab-close,
+.ed-tab.active .ed-tab-close { opacity: 0.6; }
+.ed-tab-close:hover { opacity: 1; color: var(--red); }
+
+.ed-tab-add {
+    background: none;
+    border: none;
+    padding: 0 8px;
+    font-size: 13px;
+    line-height: 1;
+    color: var(--text-2);
+    cursor: pointer;
+}
+.ed-tab-add:hover:not(:disabled) { color: var(--green); }
+.ed-tab-add:disabled { opacity: 0.25; cursor: default; }
+
+/* The ported panel code refers to a couple of the workshop's own theme vars.
+   Map them onto crashDot's rather than leaving them undefined — the "default"
+   colour swatch is painted with var(--panel), and with no value it rendered as
+   nothing at all. */
+#desktop { --panel: var(--bg-2); --panel-head: var(--bg-3); }
+
+/* A tinted panel tints its HEADER too. Colouring only the body left the choice
+   barely visible, which is the other half of "the colour does not work". */
+.panel[style*="background"] > .panel-head { background: rgba(0, 0, 0, 0.28); }
+
+/* A scratch buffer is private and unsaved-to-the-set — say so quietly, at the
+   one place you are already looking. */
+body.on-scratch #editor-tabs { border-bottom-color: var(--border-2); }
+
+#editor-wrap { flex: 1; overflow: hidden; min-height: 0; }
+
+.CodeMirror {
+    height: 100%;
+    font-family: 'Courier New', monospace;
+    /* The editor opts OUT of the interface zoom — see js/ui/uiscale.js. CodeMirror
+       positions its caret from cached offsetLeft values, which stay in unzoomed css
+       pixels, and places them against a getBoundingClientRect, which is scaled: inside
+       a `zoom` the two drift apart in proportion to how far along the line you are
+       (measured at 1.3, the caret lands 67px from its character; at 1.6, 165px, and
+       refresh() cannot help because nothing is stale — the numbers are in different
+       units). The nested zoom cancels the ancestor exactly, putting the editor back in
+       a space where its own two measurements agree, and the size is carried by the
+       font instead, which is how text was always meant to get bigger.
+       14px is the authored size and the default for --wfd-editor-base. */
+    zoom: calc(1 / var(--wfd-ui-scale, 1));
+    font-size: calc(var(--wfd-editor-base, 14px) * var(--wfd-ui-scale, 1));
+    background: var(--bg-1);
+    color: var(--text-1);
+    line-height: 1.55;
+}
+.CodeMirror-gutters     { background: var(--bg-1); border-right: 1px solid var(--bg-3); }
+.CodeMirror-linenumber  { color: var(--border-2); }
+.CodeMirror-cursor      { border-left: 2px solid var(--green); }
+.CodeMirror-selected    { background: rgba(88,166,255,0.15) !important; }
+
+/* ── Visuals as editor background (vbg() · Shift+Alt+B) ─────────────────────── */
+#editor-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: none;                 /* shown only while vbg is on */
+    z-index: 0;                    /* behind the toolbar + editor, above the container bg */
+    pointer-events: none;
+    opacity: 0.55;                 /* dimmed so code stays readable */
+    transition: opacity 0.5s ease;
+}
+/* Lift the editor's own content above the background canvas (a positioned canvas
+   would otherwise paint over static siblings). Harmless when vbg is off. */
+#toolbar, #editor-tabs, #editor-wrap, #log-handle, #log, #peer-handle, #peer-feed { position: relative; z-index: 1; }
+/* When live, let the visuals show through with a theme-tinted scrim behind the code
+   for contrast (rgba fallback first, theme-aware color-mix second). */
+body.viz-bg .CodeMirror         { background: rgba(8,10,14,0.52); background: color-mix(in srgb, var(--bg-1) 60%, transparent); }
+body.viz-bg .CodeMirror-gutters { background: rgba(8,10,14,0.32); background: color-mix(in srgb, var(--bg-1) 42%, transparent); border-right-color: transparent; }
+.CodeMirror-activeline-background { background: var(--bg-2) !important; }
+.CodeMirror-matchingbracket { color: var(--green) !important; background: var(--green-dim); font-weight: bold; }
+/* Live degree highlight — the array element a player is currently sounding */
+.wfd-playing {
+    background: rgba(63,185,80,0.45) !important;
+    border-radius: 2px;
+    box-shadow: 0 0 7px var(--glow);
+    color: #fff !important;
+    font-weight: bold;
+}
+/* Hide the editor's horizontal scrollbar (the bar above the log). Long lines
+   still scroll via cursor navigation / trackpad; the vertical bar stays. */
+.CodeMirror-hscrollbar { display: none !important; }
+
+/* Python token colours. Scoped to .CodeMirror so they beat CodeMirror's built-in
+   .cm-s-default theme — otherwise every token falls back to its defaults (gloomy
+   #a50 brown comments, #30a purple builtins, dark-green numbers…) instead of the
+   theme's palette. */
+.CodeMirror .cm-keyword    { color: var(--cm-keyword); }
+.CodeMirror .cm-number     { color: var(--cm-number); }
+.CodeMirror .cm-string,
+.CodeMirror .cm-string-2   { color: var(--cm-string); }
+.CodeMirror .cm-comment    { color: var(--text-2); font-style: italic; }
+.CodeMirror .cm-operator   { color: var(--cm-keyword); }
+.CodeMirror .cm-def        { color: var(--cm-def); }
+.CodeMirror .cm-builtin    { color: var(--text-1); }   /* oct etc. → plain param */
+.CodeMirror .cm-variable   { color: var(--text-1); }   /* plain names (cutoff, dur, …) */
+.CodeMirror .cm-variable-2 { color: var(--cm-def); }
+.CodeMirror .cm-property   { color: var(--text-1); }
+.CodeMirror .cm-atom       { color: var(--cm-number); }
+
+/* FoxDot overlay tokens */
+.cm-fd-synth    { color: var(--synth-col); font-weight: bold; }
+.cm-fd-pattern  { color: var(--pattern-col); }
+.cm-fd-timevar  { color: var(--timevar-col); }
+.cm-fd-keyword  { color: var(--keyword-col); }
+.cm-fd-player   { color: var(--blue); }
+
+/* Flash highlight on eval.
+   NO transition on the way in, and that is the whole point of the rule. It used to
+   fade in over 0.4s while index.html removed the class at 350ms, so the colour never
+   arrived: measured, it peaked around 60% of the way there and then faded back. A
+   flash that takes longer to appear than it lasts is a flash you do not see. It snaps
+   on now; flash-run-pulse's 0.5s animation carries the decay.
+   The !important is load-bearing: .CodeMirror-activeline-background sets the line
+   background !important too, and without it the line you are ON never flashes. */
+.flash-highlight { background-color: var(--flash-col) !important; }
+
+/* Run feedback — a brief green pulse layered on top of flash-highlight so
+   evaluating a line reads as a small reward, not just a color blip. */
+.flash-run-pulse { box-shadow: inset 3px 0 0 var(--green); animation: flash-run-anim 0.5s ease; }
+@keyframes flash-run-anim {
+    0%   { box-shadow: inset 3px 0 0 var(--green), inset 0 0 14px var(--glow); }
+    100% { box-shadow: inset 3px 0 0 transparent; }
+}
+
+/* ── Tour (guided tutorial) — header banner + example callouts ──────────────
+   The tour lives entirely as text in the editor (see js/ui/tour.js); these
+   give the lesson header and the ▶ example blocks real visual weight instead
+   of reading as one flat wall of commented monospace. */
+.tour-header-rule  { background-color: color-mix(in srgb, var(--blue) 10%, transparent) !important; }
+.tour-header-title {
+    background-color: color-mix(in srgb, var(--blue) 20%, transparent) !important;
+    font-weight: bold;
+    box-shadow: inset 0 2px 0 color-mix(in srgb, var(--blue) 55%, transparent),
+                inset 0 -2px 0 color-mix(in srgb, var(--blue) 55%, transparent);
+}
+.tour-example-label {
+    font-weight: bold;
+    box-shadow: inset 3px 0 0 var(--blue);
+    background-color: color-mix(in srgb, var(--blue) 8%, transparent) !important;
+}
+.tour-example-code {
+    background-color: color-mix(in srgb, var(--blue) 8%, transparent) !important;
+    box-shadow: inset 3px 0 0 var(--blue);
+}
+
+/* ── Log resize handle ────────────────────────────────────────────────────── */
+#log-handle {
+    height: 4px;
+    background: var(--border-1);
+    cursor: row-resize;
+    flex-shrink: 0;
+    transition: background 0.1s;
+}
+#log-handle:hover { background: var(--blue); }
+
+/* ── Log ──────────────────────────────────────────────────────────────────── */
+#log {
+    height: 110px;
+    overflow-y: auto;
+    padding: 4px 10px;
+    background: var(--bg-1);
+    border-top: 1px solid var(--bg-3);
+    font-size: 11px;
+    flex-shrink: 0;
+    min-height: 30px;
+    max-height: 60vh;
+}
+.log-info  { color: var(--text-2); }
+.log-ok    { color: var(--green); }
+.log-warn  { color: var(--yellow); border-left: 2px solid var(--yellow); padding-left: 5px; }
+/* Errors are what you scan the log for — a red bar + tint so they don't slip past. */
+.log-error { color: var(--red); font-weight: 600; border-left: 2px solid var(--red); padding-left: 5px; background: rgba(248, 81, 73, 0.09); }
+.log-eval  { color: var(--blue); }
+
+/* ── Split view — peers' evals feed (below the shared editor, session only) ─── */
+#peer-handle {
+    height: 4px;
+    background: var(--border-1);
+    flex-shrink: 0;
+}
+#peer-feed {
+    height: 30vh;
+    overflow-y: auto;
+    padding: 6px 10px;
+    background: var(--bg-1);
+    border-top: 1px solid var(--bg-3);
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    flex-shrink: 0;
+    min-height: 40px;
+    max-height: 70vh;
+}
+#peer-feed.hidden, #peer-handle.hidden { display: none; }
+.peer-eval { white-space: pre-wrap; word-break: break-word; margin-bottom: 4px; opacity: 0.95; }
+.peer-eval .peer-name { font-weight: bold; margin-right: 6px; }
+.peer-eval .peer-code { color: var(--text-1); }
+.peer-feed-empty { color: var(--text-2); font-style: italic; }
+
+/* ── Zen — hide all UI except the editor (clean view for performing/projection) */
+body.zen #toolbar,
+body.zen #editor-tabs,
+body.zen #crash-panel,
+body.zen #log,
+body.zen #log-handle,
+body.zen #peer-feed,
+body.zen #peer-handle,
+body.zen #docs-panel { display: none !important; }
+
+/* ── Crashpanel ───────────────────────────────────────────────────────────── */
+#crash-panel {
+    width: var(--cp-width);
+    min-width: 160px;
+    position: relative;
+    background: var(--bg-2);
+    border-left: 1px solid var(--border-1);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: 100vh;
+    height: 100dvh;
+    flex-shrink: 0;
+    font-size: 11px;
+    user-select: none;
+    transition: width 0.2s;
+}
+#crash-panel.resizing { transition: none; }   /* no lag while dragging */
+/* drag handle on the panel's left edge */
+#cp-resize {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+    cursor: col-resize; z-index: 5; background: transparent;
+}
+#cp-resize:hover, body.cp-resizing #cp-resize { background: var(--blue); }
+#cp-header { position: sticky; top: 0; z-index: 2; background: var(--bg-2); }
+#crash-panel.hidden { width: 0; border: none; }
+
+#cp-header {
+    padding: 5px 10px;
+    background: var(--bg-1);
+    border-bottom: 1px solid var(--border-1);
+    text-align: center;
+}
+#cp-header .cp-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--green);
+    letter-spacing: 1px;
+}
+/* Small "about" chip next to the crashDot title (moved out of the topbar). */
+.cp-about-btn {
+    font-size: 8px; font-weight: normal; letter-spacing: 0;
+    padding: 1px 6px; margin-left: 5px; vertical-align: middle;
+    background: var(--bg-3); color: var(--text-2);
+    border: 1px solid var(--border-1); border-radius: 4px; cursor: pointer;
+}
+.cp-about-btn:hover { color: var(--green); border-color: var(--green); }
+/* Diagnostics readout pinned to the panel bottom (was the topbar load meter). */
+#cp-debug {
+    margin-top: auto; padding: 5px 10px; text-align: center;
+    font: 10px ui-monospace, Menlo, Consolas, monospace; color: var(--text-2);
+    border-top: 1px solid var(--border-1);
+}
+#cp-header .cp-subtitle {
+    font-size: 9px;
+    color: var(--text-2);
+    margin-top: 2px;
+}
+
+.cp-section {
+    padding: 5px 10px;
+    border-bottom: 1px solid var(--border-1);
+}
+.cp-section h3 {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-2);
+    margin-bottom: 3px;
+}
+
+/* Phrase counters — current bar within 4/8/16/32/64-bar phrases (integer jumps). */
+#cp-phrases { display: flex; gap: 2px; margin: 3px 0 4px; }
+.cp-phrase {
+    flex: 1;
+    font-family: monospace;
+    font-size: 9px;
+    text-align: center;
+    padding: 2px 0;
+    border-radius: 2px;
+    color: var(--text-1);
+    background: var(--bg-3);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Foldable sections — click the header to collapse/expand. */
+.cp-fold-h { cursor: pointer; user-select: none; }
+.cp-fold-h:hover { color: var(--text-1); }
+.cp-fold-h::before {
+    content: '▾';
+    display: inline-block;
+    width: 10px;
+    font-size: 8px;
+    opacity: 0.6;
+    letter-spacing: 0;
+}
+.cp-section.collapsed .cp-fold-h::before { content: '▸'; }
+/* !important: beats ID-level display rules (e.g. #cp-midi-monitor { display:flex }) */
+.cp-section.collapsed > *:not(:first-child) { display: none !important; }
+.cp-section.collapsed { padding-bottom: 5px; }
+
+.cp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 0;
+    color: var(--text-1);
+}
+.cp-label { color: var(--text-2); }
+.cp-value { color: var(--text-1); font-weight: bold; }
+.cp-value.green { color: var(--green); }
+.cp-value.blue  { color: var(--blue); }
+.cp-value.yellow { color: var(--yellow); }
+
+/* Beat display */
+#cp-beat {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    color: var(--green);
+    padding: 1px 0;
+    letter-spacing: 2px;
+}
+#cp-beat-sub { font-size: 9px; color: var(--text-2); text-align: center; margin-bottom: 4px; }
+
+/* Players */
+#cp-players { display: flex; flex-direction: column; gap: 2px; }
+
+.cp-player-row {
+    display: flex;
+    flex-direction: column;
+    padding: 3px 4px;
+    border-radius: 2px;
+    border: 1px solid transparent;
+    opacity: 0.4;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+.cp-player-top { display: flex; align-items: center; justify-content: space-between; }
+/* Mixer fader row — a themed slider bound to the player's _mixLevel. */
+.cp-player-mix { display: flex; align-items: center; gap: 6px; margin-top: 3px; min-width: 0; }
+.cp-player-lvl { font-size: 9px; color: var(--text-2); font-family: monospace; min-width: 26px; text-align: right; flex: 0 0 auto; }
+.cp-player-fader {
+    flex: 1 1 0; min-width: 0;              /* shrink to fit the panel — no overflow/clip */
+    height: 4px; margin: 0 6px;             /* room for the thumb at 0 and max */
+    -webkit-appearance: none; appearance: none;
+    background: var(--bg-1); border-radius: 2px; cursor: pointer;
+}
+.cp-player-fader::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 13px; height: 13px; border-radius: 50%;
+    background: var(--green); border: none; cursor: pointer;
+}
+.cp-player-fader::-moz-range-thumb {
+    width: 13px; height: 13px; border-radius: 50%;
+    background: var(--green); border: none; cursor: pointer;
+}
+.cp-player-row.active {
+    opacity: 1;
+    border-color: var(--border-1);
+    background: var(--bg-3);
+}
+.cp-player-name { color: var(--blue); font-weight: bold; flex: 1; cursor: pointer; user-select: none; }
+.cp-player-synth { color: var(--text-2); font-size: 10px; flex: 1; text-align: center; }
+.cp-player-age { font-size: 10px; font-family: monospace; margin: 0 6px; min-width: 30px; text-align: right; }
+.cp-player-stop, .cp-player-solo {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--red);
+    cursor: pointer;
+    padding: 0 4px;
+    font-size: 10px;
+    opacity: 0.6;
+    border-radius: 2px;
+}
+.cp-player-solo { color: var(--yellow); font-weight: bold; }
+.cp-player-stop:hover { opacity: 1; background: rgba(248,81,73,0.15); }
+.cp-player-solo:hover { opacity: 1; background: var(--green-dim); }
+/* muted: dim + a strike on the name. soloed: the S lights up. */
+.cp-player-row.muted .cp-player-name { text-decoration: line-through; color: var(--text-2); }
+.cp-player-row.muted { opacity: 0.6; }
+.cp-player-row.soloed .cp-player-solo { opacity: 1; background: var(--green-dim); border-color: var(--green); color: var(--green); }
+
+/* MIDI panel */
+#cp-midi-status { font-size: 10px; color: var(--text-1); padding: 2px 0; }
+.midi-ok  { color: var(--green); }
+.midi-bad { color: var(--red); }
+.midi-hint { font-size: 10px; color: var(--yellow); font-style: italic; padding: 2px 0; }
+#cp-midi-monitor, #cp-midi-bindings { display: flex; flex-direction: column; gap: 1px; margin: 2px 0; }
+#cp-midi-bindings { border-top: 1px dashed var(--border-1); padding-top: 2px; }
+.midi-row { display: flex; align-items: center; gap: 6px; font-family: monospace; font-size: 10px; }
+.midi-cc { color: var(--text-2); min-width: 34px; }
+.midi-cc.bound { color: var(--blue); font-weight: bold; }
+.midi-meter { color: var(--green); letter-spacing: -1px; flex: 1; }
+.midi-val { color: var(--text-1); min-width: 30px; text-align: right; }
+.midi-curve { color: var(--text-2); font-style: italic; }
+
+/* Link panel */
+#cp-link-status { font-size: 10px; color: var(--text-1); padding: 2px 0; }
+.link-row { display: flex; align-items: center; gap: 4px; padding: 1px 0; }
+.link-ok  { color: var(--green); }
+.link-off { color: var(--text-2); }
+.link-wait { color: var(--yellow); }
+
+/* Tap tempo */
+#cp-tap {
+    width: 100%;
+    margin-top: 3px;
+    background: var(--bg-3);
+    color: var(--text-2);
+    border: 1px solid var(--border-1);
+    padding: 3px;
+    font-size: 10px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-family: monospace;
+}
+#cp-tap:hover { color: var(--text-1); border-color: var(--blue); }
+#cp-tap.tapping { color: var(--blue); border-color: var(--blue); }
+
+/* Scale/Root selects */
+.cp-select {
+    /* Without an appearance reset a <select> keeps its NATIVE widget on most
+       platforms and ignores most of what follows — so scale, root and theme were
+       drawing as OS dropdowns in the middle of a themed panel. The arrow that reset
+       removes is redrawn below out of two gradients, in currentColor, so it follows
+       whatever skin is loaded instead of needing an image per theme. */
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: var(--bg-3);
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position: right 10px center, right 6px center;
+    background-size: 4px 4px, 4px 4px;
+    background-repeat: no-repeat;
+    color: var(--text-1);
+    border: 1px solid var(--border-1);
+    font-family: monospace;
+    font-size: 10px;
+    padding: 2px 18px 2px 4px;   /* room on the right for the arrow */
+    border-radius: 2px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 2px;
+    text-overflow: ellipsis;      /* a long scale name truncates instead of overflowing */
+}
+.cp-select:hover  { border-color: var(--green); }
+.cp-select:focus  { outline: none; border-color: var(--green); }
+/* Theme the open popup too — the native <option> list otherwise falls back to the
+   browser default (white/black), which clashes with every dark theme. Chromium/
+   Firefox on Linux honour option colours; where they don't, it's a harmless no-op. */
+.cp-select option {
+    background: var(--bg-2);
+    color: var(--text-1);
+}
+.cp-select option:checked { background: var(--bg-3); color: var(--green); }
+
+/* ── CodeMirror show-hint ─────────────────────────────────────────────────── */
+.CodeMirror-hints {
+    background: var(--bg-2);
+    border: 1px solid var(--border-1);
+    font-family: monospace;
+    font-size: 12px;
+    max-height: 300px;
+    z-index: 9999;
+    padding: 2px;
+    border-radius: 4px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+.CodeMirror-hint {
+    color: var(--text-1);
+    padding: 3px 10px;
+    border-left: 2px solid transparent;
+}
+.CodeMirror-hint-active {
+    background: var(--bg-3) !important;
+    border-left-color: var(--blue) !important;
+    color: var(--text-1) !important;
+}
+.hint-synth    { color: var(--synth-col); }
+.hint-fx       { color: var(--purple); }
+.hint-pattern  { color: var(--pattern-col); }
+.hint-attack   { color: var(--yellow); }   /* attack() — prepared blocks + their #@ parts */
+.hint-timevar  { color: var(--timevar-col); }
+/* aud()/midi() — a value from outside the composition, so it wears the timevar
+   colour it behaves like rather than a colour of its own. */
+.hint-live     { color: var(--timevar-col); }
+.hint-method   { color: var(--blue); }
+.hint-param    { color: var(--text-1); }
+.hint-sep {
+    background: var(--bg-1);
+    color: var(--text-2);
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px 2px;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* ── Nested flyout completion menu ────────────────────────────────────────── */
+.cd-menu {
+    position: fixed;
+    background: var(--bg-2);
+    border: 1px solid var(--border-1);
+    font-family: monospace;
+    font-size: 12px;
+    max-height: 340px;
+    overflow-y: auto;
+    z-index: 10000;
+    padding: 2px;
+    border-radius: 4px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    min-width: 90px;
+}
+.cd-submenu { z-index: 10001; }
+.cd-menu-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 10px;
+    border-left: 2px solid transparent;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.cd-menu-row.active {
+    background: var(--bg-3);
+    border-left-color: var(--blue);
+}
+.cd-menu-cat {
+    color: var(--text-2);
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+.cd-menu-arrow { color: var(--text-2); font-size: 13px; }
+.cd-menu-cat.active { color: var(--text-1); }
+
+/* ── Docs panel ───────────────────────────────────────────────────────────────── */
+#docs-panel {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-1);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    border-right: 1px solid var(--border-1);
+    transition: opacity 0.15s;
+}
+#docs-panel.hidden { display: none; }
+
+#docs-header {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 0 8px 0 0;
+    border-bottom: 1px solid var(--border-1);
+    background: var(--bg-2);
+    flex-shrink: 0;
+}
+
+.docs-tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    color: var(--text-2);
+    font-size: 11px;
+    padding: 7px 14px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: color 0.1s, border-color 0.1s;
+}
+.docs-tab:hover  { color: var(--text-1); background: none; }
+.docs-tab.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+#docs-close {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: var(--text-2);
+    font-size: 14px;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+#docs-close:hover { color: var(--red); background: none; }
+
+#docs-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 18px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Tables */
+.docs-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 4px;
+}
+.docs-table th {
+    text-align: left;
+    color: var(--text-2);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 8px 6px;
+    border-bottom: 1px solid var(--border-1);
+}
+.docs-table td {
+    padding: 5px 8px;
+    border-bottom: 1px solid var(--bg-3);
+    vertical-align: top;
+}
+.docs-table tr:last-child td { border-bottom: none; }
+.docs-table tr:hover td { background: var(--bg-2); }
+
+.docs-key {
+    color: var(--blue);
+    font-weight: bold;
+    white-space: nowrap;
+    min-width: 160px;
+}
+.docs-val {
+    color: var(--orange);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.docs-group-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-2);
+    padding: 6px 0 4px;
+    border-bottom: 1px solid var(--border-1);
+    margin-bottom: 4px;
+}
+.docs-p { margin: 8px 0; line-height: 1.55; color: var(--text-2); font-size: 13px; }
+.docs-p code { color: var(--text-1); }
+
+/* Synths grid */
+.docs-synth {
+    padding: 8px 10px;
+    border: 1px solid var(--border-1);
+    border-radius: 4px;
+    margin-bottom: 6px;
+    background: var(--bg-2);
+}
+.docs-synth:hover { border-color: var(--border-2); }
+.docs-synth-name {
+    color: var(--synth-col);
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+.docs-synth-params {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+}
+.docs-synth-params .docs-param {
+    color: var(--text-2);
+}
+.docs-synth-params .docs-param::after { content: '='; color: var(--border-2); }
+.docs-synth-params .docs-val {
+    color: var(--orange);
+}
+
+.docs-fx-group { margin-bottom: 16px; }
+
+/* Guide tab */
+.docs-section {
+    border: 1px solid var(--border-1);
+    border-radius: 5px;
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+.docs-section-title {
+    background: var(--bg-2);
+    border-bottom: 1px solid var(--border-1);
+    padding: 7px 14px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+    color: var(--green);
+    text-transform: uppercase;
+}
+/* Category header on the Examples page — groups sections like the dropdown optgroups */
+.docs-cat {
+    margin: 0;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--amber, #e0a030);
+    border-bottom: 2px solid var(--border-1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.docs-cat:first-child { margin-top: 0; }
+
+/* ── Examples: collapsible category groups + table-of-contents overview ─────── */
+.docs-toc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-1);
+}
+.docs-toc-lbl {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-2);
+    margin-right: 2px;
+}
+.docs-toc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border: 1px solid var(--border-2);
+    border-radius: 20px;
+    background: var(--bg-3);
+    color: var(--text-1);
+    font-size: 10px;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s, color 0.12s;
+}
+.docs-toc-link:hover { border-color: var(--green); background: var(--green-dim); color: #fff; }
+.docs-toc-n, .docs-cat-n {
+    font-size: 9px;
+    color: var(--text-2);
+    background: var(--bg-2);
+    border-radius: 8px;
+    padding: 0 5px;
+    min-width: 14px;
+    text-align: center;
+}
+
+.docs-catgroup { margin-bottom: 14px; }
+.docs-cat-toggle { cursor: pointer; user-select: none; }
+.docs-cat-toggle:hover { color: #fff; }
+.docs-cat-arrow { transition: transform 0.15s; font-size: 9px; color: var(--text-2); }
+.docs-catgroup:not(.collapsed) .docs-cat-arrow { transform: rotate(90deg); }
+.docs-cat-name { flex: 1; }
+.docs-catbody { padding-top: 12px; }
+.docs-catgroup.collapsed .docs-catbody { display: none; }
+.docs-sub-title {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-2);
+    padding: 12px 14px 4px;
+}
+.docs-step {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 5px 14px 2px;
+    font-size: 12px;
+}
+.docs-step-n {
+    background: var(--border-1);
+    color: var(--text-2);
+    border-radius: 50%;
+    width: 17px;
+    height: 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+.docs-code {
+    background: var(--bg-1);
+    border-top: 1px solid var(--bg-3);
+    border-bottom: 1px solid var(--bg-3);
+    margin: 4px 0;
+    padding: 8px 18px;
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--text-1);
+    overflow-x: auto;
+    white-space: pre;
+    font-family: 'Courier New', monospace;
+    cursor: copy;
+    position: relative;
+    transition: background 0.2s;
+}
+.docs-code:hover { background: var(--bg-2); }
+.docs-code.copied { background: var(--green-dim); }
+.docs-code.copied::after {
+    content: "copied ✓";
+    position: absolute;
+    top: 4px; right: 8px;
+    font-size: 9px;
+    color: var(--green);
+}
+.docs-note {
+    background: rgba(88,166,255,0.07);
+    border-left: 3px solid var(--blue);
+    margin: 6px 14px;
+    padding: 5px 10px;
+    font-size: 11px;
+    color: var(--text-2);
+    line-height: 1.5;
+}
+.docs-note code, .docs-step code {
+    background: var(--bg-3);
+    border-radius: 3px;
+    padding: 0 4px;
+    font-size: 11px;
+    color: var(--orange);
+}
+
+/* Section sequencer tokens */
+.cm-foxdot-track   { color: var(--orange); font-weight: bold; }
+.cm-foxdot-section { color: var(--yellow); font-weight: bold; }
+
+/* Active #@ section — persistent highlight + a blink when it (re)evaluates */
+.section-active { box-shadow: inset 3px 0 0 var(--green); background: rgba(63,185,80,0.10); }
+.section-blink  { animation: section-blink-anim 0.65s ease; }
+@keyframes section-blink-anim {
+    0%   { background: rgba(63,185,80,0.5); }
+    100% { background: rgba(63,185,80,0.10); }
+}
+
+/* Session / peers panel (multiplayer only — revealed via .active) */
+#cp-session { display: none; }
+#cp-session.active { display: block; }
+/* The eval/action relay is down. Yjs keeps reconnecting on its own, so the peers list
+   and the cursors stay live and the session otherwise looks perfectly healthy — this
+   is the only thing saying that nothing you play is reaching anyone. */
+#cp-session.disconnected { outline: 1px solid var(--red); outline-offset: 3px; opacity: .75; }
+#cp-session.disconnected::before {
+    content: '⚠ relay offline — reconnecting…';
+    display: block; margin-bottom: 4px;
+    font-size: 11px; color: var(--red);
+}
+/* Station picker — hidden until initUserBox() reveals it inside a session. */
+#user-station { display: none; }
+#user-station.active {
+    display: block; width: 100%; margin-bottom: 6px;
+    background: var(--bg-1); color: var(--text-1);
+    border: 1px solid var(--border-1); padding: 2px 5px;
+    font-family: monospace; font-size: 10px;
+}
+#cp-peers { display: flex; flex-direction: column; gap: 3px; }
+/* ── Layers panel: destination bar, bind button, binding tags ─────────────── */
+.wfd-lay-bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 3px 6px; border-bottom: 1px solid var(--border-1);
+}
+.wfd-lay-dest {
+    flex: 1; min-width: 0;
+    background: var(--bg-1); color: var(--text-1);
+    border: 1px solid var(--border-1); padding: 1px 4px;
+    font-family: monospace; font-size: 10px;
+}
+/* The bind handle sits with the knob, small enough to stay out of the way until
+   you are looking for it. */
+.wfd-lay-bind {
+    background: none; border: none; cursor: pointer; padding: 0 2px;
+    color: var(--text-2); font-size: 12px; line-height: 1;
+}
+.wfd-lay-bind:hover { color: var(--yellow); }
+/* A param that is following something. Reads as a value, not as a button, until
+   you hover it — it is a state first and a control second. */
+.wfd-lay-bound {
+    background: none; border: 1px solid var(--border-1); border-radius: 3px;
+    color: var(--yellow); cursor: pointer;
+    font-family: monospace; font-size: 9px; padding: 1px 4px; white-space: nowrap;
+}
+.wfd-lay-bound:hover { border-color: var(--yellow); }
+.wfd-lay-cell.bound .wfd-lay-lab { color: var(--text-1); }
+
+.wfd-bind-menu {
+    position: fixed; z-index: 10002;
+    background: var(--bg-2); border: 1px solid var(--border-1); border-radius: 4px;
+    padding: 3px; min-width: 130px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    font-family: monospace; font-size: 11px;
+}
+.wfd-bind-head {
+    color: var(--text-2); font-size: 9px; text-transform: uppercase;
+    letter-spacing: .05em; padding: 3px 5px 1px;
+}
+.wfd-bind-row {
+    display: block; width: 100%; text-align: left;
+    background: none; border: none; cursor: pointer;
+    color: var(--text-1); font-family: monospace; font-size: 11px; padding: 2px 6px;
+}
+.wfd-bind-row:hover { background: var(--bg-1); color: var(--yellow); }
+.wfd-bind-bin { display: flex; align-items: center; gap: 4px; padding: 2px 6px; }
+.wfd-bind-bin span { color: var(--text-2); font-size: 10px; }
+.wfd-bind-bin input {
+    width: 42px; background: var(--bg-1); color: var(--text-1);
+    border: 1px solid var(--border-1); font-family: monospace; font-size: 10px; padding: 1px 3px;
+}
+.wfd-bind-go {
+    background: none; border: 1px solid var(--border-1); border-radius: 3px;
+    color: var(--text-1); cursor: pointer; font-family: monospace; font-size: 10px; padding: 1px 5px;
+}
+.wfd-bind-go:hover { color: var(--yellow); border-color: var(--yellow); }
+
+/* Why nobody else is here. Only shown while you are alone in a room. */
+#cp-lan-warn {
+    margin-top: 5px; padding: 4px 6px;
+    border-left: 2px solid var(--yellow);
+    background: var(--bg-1);
+    font-size: 10px; line-height: 1.45; color: var(--text-2);
+}
+#cp-lan-warn b { color: var(--text-1); }
+#cp-lan-warn code {
+    font-family: monospace; color: var(--yellow);
+    background: transparent; padding: 0;
+}
+/* ◈ visuals station · ♪ currently making sound. */
+.cp-peer-station { font-size: 10px; color: var(--text-2); flex-shrink: 0; }
+/* Role badge, shown only while the room's rules are switched on. */
+.cp-peer-role {
+    margin-left: auto; padding: 0 5px; border-radius: 7px;
+    font-size: 9px; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--text-2); border: 1px solid var(--text-2); opacity: .7;
+}
+.cp-peer-role.is-host { color: var(--yellow); border-color: currentColor; opacity: 1; }
+/* Marker on the session header while rules are being enforced. */
+#cp-session.rules-on > h3::after {
+    content: ' · rules on'; font-size: 9px; color: var(--yellow); opacity: .85;
+}
+.cp-peer { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-1); }
+.cp-peer-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 4px currentColor; }
+.cp-peer-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Session chat */
+#cp-chat-log { margin-top: 8px; min-height: 20px; max-height: 160px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+#cp-chat-log:empty::before { content: "chat — say hi 👋"; color: var(--text-2); font-size: 10px; font-style: italic; }
+.cp-chat-msg { font-size: 11px; color: var(--text-1); line-height: 1.35; word-break: break-word; }
+.cp-chat-name { font-weight: bold; margin-right: 2px; }
+#cp-chat-input {
+    width: 100%; margin-top: 5px;
+    background: var(--bg-1); color: var(--text-1);
+    border: 1px solid var(--border-1); border-radius: 4px;
+    padding: 3px 7px; font-family: monospace; font-size: 11px;
+    transition: border-color 0.12s, box-shadow 0.12s;
+}
+#cp-chat-input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 2px var(--green-dim); }
+
+/* Composition parts panel */
+#cp-parts { display: flex; flex-direction: column; gap: 2px; }
+.cp-part {
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    cursor: pointer;
+    color: var(--text-2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.cp-part .cp-part-name { flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cp-prog { display: inline-flex; flex-wrap: wrap; gap: 2px; margin-left: auto; justify-content: flex-end; }
+.cp-prog i { width: 5px; height: 5px; border-radius: 1px; background: var(--border-1); transition: background 0.1s; }
+.cp-prog i.on { background: var(--green); box-shadow: 0 0 3px var(--glow); }
+.cp-part:hover { background: var(--bg-3); color: var(--text-1); }
+.cp-part.track { color: var(--orange); font-weight: bold; margin-top: 4px; cursor: default; }
+.cp-part.track:hover { background: none; }
+.cp-part.active { color: var(--green); background: var(--green-dim); font-weight: bold; }
+.cp-part .cp-part-beats { color: var(--text-2); font-size: 9px; margin-left: 4px; }
+#cp-autoplay { font-size: 9px; color: var(--text-2); margin: 2px 0 4px; }
+#cp-autoplay.on { color: var(--green); }
+
+#cp-stop-autoplay { width: 100%; padding: 4px; margin-bottom: 6px; font-size: 10px; }
+#cp-stop-autoplay:not(:disabled) { border-color: var(--red); color: var(--red); }
+#cp-stop-autoplay:not(:disabled):hover { background: rgba(248,81,73,0.12); }
+
+/* Rec buttons — blink red while recording */
+button.recording {
+    color: var(--red);
+    border-color: var(--red);
+    animation: rec-blink 1s steps(1) infinite;
+}
+@keyframes rec-blink { 50% { opacity: 0.45; } }
+
+/* Alt+I inspector tooltip */
+.wfd-tip {
+    position: absolute;
+    z-index: 9999;
+    max-width: 420px;
+    background: var(--bg-2);
+    border: 1px solid var(--border-2);
+    border-radius: 5px;
+    padding: 7px 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--text-1);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+    pointer-events: none;
+    line-height: 1.5;
+}
+.wfd-tip-kind {
+    display: inline-block;
+    font-size: 9px;
+    text-transform: uppercase;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-right: 6px;
+    background: var(--bg-3);
+    color: var(--text-2);
+}
+.wfd-kind-synth    { color: var(--green); }
+.wfd-kind-fx       { color: var(--orange); }
+.wfd-kind-pattern  { color: var(--purple); }
+.wfd-kind-timevar  { color: var(--orange); }
+.wfd-kind-function { color: var(--blue); }
+.wfd-tip-sig  { color: var(--green); font-weight: bold; }
+.wfd-tip-desc { margin-top: 5px; color: var(--text-2); }
+.wfd-tip-val  {
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid var(--border-1);
+    color: var(--blue);
+    word-break: break-all;
+}
+
+/* Changelog list */
+.docs-changelog { margin: 4px 0 0 0; padding-left: 18px; }
+.docs-changelog li { font-size: 11px; line-height: 1.6; color: var(--text-1); margin-bottom: 3px; }
+/* Collapsible changelog entries — a scannable headline that expands on click. */
+.cl-item.has-detail > .cl-summary { cursor: pointer; }
+.cl-item.has-detail > .cl-summary:hover { color: var(--green); }
+.cl-more { color: var(--text-2); font-size: 9px; margin-left: 5px; display: inline-block; transition: transform 0.12s ease; }
+.cl-item.open .cl-more { transform: rotate(90deg); }
+.cl-detail { display: none; margin: 2px 0 2px 2px; padding-left: 8px; border-left: 2px solid var(--green-dim); color: var(--text-2); }
+.cl-item.open .cl-detail { display: block; }
+.docs-link {
+    color: var(--blue);
+    cursor: pointer;
+    white-space: nowrap;
+    font-weight: bold;
+}
+.docs-link:hover { text-decoration: underline; }
+
+/* Brief highlight when an example is jumped to from the changelog */
+.ex-flash { animation: ex-flash-anim 1.2s ease; }
+@keyframes ex-flash-anim {
+    0%   { background: var(--flash-col); }
+    100% { background: transparent; }
+}
+
+/* Version label next to the title — clickable, opens the changelog */
+.version-tag {
+    font-size: 10px;
+    color: var(--text-2);
+    border: 1px solid var(--border-1);
+    border-radius: 3px;
+    padding: 1px 5px;
+    margin-left: -2px;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+}
+.version-tag:hover { color: var(--green); border-color: var(--green); }
+
+/* Multiplayer cursors (Yjs awareness) */
+.remote-caret {
+    position: absolute;
+    border-left: 2px solid;
+    height: 1.2em;
+    pointer-events: none;
+}
+/* The name label. y-codemirror builds it as a BARE <div> inside .remote-caret —
+   createRemoteCaret() adds no class — so the old `.remote-caret-label` rule here
+   matched nothing at all. With no rule the div stayed a block element in normal flow
+   and rendered inline with the code, which is what made a peer's name sit in the
+   middle of the line you were trying to read.
+   It floats BELOW the caret rather than above: above covers the previous line, which
+   just moves the problem up one row. */
+.remote-caret > div {
+    position: absolute;
+    top: 100%;
+    left: -2px;
+    z-index: 5;
+    font-size: 10px;
+    line-height: 1.5;
+    padding: 0 4px;
+    border-radius: 0 3px 3px 3px;
+    white-space: nowrap;
+    color: #000;
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.6);   /* legible on a dark peer colour too */
+    pointer-events: none;
+    user-select: none;
+    opacity: 0.95;
+    transition: opacity 0.25s ease-in-out;
+}
+/* y-codemirror adds .hide-name two seconds after a cursor stops moving. Nothing was
+   styling it, so every name stayed up permanently; fading them out means the labels
+   are there while someone is typing and gone while you are reading. */
+.remote-caret.hide-name > div { opacity: 0; }
+
+/* ── About button + card ─────────────────────────────────────────────────── */
+#btn-about {
+    color: var(--green);
+    border-color: var(--border-2);
+    letter-spacing: 0.5px;
+}
+#btn-about:hover { color: #fff; border-color: var(--green); background: var(--green-dim); }
+
+#about-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.62);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    animation: about-fade 0.14s ease-out;
+}
+#about-overlay[hidden] { display: none; }
+@keyframes about-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Galaxy map (experimental) ─────────────────────────────────────────────── */
+#galaxy-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: radial-gradient(ellipse at 50% 42%, #101a2e 0%, #070b16 68%, #04060c 100%);
+    overflow: hidden;
+    animation: about-fade 0.16s ease-out;
+}
+#galaxy-overlay[hidden] { display: none; }
+#galaxy-canvas { position: absolute; inset: 0; display: block; }
+#galaxy-head {
+    position: absolute; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 18px; z-index: 2; pointer-events: none;
+    font: 13px ui-monospace, Menlo, Consolas, monospace; color: #c9d1d9;
+}
+#galaxy-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
+#galaxy-head h2 span { color: var(--green, #3fb950); }
+#galaxy-head .hint { color: #8b949e; }
+#galaxy-close {
+    pointer-events: auto; margin-left: auto;
+    background: rgba(255, 255, 255, 0.06); color: #c9d1d9;
+    border: 1px solid #30363d; border-radius: 6px; padding: 4px 11px; cursor: pointer;
+    font: 12px ui-monospace, monospace;
+}
+#galaxy-close:hover { background: rgba(255, 255, 255, 0.13); }
+#galaxy-empty {
+    position: absolute; left: 0; right: 0; bottom: 16px;
+    display: flex; align-items: center; justify-content: center;
+    color: #8b949e; font: 12px ui-monospace, monospace; text-align: center;
+    pointer-events: none; padding: 0 24px;
+}
+#galaxy-tip {
+    position: absolute; z-index: 3; pointer-events: none;
+    background: rgba(13, 17, 23, 0.94); border: 1px solid #30363d; border-radius: 7px;
+    padding: 7px 10px; font: 11px ui-monospace, Menlo, Consolas, monospace; color: #c9d1d9;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5); max-width: 240px; line-height: 1.5;
+}
+#galaxy-tip[hidden] { display: none; }
+#galaxy-tip .tip-slug { font-weight: 600; color: #7ee787; word-break: break-all; }
+#galaxy-tip .tip-dim { color: #8b949e; }
+
+#about-card {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    max-height: 86vh;
+    overflow-y: auto;
+    background: var(--bg-2);
+    border: 1px solid var(--border-2);
+    border-radius: 0;
+    padding: 26px 30px 22px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-1);
+}
+
+#about-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: var(--text-2);
+    font-size: 15px;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+#about-close:hover { color: var(--red); background: none; }
+
+#about-head { text-align: center; margin-bottom: 18px; }
+#about-title {
+    margin: 0 0 6px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--green);
+}
+#about-title .about-ver { font-size: 12px; color: var(--text-2); text-shadow: none; letter-spacing: 0.5px; }
+.about-tagline { margin: 0 0 6px; color: var(--text-1); }
+.about-by { margin: 0; color: var(--text-2); font-size: 11px; }
+#about-card a { color: var(--blue); text-decoration: none; }
+#about-card a:hover { color: var(--green); text-decoration: underline; }
+
+.about-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 0 0 20px;
+}
+.about-socials a {
+    padding: 5px 11px;
+    border: 1px solid var(--border-2);
+    border-radius: 0;
+    background: var(--bg-3);
+    color: var(--text-1) !important;
+    font-size: 11px;
+    white-space: nowrap;
+    transition: border-color 0.12s, background 0.12s, color 0.12s;
+}
+.about-socials a:hover {
+    border-color: var(--green);
+    background: var(--green-dim);
+    color: #fff !important;
+    text-decoration: none;
+}
+
+.about-section { margin: 0 0 16px; }
+.about-section h2 {
+    margin: 0 0 6px;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-2);
+    border-bottom: 1px solid var(--border-1);
+    padding-bottom: 4px;
+}
+.about-section p { margin: 0; }
+.about-tech {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    columns: 2;
+    column-gap: 22px;
+}
+.about-tech li {
+    break-inside: avoid;
+    padding: 2px 0;
+    color: var(--text-1);
+    font-size: 11px;
+}
+#about-card code {
+    background: var(--bg-3);
+    padding: 0 4px;
+    border-radius: 3px;
+    font-size: 10px;
+}
+.about-foot {
+    margin: 6px 0 0;
+    text-align: center;
+    color: var(--text-2);
+    font-size: 10px;
+}
+@media (max-width: 480px) { .about-tech { columns: 1; } }
+
+/* ── Automation recorder (Alt+T) — REC badge ─────────────────────────────── */
+#autorec-badge {
+    position: fixed;
+    top: 10px;
+    right: 12px;
+    z-index: 9999;
+    background: var(--red);
+    color: #fff;
+    padding: 4px 11px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    animation: autorec-pulse 1s ease-in-out infinite;
+    pointer-events: none;
+}
+#autorec-badge[hidden] { display: none; }
+@keyframes autorec-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+/* ── PWA (offline) — these ONLY affect the offline state / PWA chips, so the online
+   app is unchanged. Multiplayer + galaxy need the server → grey them out offline. */
+body.is-offline #btn-multiplayer,
+body.is-offline #btn-galaxy,
+/* Static hosting (GitHub Pages build): no collab server, so the same buttons are off. */
+body.is-static #btn-multiplayer,
+body.is-static #btn-galaxy {
+    opacity: 0.4;
+    pointer-events: none;
+    filter: grayscale(0.6);
+}
+#pwa-offline-badge {
+    color: var(--yellow); border: 1px solid var(--yellow);
+    background: transparent; border-radius: 5px; font-size: 11px; padding: 1px 7px; cursor: default;
+}
+#btn-update { color: var(--green); border-color: var(--green); font-weight: bold; }
+#btn-install { color: var(--blue); border-color: var(--blue); }
+
+/* ── Mixer console — non-modal floating panel, vertical strips, square, compact ── */
+/* ── Live gutter — which line each sounding player is actually playing from ──
+   ▶ solid = you are hearing this line · ▷ faint = that player is live, but from a
+   different line (the usual reason an edit seems to do nothing in a #@ set). */
+.CodeMirror-gutter.wfd-live { width: 13px; }
+.wfd-live-mark { display: block; width: 13px; text-align: center; font-size: 9px; line-height: inherit; }
+.wfd-live-mark.live   { color: var(--green); text-shadow: 0 0 5px var(--green); }
+.wfd-live-mark.shadow { color: var(--text-2); opacity: .5; }
+
+/* Track ownership on a mixer channel — see js/collab/permissions.js */
+.mixer-chan-owner { display: block; text-align: center; font-size: 8px; line-height: 1.4; min-height: 11px; letter-spacing: .03em; }
+.mixer-chan.owned-by-other { opacity: .62; }
+.mixer-chan.owned-by-other .mixer-chan-name { text-decoration: line-through; text-decoration-thickness: 1px; }
+
+/* ── Parts panel (js/ui/partspanel.js) ─────────────────────────────────────── */
+#parts-modal {
+    position: fixed; left: 16px; top: 64px; z-index: 130;
+    background: var(--bg-2); border: 1px solid var(--border-2);
+    box-shadow: 0 6px 26px rgba(0, 0, 0, 0.5);
+    font-family: monospace; font-size: 11px;
+    display: flex; flex-direction: column;
+    width: 460px; max-width: 94vw; height: 420px; max-height: 80vh;
+}
+#parts-modal.hidden { display: none; }
+.parts-head { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-bottom: 1px solid var(--border-1); cursor: move; }
+.parts-title { color: var(--green); font-weight: bold; font-size: 12px; white-space: nowrap; }
+.parts-drag { flex: 1; align-self: stretch; }
+.parts-close { background: none; border: none; color: var(--text-2); font-size: 16px; cursor: pointer; line-height: 1; padding: 0 3px; }
+.parts-close:hover { color: var(--red); }
+.parts-search {
+    background: var(--bg-1); border: 1px solid var(--border-1); color: var(--text-1);
+    font-family: inherit; font-size: 10px; padding: 2px 5px; width: 110px;
+}
+.parts-search:focus { outline: none; border-color: var(--green); }
+/* Armed = a click plays as well as writes. Off by default: writing is recoverable,
+   dropping a whole set into a live mix is not. */
+.parts-play {
+    background: var(--bg-1); border: 1px solid var(--border-1); color: var(--text-2);
+    font-family: inherit; font-size: 10px; padding: 2px 7px; cursor: pointer; white-space: nowrap;
+}
+.parts-play.on { color: var(--green); border-color: var(--green); }
+
+.parts-body { flex: 1; display: flex; min-height: 0; }
+.parts-col { overflow-y: auto; padding: 4px; }
+.parts-blocks { flex: 3; border-right: 1px solid var(--border-1); }
+.parts-parts  { flex: 2; }
+.parts-cat {
+    color: var(--text-2); font-size: 9px; text-transform: uppercase; letter-spacing: .06em;
+    margin: 6px 0 2px; border-bottom: 1px solid var(--border-1);
+}
+.parts-block, .parts-part {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    width: 100%; text-align: left;
+    background: none; border: 1px solid transparent; color: var(--text-1);
+    font-family: inherit; font-size: 11px; padding: 2px 5px; cursor: pointer;
+}
+.parts-block:hover, .parts-part:hover { border-color: var(--green); color: var(--green); }
+.parts-block.on { background: var(--bg-3); color: var(--green); border-color: var(--border-2); }
+.parts-n { color: var(--text-2); font-size: 9px; }
+.parts-whole { color: var(--text-2); font-style: italic; }
+.parts-empty { color: var(--text-2); font-size: 10px; padding: 8px 4px; line-height: 1.5; }
+.parts-foot {
+    border-top: 1px solid var(--border-1); padding: 3px 8px;
+    color: var(--text-2); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* ── Room rules panel (js/ui/rulespanel.js) ────────────────────────────────── */
+#rules-modal {
+    position: fixed; right: 16px; top: 64px; z-index: 130;
+    background: var(--bg-2); border: 1px solid var(--border-2);
+    box-shadow: 0 6px 26px rgba(0, 0, 0, 0.5);
+    font-family: monospace; font-size: 11px;
+    display: flex; flex-direction: column;
+    width: 340px; max-width: 94vw; max-height: 80vh;
+}
+#rules-modal.hidden { display: none; }
+.rules-head { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-bottom: 1px solid var(--border-1); cursor: move; }
+.rules-title { color: var(--yellow); font-weight: bold; font-size: 12px; }
+.rules-drag { flex: 1; align-self: stretch; }
+.rules-close { background: none; border: none; color: var(--text-2); font-size: 16px; cursor: pointer; line-height: 1; padding: 0 3px; }
+.rules-close:hover { color: var(--red); }
+.rules-body { padding: 8px; overflow-y: auto; }
+
+/* master switch — the whole panel is inert while this is off, and says so */
+.rules-master { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.rules-toggle {
+    background: var(--bg-1); border: 1px solid var(--border-2); color: var(--text-2);
+    padding: 3px 9px; cursor: pointer; font-family: inherit; font-size: 11px; white-space: nowrap;
+}
+.rules-toggle:disabled { opacity: .45; cursor: default; }
+.rules-master.on .rules-toggle { color: var(--green); border-color: var(--green); }
+.rules-master-note { color: var(--text-2); font-size: 10px; line-height: 1.25; }
+
+/* the matrix */
+.rules-grid { border-collapse: collapse; width: 100%; margin-bottom: 4px; }
+.rules-grid th { font-weight: normal; color: var(--text-2); font-size: 9px; text-align: center; padding: 2px; }
+.rules-grid th[title] { cursor: help; }
+.rules-grid th.rules-role { text-align: left; color: var(--text-1); font-size: 11px; padding-right: 6px; white-space: nowrap; }
+.rules-count { color: var(--text-2); font-size: 9px; margin-left: 4px; }
+.rules-cell {
+    width: 100%; background: var(--bg-1); border: 1px solid var(--border-1);
+    color: var(--text-2); cursor: pointer; font-family: inherit; font-size: 11px; padding: 2px 0;
+}
+.rules-cell.yes { color: var(--green); border-color: var(--green); }
+.rules-cell:disabled { cursor: default; opacity: .5; }
+.rules-note { color: var(--text-2); font-size: 10px; margin: 4px 0 2px; font-style: italic; }
+
+.rules-sub { color: var(--text-2); font-size: 9px; text-transform: uppercase; letter-spacing: .06em; margin: 9px 0 3px; border-bottom: 1px solid var(--border-1); }
+.rules-person { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+.rules-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.rules-name { flex: 1; color: var(--text-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rules-rolesel { background: var(--bg-1); color: var(--text-1); border: 1px solid var(--border-1); font-family: inherit; font-size: 10px; }
+.rules-rolesel:disabled { opacity: .5; }
+.rules-track { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+.rules-tname { color: var(--text-1); min-width: 60px; }
+.rules-towner { flex: 1; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rules-release { background: none; border: 1px solid var(--border-1); color: var(--text-2); font-family: inherit; font-size: 10px; cursor: pointer; padding: 0 5px; }
+.rules-release:hover:not(:disabled) { color: var(--red); border-color: var(--red); }
+.rules-release:disabled { opacity: .35; cursor: default; }
+.rules-empty, .rules-empty-row { color: var(--text-2); font-size: 10px; line-height: 1.5; padding: 4px 0; }
+
+/* the button that opens it, in the Session panel */
+#btn-rules {
+    width: 100%; margin-top: 6px; background: var(--bg-1); border: 1px solid var(--border-1);
+    color: var(--text-2); font-family: monospace; font-size: 10px; padding: 3px; cursor: pointer;
+}
+#btn-rules:hover { color: var(--yellow); border-color: var(--yellow); }
+
+#mixer-modal {
+    position: fixed; left: 12px; bottom: 46px; z-index: 120;
+    background: var(--bg-2); border: 1px solid var(--border-2);
+    box-shadow: 0 6px 26px rgba(0, 0, 0, 0.5);
+    font-family: monospace;
+    display: flex; flex-direction: column;
+    max-width: 94vw;
+}
+#mixer-modal.hidden { display: none; }
+.mixer-head { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-bottom: 1px solid var(--border-1); cursor: move; }
+.mixer-title { color: var(--green); font-weight: bold; font-size: 12px; }
+.mixer-drag { flex: 1; align-self: stretch; }
+.mixer-close { background: none; border: none; color: var(--text-2); font-size: 16px; cursor: pointer; line-height: 1; padding: 0 3px; }
+.mixer-close:hover { color: var(--red); }
+/* header transport + MIDI-learn toggle */
+.mixer-prev, .mixer-next, .mixer-learn {
+    background: var(--bg-3); border: 1px solid var(--border-1); color: var(--text-2);
+    font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 4px; cursor: pointer; line-height: 1.4;
+}
+.mixer-prev:hover, .mixer-next:hover, .mixer-learn:hover { background: var(--bg-2); color: var(--text-1); }
+.mixer-learn.on { color: var(--yellow); border-color: var(--yellow); animation: mixerBlink 0.9s steps(1) infinite; }
+/* learn mode: armable controls get a dashed hint · the armed one blinks · bound = blue */
+#mixer-modal.learn .mixer-chan-name, #mixer-modal.learn .mixer-chan-solo,
+#mixer-modal.learn .mixer-chan-mute, #mixer-modal.learn .mixer-chan-stop,
+#mixer-modal.learn .mixer-prev, #mixer-modal.learn .mixer-next {
+    outline: 1px dashed var(--border-2); outline-offset: -1px;
+}
+.midi-armed { color: var(--yellow) !important; border-color: var(--yellow) !important; animation: mixerBlink 0.8s steps(1) infinite; }
+.midi-mapped { position: relative; box-shadow: inset 0 0 0 1px var(--blue); }
+.midi-mapped::after { content: '●'; position: absolute; top: -4px; right: -3px; font-size: 7px; color: var(--blue); pointer-events: none; }
+/* source-part picker */
+.mixer-parts { display: flex; gap: 4px; padding: 5px 8px; overflow-x: auto; white-space: nowrap; border-bottom: 1px solid var(--border-1); max-width: 100%; scrollbar-width: none; }
+.mixer-parts::-webkit-scrollbar { display: none; }
+.mixer-part-chip {
+    flex: 0 0 auto; background: var(--bg-3); color: var(--text-2);
+    border: 1px solid var(--border-1); padding: 2px 8px;
+    font-family: monospace; font-size: 10px; cursor: pointer;
+}
+.mixer-part-chip.playing::before { content: '● '; color: var(--green); }
+.mixer-part-chip.selected { color: var(--yellow); border-color: var(--yellow); background: var(--bg-1); }
+/* channel strips — vertical, side by side */
+.mixer-body { display: flex; gap: 2px; padding: 6px 8px; overflow-x: auto; align-items: flex-start; }
+.mixer-chans { display: flex; gap: 2px; }
+.mixer-chan { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 42px; flex: 0 0 auto; padding: 2px 0; }
+.mixer-master { border-right: 1px solid var(--border-1); margin-right: 4px; padding-right: 6px; }
+.mixer-chan-name { color: var(--blue); font-weight: bold; font-size: 11px; cursor: pointer; user-select: none; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.mixer-chan-name:hover { color: var(--green); }
+.mixer-chan-name:active { opacity: 0.6; }
+.mixer-master .mixer-chan-name { color: var(--green); cursor: default; }
+.mixer-chan.inactive { opacity: 0.5; }
+/* live LED — lit green when the player is currently playing, dim grey when not */
+.mixer-chan-live { width: 6px; height: 6px; border-radius: 50%; background: var(--text-2); opacity: 0.3; flex: 0 0 auto; transition: background .15s, opacity .15s, box-shadow .15s; }
+.mixer-chan:not(.inactive):not(.mixer-master) .mixer-chan-live { background: var(--green); opacity: 1; box-shadow: 0 0 5px var(--green); animation: mixerLive 1.8s ease-in-out infinite; }
+@keyframes mixerLive { 0%, 100% { box-shadow: 0 0 3px var(--green); } 50% { box-shadow: 0 0 8px var(--green); } }
+.mixer-chan-fader {
+    writing-mode: vertical-lr; direction: rtl;      /* vertical, bottom = 0, top = max */
+    -webkit-appearance: none; appearance: none;
+    width: 20px; height: 96px; margin: 2px 0;
+    background: var(--bg-1); cursor: pointer;
+}
+.mixer-chan-fader::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 9px; border-radius: 0; background: var(--green); cursor: pointer; }
+.mixer-chan-fader::-moz-range-thumb { width: 18px; height: 9px; border-radius: 0; background: var(--green); border: none; cursor: pointer; }
+.mixer-chan-lvl { font-size: 9px; color: var(--text-2); }
+.mixer-chan-btns { display: flex; gap: 2px; }
+.mixer-chan-solo, .mixer-chan-mute, .mixer-chan-stop {
+    height: 18px; padding: 0;
+    background: none; border: 1px solid var(--border-1); color: var(--text-2);
+    font-size: 10px; font-weight: bold; cursor: pointer;
+}
+.mixer-chan-solo, .mixer-chan-mute { width: 19px; }
+.mixer-chan-stop { width: 24px; color: var(--red); }
+.mixer-chan-mute.on { color: var(--red); border-color: var(--red); background: rgba(248, 81, 73, 0.12); }
+.mixer-chan-solo.on { color: var(--green); border-color: var(--green); background: var(--green-dim); }
+.mixer-chan-solo:hover, .mixer-chan-mute:hover, .mixer-chan-stop:hover { background: var(--bg-3); }
+/* MIDI-learn button per channel: idle 'm' · armed '…' (yellow) · mapped 'cNN' (blue) */
+.mixer-chan-midi {
+    width: 24px; height: 16px; padding: 0;
+    background: none; border: 1px solid var(--border-1); color: var(--text-2);
+    font-size: 9px; font-weight: bold; cursor: pointer; line-height: 1;
+}
+.mixer-chan-midi:hover { background: var(--bg-3); }
+.mixer-chan-midi.armed  { color: var(--yellow); border-color: var(--yellow); animation: mixerBlink 0.8s steps(1) infinite; }
+.mixer-chan-midi.mapped { color: var(--blue); border-color: var(--blue); }
+@keyframes mixerBlink { 50% { opacity: 0.3; } }
+/* channels the SELECTED source part (re)defines glow; the rest read muted */
+.mixer-chan.in-source  .mixer-chan-name { color: var(--green); }
+.mixer-chan.not-source .mixer-chan-name { color: var(--text-2); }
+.mixer-chan.not-source { opacity: 0.72; }
+.mixer-hint { padding: 5px 8px; font-size: 9px; color: var(--text-2); border-top: 1px solid var(--border-1); }
+@media (pointer: coarse) {
+    .mixer-part-chip { min-height: 30px; }
+    .mixer-chan { width: 52px; }
+    .mixer-chan-fader { width: 30px; height: 124px; }
+    .mixer-chan-solo, .mixer-chan-mute { width: 24px; height: 26px; }
+    .mixer-chan-stop, .mixer-chan-midi { width: 34px; height: 26px; }
+}
+
+/* ── Modular synth builder — drag blocks, wire ports, watch the code appear ──── */
+#modular-panel {
+    position: fixed; left: 12px; bottom: 46px; z-index: 120;
+    width: 900px; max-width: 96vw; height: 560px; max-height: 88vh;
+    background: var(--bg-2); border: 1px solid var(--border-2);
+    box-shadow: 0 6px 26px rgba(0, 0, 0, 0.5);
+    font-family: monospace;
+    display: flex; flex-direction: column;
+}
+#modular-panel.hidden { display: none; }
+.modular-head { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-bottom: 1px solid var(--border-1); cursor: move; }
+.modular-title { color: var(--green); font-weight: bold; font-size: 12px; }
+.modular-name {
+    background: var(--bg-3); border: 1px solid var(--border-1); color: var(--text-1);
+    font-family: monospace; font-size: 11px; padding: 3px 6px; width: 110px;
+}
+.modular-define, .modular-insert, .modular-center, .modular-save, .modular-loadbtn, .modular-clearbtn {
+    background: var(--bg-3); border: 1px solid var(--border-1); color: var(--text-2);
+    font-size: 10px; font-weight: bold; padding: 3px 7px; border-radius: 4px; cursor: pointer; line-height: 1.4;
+}
+.modular-define { color: var(--green); border-color: var(--green); }
+.modular-insert { color: var(--blue); border-color: var(--blue); }
+.modular-define:hover, .modular-insert:hover, .modular-center:hover, .modular-save:hover, .modular-loadbtn:hover, .modular-clearbtn:hover { background: var(--bg-2); color: var(--text-1); }
+.modular-define:hover { color: var(--green); }
+.modular-insert:hover { color: var(--blue); }
+.modular-live {
+    background: var(--bg-3); border: 1px solid var(--border-1); color: var(--text-2);
+    font-size: 11px; padding: 3px 6px; border-radius: 4px; cursor: pointer; line-height: 1.4; opacity: 0.5;
+}
+.modular-live.on { color: var(--yellow); border-color: var(--yellow); opacity: 1; animation: modularLivePulse 1.6s ease-in-out infinite; }
+@keyframes modularLivePulse { 0%, 100% { box-shadow: 0 0 2px var(--yellow); } 50% { box-shadow: 0 0 7px var(--yellow); } }
+.modular-drag { flex: 1; align-self: stretch; }
+.modular-close { background: none; border: none; color: var(--text-2); font-size: 16px; cursor: pointer; line-height: 1; padding: 0 3px; }
+.modular-close:hover { color: var(--red); }
+
+.modular-body { display: flex; flex: 1; min-height: 0; }
+
+.modular-palette {
+    flex: 0 0 118px; display: flex; flex-direction: column; gap: 6px;
+    padding: 8px 6px; overflow-y: auto; border-right: 1px solid var(--border-1);
+}
+.modular-templates {
+    background: var(--bg-3); border: 1px solid var(--border-1); color: var(--text-1);
+    font-size: 10px; padding: 4px 3px; border-radius: 4px; font-family: monospace;
+}
+.modular-palette-blocks { display: flex; flex-direction: column; gap: 4px; }
+.modular-palette-btn {
+    background: var(--bg-3); border: 1px solid var(--border-1); color: var(--text-1);
+    font-size: 10px; padding: 6px 5px; border-radius: 4px; cursor: pointer; text-align: left;
+}
+.modular-palette-btn:hover { background: var(--bg-2); color: var(--blue); border-color: var(--blue); }
+
+.modular-canvas-wrap { flex: 1; overflow: auto; position: relative; background: var(--bg-1); cursor: grab; }
+.modular-canvas-wrap.panning { cursor: grabbing; }
+/* sizer establishes the SCALED scroll extent; canvas is the unscaled content,
+   CSS-transformed to zoom — sized by applyZoom() in js/ui/modular.js */
+.modular-canvas-sizer { position: relative; }
+.modular-canvas { position: absolute; top: 0; left: 0; width: 2400px; height: 1400px; transform-origin: 0 0; }
+.modular-cables { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.modular-cable { fill: none; stroke: var(--blue); stroke-width: 2; opacity: 0.85; }
+.modular-cable.ghost { stroke: var(--yellow); stroke-dasharray: 4 3; opacity: 0.7; }
+.modular-cable:hover { stroke: var(--red); }
+
+.modular-block {
+    position: absolute; background: var(--bg-2); border: 1px solid var(--border-2);
+    border-radius: 4px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); font-size: 10px; user-select: none;
+}
+.modular-block-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    height: 26px; padding: 0 6px; border-bottom: 1px solid var(--border-1);
+    cursor: move; position: relative; border-radius: 4px 4px 0 0; background: var(--bg-3);
+}
+.modular-block-label { color: var(--text-1); font-weight: bold; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.modular-block-del { background: none; border: none; color: var(--text-2); font-size: 13px; cursor: pointer; line-height: 1; padding: 0 2px; }
+.modular-block-del:hover { color: var(--red); }
+.modular-block-row {
+    display: flex; align-items: center; gap: 5px; height: 22px; padding: 0 6px;
+    border-bottom: 1px solid var(--border-1);
+}
+.modular-block-row:last-child { border-bottom: none; }
+.modular-block-row select, .modular-num {
+    flex: 1; min-width: 0; background: var(--bg-3); border: 1px solid var(--border-1); color: var(--text-1);
+    font-family: monospace; font-size: 9px; padding: 1px 3px;
+}
+.modular-port-label { color: var(--text-2); flex: 0 0 auto; }
+.modular-port-val { max-width: 52px; }
+.modular-block-port:hover { background: color-mix(in srgb, var(--blue) 12%, transparent); }
+
+.modular-dot {
+    width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; cursor: pointer;
+    border: 1px solid var(--border-2); background: var(--bg-1);
+}
+.modular-dot-out { position: absolute; right: -6px; top: 8px; background: var(--blue); border-color: var(--blue); }
+.modular-dot-out.ctrl { background: var(--green); border-color: var(--green); }
+.modular-dot-in { margin-left: -11px; }
+.modular-dot-in.wired { background: var(--blue); border-color: var(--blue); }
+.modular-dot:hover { box-shadow: 0 0 6px var(--blue); }
+
+.modular-role-sel {
+    flex: 0 0 auto; background: var(--bg-3); border: 1px solid var(--blue); color: var(--blue);
+    font-family: monospace; font-size: 9px; font-weight: bold; padding: 2px 3px; border-radius: 3px; cursor: pointer;
+    max-width: 56px;
+}
+.modular-role-sel:hover { background: var(--blue); color: var(--bg-1); }
+.modular-role-sel.tagged { color: var(--bg-1); background: var(--yellow); border-color: var(--yellow); }
+.modular-role-sel.tagged:hover { filter: brightness(1.15); }
+
+.modular-side { flex: 0 0 260px; display: flex; flex-direction: column; border-left: 1px solid var(--border-1); min-width: 0; }
+.modular-status { padding: 6px 8px; font-size: 10px; color: var(--text-2); border-bottom: 1px solid var(--border-1); min-height: 14px; }
+.modular-status.ok { color: var(--green); }
+.modular-status.warn { color: var(--yellow); }
+.modular-status.error { color: var(--red); }
+.modular-code {
+    flex: 1; resize: none; border: none; outline: none; background: var(--bg-1); color: var(--text-1);
+    font-family: monospace; font-size: 10px; padding: 8px; line-height: 1.5;
+}
+.modular-hint {
+    padding: 5px 8px; font-size: 9px; color: var(--text-2); border-top: 1px solid var(--border-1);
+    line-height: 1.4;
+}
+.modular-hint.warn { color: var(--yellow); }
+.modular-hint:empty { display: none; }
+.modular-zoom {
+    display: flex; align-items: center; gap: 5px; padding: 5px 8px;
+    border-top: 1px solid var(--border-1);
+}
+.modular-zoom-in, .modular-zoom-out, .modular-zoom-reset {
+    background: var(--bg-3); border: 1px solid var(--border-1); color: var(--text-2);
+    font-size: 10px; font-weight: bold; padding: 2px 7px; border-radius: 4px; cursor: pointer; line-height: 1.4;
+}
+.modular-zoom-in:hover, .modular-zoom-out:hover, .modular-zoom-reset:hover { background: var(--bg-2); color: var(--text-1); }
+.modular-zoom-val { font-size: 9px; color: var(--text-2); min-width: 32px; text-align: center; }
+.modular-zoom-reset { margin-left: auto; }
+@media (max-width: 900px) {
+    #modular-panel { width: 96vw; }
+    .modular-side { flex-basis: 200px; }
+}
+
+/* ── Mobile / touch (Tier 1) ──────────────────────────────────────────────────
+   Placed LAST so these overrides beat the base rules above (equal specificity →
+   later wins). Full-width editor + the side panel as a slide-up DRAWER: the panel
+   goes position:fixed, so #editor-container (flex:1) reclaims the whole width on
+   its own. Toggle with the ☰ panel button; tap the scrim to close. */
+#cp-toggle   { display: none; }        /* desktop: no drawer toggle, no scrim */
+#cp-backdrop { display: none; }
+
+@media (max-width: 720px) {
+    #cp-toggle { display: inline-flex; align-items: center; }
+
+    #crash-panel {
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        width: auto;
+        max-height: 82dvh;
+        border-left: none;
+        border-top: 1px solid var(--border-2);
+        border-radius: 14px 14px 0 0;
+        box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.5);
+        transform: translateY(100%);        /* tucked below the screen by default */
+        transition: transform 0.26s cubic-bezier(0.2, 0.7, 0.2, 1);
+        z-index: 60;
+        overflow-y: auto;
+        overscroll-behavior: contain;       /* don't scroll the page behind it */
+    }
+    #crash-panel > .cp-section:first-child { margin-top: 12px; }
+    #crash-panel::before {                  /* grab-handle affordance */
+        content: '';
+        position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+        width: 40px; height: 4px; border-radius: 2px;
+        background: var(--border-2); opacity: 0.6;
+    }
+    body.cp-open #crash-panel { transform: translateY(0); }
+    body.cp-open #cp-backdrop {
+        display: block;
+        position: fixed; inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 55;
+    }
+    #cp-resize { display: none; }           /* no edge-resize on a bottom drawer */
+}
+
+/* Touch devices: fatter tap targets (thumbs, not a pointer) + a touch more editor. */
+@media (pointer: coarse) {
+    #toolbar button, #toolbar #examples-btn { min-height: 40px; padding: 6px 12px; font-size: 12px; }
+    #btn-perform { display: inline-flex; align-items: center; }   /* touch only */
+    .cp-btn, .cp-select, #bpm-input, #cp-tap { min-height: 36px; }
+    /* iOS auto-zooms when the FOCUSED element's font-size is < 16px — which fired on
+       every tap in the editor and after picking an autocomplete item (focus returns to
+       the editor). 16px is the threshold that suppresses it while keeping pinch-zoom.
+       CodeMirror focuses either its contenteditable (.CodeMirror font) or a hidden
+       textarea, so pin BOTH. Also lift the inputs that can steal focus. */
+    .CodeMirror { font-size: 16px; }
+    .CodeMirror textarea { font-size: 16px !important; }
+    #bpm-input, input[type="text"], input[type="number"], select, textarea { font-size: 16px; }
+    /* Tier 2 performance controls — thumb-sized. */
+    .cp-part { min-height: 34px; }
+    .cp-player-row { min-height: 34px; }
+    .cp-player-name { padding: 5px 0; }
+    .cp-player-solo, .cp-player-stop { min-width: 32px; min-height: 30px; font-size: 13px; opacity: 0.85; }
+    .cp-player-fader { height: 6px; }
+    .cp-player-fader::-webkit-slider-thumb { width: 20px; height: 20px; }
+    .cp-player-fader::-moz-range-thumb { width: 20px; height: 20px; }
+}
+/* While dragging a number to nudge it (touch), show it's a knob, not text. */
+.cm-nudging, .cm-nudging .CodeMirror-lines { cursor: ns-resize !important; }
+
+/* Mobile accessory key bar (Tier 3) — fast symbol entry above the soft keyboard. */
+#keybar { display: none; }
+@media (pointer: coarse) {
+    #keybar {
+        position: fixed; left: 0; right: 0; bottom: 0;
+        z-index: 70;
+        gap: 5px; padding: 5px 6px;
+        background: var(--bg-2);
+        border-top: 1px solid var(--border-1);
+        overflow-x: auto; white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        scrollbar-width: none;
+    }
+    #keybar::-webkit-scrollbar { display: none; }
+    body.keybar-on #keybar { display: flex; }
+    .keybar-key {
+        flex: 0 0 auto;
+        min-width: 42px; min-height: 42px;
+        background: var(--bg-3); color: var(--text-1);
+        border: 1px solid var(--border-1); border-radius: 7px;
+        font-family: monospace; font-size: 16px; font-weight: bold;
+        cursor: pointer; touch-action: manipulation;
+    }
+    .keybar-key:active { background: var(--green-dim); border-color: var(--green); }
+    .keybar-key.keybar-act { color: var(--green); border-color: var(--green); }
+}
+
+/* Narrow phones: shrink the top bar to fit in one or two rows. Every button is a WORD
+   now, so there is no glyph-only mode to fall back to — the labels shrink instead, and
+   the app title, synth status and the rarely-needed reload / split / zen buttons drop
+   out to buy the room back. Tap targets stay ~36px. Appended last so it wins. */
+@media (max-width: 640px) {
+    #toolbar .title,
+    #synth-status,
+    #btn-reload, #btn-split, #btn-zen { display: none; }
+    #toolbar { gap: 4px; row-gap: 4px; padding: 4px 6px; }
+    #toolbar button, #toolbar #examples-btn {
+        min-height: 36px; padding: 5px 8px; font-size: 11px; letter-spacing: 0.3px;
+    }
+}
+
+/* ── Perform Mode — full-screen, keyboard-free touch performance surface ──────── */
+#perform-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 10px calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+    background: var(--bg-1); color: var(--text-1);
+    overscroll-behavior: contain; touch-action: none;
+}
+#perform-overlay.hidden { display: none; }
+.perf-head { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+.perf-title { font-weight: bold; letter-spacing: 1px; color: var(--green); }
+.perf-beat { width: 12px; height: 12px; border-radius: 50%; background: var(--green); flex: 0 0 auto; will-change: transform, opacity; }
+.perf-close {
+    margin-left: auto; min-width: 40px; min-height: 40px;
+    background: var(--bg-3); border: 1px solid var(--border-1); color: var(--text-1);
+    border-radius: 8px; font-size: 20px; line-height: 1; cursor: pointer;
+}
+.perf-close:active { background: var(--bg-2); }
+.perf-tiles {
+    flex: 1 1 auto; min-height: 0; overflow: hidden;
+    display: grid; gap: 8px;   /* columns + rows are set by fitGrid() so ALL tiles fit on screen */
+}
+.perf-tile {
+    position: relative; overflow: hidden;
+    min-height: 0; min-width: 0; border-radius: 12px;   /* shrinks so the whole set fits */
+    border: 2px solid var(--border-1); background: var(--bg-2);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; user-select: none; touch-action: none;
+    transition: border-color 0.12s, box-shadow 0.12s;
+}
+.perf-tile-fill {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 66%;
+    background: linear-gradient(to top, var(--green-dim), transparent);
+    pointer-events: none;
+}
+.perf-tile-name {
+    position: relative; z-index: 1; padding: 0 4px;
+    font-family: monospace; font-size: var(--perf-tile-font, 15px); font-weight: bold; color: var(--text-2);
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.perf-tile.on { border-color: var(--green); box-shadow: 0 0 12px var(--glow); }
+.perf-tile.on .perf-tile-name { color: var(--green); }
+.perf-secs-wrap { flex: 0 0 auto; }
+.perf-secs { display: flex; flex-wrap: wrap; gap: 6px; }
+.perf-nosecs { font-size: 11px; color: var(--text-2); }
+.perf-sec {
+    flex: 0 0 auto; min-height: 40px; padding: 8px 16px;
+    background: var(--bg-3); border: 1px solid var(--border-1); color: var(--text-1);
+    border-radius: 9px; font-size: 14px; cursor: pointer;
+}
+.perf-sec.on { border-color: var(--green); color: var(--green); background: var(--green-dim); }
+.perf-fx { flex: 0 0 auto; display: flex; gap: 8px; }
+.perf-fxbtn {
+    flex: 1; min-width: 0; min-height: 44px; border-radius: 10px;
+    background: var(--bg-3); border: 1px solid var(--border-2); color: var(--text-1);
+    font-size: 13px; font-weight: bold; letter-spacing: .5px; cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    user-select: none; touch-action: none;
+}
+.perf-fxbtn.on { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 0 16px var(--glow); }
+/* tabbed control drawer — one panel at a time (SECTIONS / FX / MACRO) so the XY pad
+   only takes space when you're actually using it. */
+.perf-ctrl { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; }
+.perf-tabs { display: flex; gap: 4px; }
+.perf-tab {
+    flex: 1; min-height: 32px; border-radius: 8px;
+    background: var(--bg-2); border: 1px solid var(--border-1);
+    color: var(--text-2); font-size: 11px; font-weight: bold; letter-spacing: 1px;
+    cursor: pointer; user-select: none; touch-action: none;
+}
+.perf-tab.on { background: var(--bg-3); color: var(--green); border-color: var(--green); }
+.perf-panel { display: none; flex-direction: column; gap: 8px; }
+.perf-panel.on { display: flex; }
+.perf-macro-master { display: flex; align-items: center; gap: 10px; font-size: 10px; letter-spacing: 1px; color: var(--text-2); }
+.perf-macro-master .perf-mac { flex: 1; }
+.perf-mac { height: 30px; accent-color: var(--green); touch-action: none; }
+/* XY pad — X = filter, Y = space. One two-axis control replaces two flat sliders. */
+.perf-xy {
+    position: relative; height: 150px; border: 1px solid var(--border-1); border-radius: 10px;
+    background: radial-gradient(circle at bottom right, var(--green-dim), transparent 70%), var(--bg-2);
+    touch-action: none; overflow: hidden;
+}
+.perf-xy-lx { position: absolute; right: 8px; bottom: 6px; font-size: 9px; letter-spacing: 1px; color: var(--text-2); pointer-events: none; }
+.perf-xy-ly { position: absolute; left: 6px; top: 6px; font-size: 9px; letter-spacing: 1px; color: var(--text-2); pointer-events: none; }
+.perf-xy-dot {
+    position: absolute; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--green); box-shadow: 0 0 12px var(--glow);
+    transform: translate(-50%, -50%); pointer-events: none;
+}
+
+/* ── Perform: per-tile solo (long-press) ──────────────────────────────────── */
+.perf-tile-solo { position: absolute; top: 4px; right: 6px; z-index: 1; font-family: monospace; font-size: 11px; font-weight: bold; color: var(--yellow); opacity: 0; transition: opacity .12s; }
+.perf-tile.soloed { border-color: var(--yellow); box-shadow: 0 0 12px rgba(210, 153, 34, .5); }
+.perf-tile.soloed .perf-tile-solo { opacity: 1; }
+.perf-tile.soloed .perf-tile-name { color: var(--yellow); }
+
+/* audiviz() — the live level meter, pinned to the end of its `# audiviz` comment
+   line as a widget rather than written into the document. It has to read as a
+   continuation of that comment, so it takes the comment colour; `pre` keeps the
+   bar's trailing dots, which is what makes the level legible as a fixed-width
+   gauge rather than a string that grows and shrinks. `user-select: none` so
+   selecting the line and copying it gives you the comment, not a frozen bar. */
+.audiviz-bar {
+    color: var(--text-2);
+    font-style: italic;
+    white-space: pre;
+    opacity: 0.85;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* ── Modular: drag-knobs, selection, rubber band ────────────────────────────
+   The knob replaces the old <input type=number> in a block row, so it has to
+   live in the same 22px row and the same flex slot. It is a track with a fill
+   bar showing where the value sits in its range — that bar is the whole reason
+   to prefer this to a number field: you can see a cutoff is near the bottom of
+   its travel without reading the number. Unbounded knobs (signal inlets, the
+   Number block) carry no bar, because there is no range for it to mean
+   anything against. */
+.mod-knob {
+    flex: 1; min-width: 0; max-width: 56px; position: relative; overflow: hidden;
+    height: 15px; line-height: 15px; background: var(--bg-3);
+    border: 1px solid var(--border-1); border-radius: 2px;
+    font-family: monospace; font-size: 9px; color: var(--text-1);
+    cursor: ns-resize; user-select: none; text-align: right;
+}
+.mod-knob-fill {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 0;
+    background: color-mix(in srgb, var(--blue) 30%, transparent); pointer-events: none;
+}
+.mod-knob-val { position: relative; padding: 0 4px; pointer-events: none; }
+.mod-knob:hover  { border-color: var(--blue); }
+.mod-knob.dragging { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 14%, var(--bg-3)); }
+.mod-knob.dragging .mod-knob-fill { background: color-mix(in srgb, var(--blue) 45%, transparent); }
+/* The type-it field covers the whole control while it is open, so the value
+   underneath cannot show through and be misread as what you are editing. */
+.mod-knob-edit {
+    position: absolute; inset: 0; width: 100%; border: none; outline: none;
+    background: var(--bg-1); color: var(--text-1);
+    font-family: monospace; font-size: 9px; text-align: right; padding: 0 4px;
+}
+
+/* Selection reads on the block's border and header, not a wash over the whole
+   body — the rows carry live values you still need to read while several
+   blocks are selected. */
+.modular-block.selected { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue), 0 2px 10px rgba(0, 0, 0, 0.45); }
+.modular-block.selected .modular-block-head { background: color-mix(in srgb, var(--blue) 22%, var(--bg-3)); }
+
+.modular-band {
+    position: absolute; pointer-events: none; z-index: 5;
+    border: 1px dashed var(--blue);
+    background: color-mix(in srgb, var(--blue) 10%, transparent);
+}
+
+/* The canvas takes focus so the shortcuts can be bound to it rather than to
+   the window — the panel is not modal, and a window-level Ctrl+Z would undo a
+   patch edit while you were typing code. The ring says where the keys go. */
+.modular-canvas-wrap:focus { outline: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--blue) 55%, transparent); }
+.modular-canvas-wrap:focus-visible { outline: none; }
+
+.modular-keys {
+    color: var(--text-2); font-size: 9px; line-height: 1.45; padding: 4px 6px;
+    border-top: 1px solid var(--border-1); opacity: 0.85;
+}
+.modular-audition { font-size: 12px; }
+.modular-undo:disabled, .modular-redo:disabled { opacity: 0.35; cursor: default; }
+
+/* ══ Desktop UI — the optional pan/zoom canvas (js/ui/desktop/) ══════════════
+   Ported from the stars/workshop VJ tool and re-pointed at crashDot's theme
+   vars. Every rule is scoped under body.desktop-ui, so the classic layout —
+   which is still the default — cannot be reached by any of it. */
+
+body.desktop-ui #editor-container.is-desktop-host { display: none; }
+body.desktop-ui #keybar { z-index: 140; }
+
+#desktop {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    top: var(--toolbar-h, 34px);   /* the toolbar is pinned above it */
+    overflow: hidden;
+    cursor: grab;
+    background:
+        radial-gradient(circle, var(--border-1) 1px, transparent 1px),
+        radial-gradient(circle, var(--border-1) 1px, transparent 1px),
+        var(--bg-1);
+    background-size: 110px 110px, 22px 22px;
+    z-index: 0;
+}
+#desktop.space-pan { cursor: grab; }
+#desktop.panning   { cursor: grabbing !important; }
+#desktop .panel    { cursor: default; }
+
+/* The top bar's buttons live in six small panels here — transport · engine ·
+   share · learn · tools · view. This is the row they used to sit in, rebuilt as a
+   panel body: same flex, same wrap, same gaps. overflow:visible rather than auto
+   because the EXAMPLES dropdown hangs out of its panel, and a scrolling body would
+   clip it into a scrollbar instead. */
+.wfd-bar {
+    display: flex; align-items: center; flex-wrap: wrap;
+    gap: 7px; row-gap: 6px;
+    padding: 5px 8px;
+    overflow: visible;
+}
+.wfd-bar > * { flex-shrink: 0; }
+/* The status dot and the synth readout are labels, not controls — let the readout
+   take the slack so the buttons beside it never move as its text changes. */
+.wfd-bar #synth-status { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* The theme picker on the menu bar: sized to its content, not stretched like it is
+   in the sidebar's Settings column. */
+.wfd-bar #theme-select { width: auto; min-width: 96px; margin: 0; }
+/* What the visuals actually cost. A readout, so it must not look clickable and must
+   not move the buttons beside it as its digits change. */
+#vperf-status {
+    font-family: monospace; font-size: 10px; color: var(--text-2);
+    min-width: 74px; white-space: nowrap;
+}
+/* ── The PERFORMANCE panel (js/ui/perfpanel.js) ───────────────────────────── */
+.wfd-perf { padding: 7px 9px 9px; font-family: monospace; }
+.wfd-perf-head {
+    font-size: 9px; letter-spacing: .09em; text-transform: uppercase;
+    color: var(--text-2); margin-bottom: 5px;
+}
+.wfd-perf-mode {
+    display: block; width: 100%; text-align: left;
+    background: none; border: 1px solid transparent; border-radius: 4px;
+    padding: 4px 7px; margin-bottom: 3px; cursor: pointer;
+    font-family: inherit;
+}
+.wfd-perf-mode:hover { background: var(--bg-1); }
+.wfd-perf-mode.on { border-color: var(--accent, var(--blue)); background: var(--bg-1); }
+.wfd-perf-mode-name { display: block; font-size: 11px; color: var(--text-1); }
+.wfd-perf-mode.on .wfd-perf-mode-name { color: var(--accent, var(--blue)); }
+.wfd-perf-mode-sub  { display: block; font-size: 9px; color: var(--text-2); margin-top: 1px; }
+/* label · field · what it means — three columns so the numbers line up and the
+   explanation sits beside the thing it explains rather than in a tooltip. */
+.wfd-perf-grid {
+    display: grid; grid-template-columns: auto 62px 1fr;
+    align-items: center; gap: 4px 7px;
+    margin: 9px 0 7px; padding-top: 8px;
+    border-top: 1px solid var(--border-1);
+}
+.wfd-perf-lab  { font-size: 10px; color: var(--text-1); white-space: nowrap; }
+.wfd-perf-note { font-size: 9px;  color: var(--text-2); }
+.wfd-perf-num {
+    width: 100%; background: var(--bg-1); color: var(--text-1);
+    border: 1px solid var(--border-1); border-radius: 3px;
+    font-family: monospace; font-size: 10px; padding: 2px 4px; text-align: right;
+}
+.wfd-perf-num:focus { outline: none; border-color: var(--accent, var(--blue)); }
+.wfd-perf-head2 { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--border-1); }
+/* key · value, so the numbers line up down the right edge and a glance reads the
+   column rather than the sentences. */
+.wfd-perf-mon {
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 1px 10px; font-size: 9px; color: var(--text-2);
+}
+/* A sub-heading inside the grid — spans both columns so the pairs keep their edges. */
+.wfd-perf-grp {
+    grid-column: 1 / -1; margin-top: 5px;
+    font-size: 8px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--text-2); opacity: .7;
+}
+.wfd-perf-grp:first-child { margin-top: 0; }
+.wfd-res-k { white-space: nowrap; }
+.wfd-res-v { text-align: right; color: var(--text-1); font-variant-numeric: tabular-nums; }
+.wfd-res-v.warn { color: var(--yellow); }
+.wfd-res-v.bad  { color: var(--red); }
+
+/* The mode is in the label, so the button only needs to say when it is NOT balanced —
+   the default should look like every other button, not like a state you are in. */
+#btn-vperf.vperf-audio { color: var(--yellow); border-color: currentColor; }
+#btn-vperf.vperf-video { color: var(--blue); border-color: currentColor; }
+/* Hand-set numbers are none of the three presets, and the label says so. */
+#btn-vperf.vperf-custom { color: var(--text-1); border-color: currentColor; }
+/* Group dividers. They exist only on the desktop bar: the classic toolbar wraps and
+   already groups by row, where a vertical rule would land in the middle of nothing. */
+/* Examples: where it lands, above the list rather than after the damage. */
+.ex-dest {
+    /* The popup is a two-pane FLEX row; a full-width first item with wrap on pushes
+       the panes onto the next line, which is how this sits above them without
+       restructuring the layout underneath. */
+    width: 100%; order: -1;
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 8px; border-bottom: 1px solid var(--border-1);
+    font-size: 10px; color: var(--text-2); font-family: monospace;
+}
+.ex-dest-sel {
+    flex: 1; min-width: 0;
+    background: var(--bg-1); color: var(--text-1);
+    border: 1px solid var(--border-1); border-radius: 3px;
+    font-family: monospace; font-size: 10px; padding: 1px 4px;
+}
+/* A VIDEO row in the players list. It is a player — same name space, same >> — but it
+   has no level to ride and no reason to be muted, so it is a shorter row rather than
+   an audio row with three dead controls on it. */
+.cp-player-row.is-video .cp-player-name { color: var(--blue); }
+.cp-player-deck {
+    font-family: monospace; font-size: 9px; color: var(--text-2);
+    border: 1px solid var(--border-1); border-radius: 7px; padding: 0 5px;
+}
+
+/* Group labels. Desktop bars only: the classic toolbar wraps and already groups by
+   row, where a heading would land in the middle of nothing. */
+.bar-lab { display: none; }
+.wfd-bar .bar-lab {
+    display: block;
+    font-size: 8px; letter-spacing: .11em; text-transform: uppercase;
+    color: var(--text-2); opacity: .8;
+    margin: 7px 0 1px;
+}
+.wfd-bar .bar-lab:first-child { margin-top: 1px; }
+
+/* ── The MAIN menu, as a column ───────────────────────────────────────────────
+   Named wfd-barMENU, not wfd-menu: that one already exists and is the canvas
+   right-click menu, which is position:fixed. A panel body given it left the panel's
+   flow, drew over the desktop and never shrank — an empty panel with the menu
+   floating on top, which is exactly how it looked.
+   One control per row under a word saying what the group is. A strip of unlabelled
+   buttons makes you learn the icons and their order; a labelled column you read. */
+/* BLOCK, not a flex column — and that is the fix, not a style preference.
+   .panel-body is itself a flex ITEM of the panel. Turning it into a column flex
+   CONTAINER stopped it shrinking to the panel's height: it kept its full content
+   height and drew outside the panel, which reads as a second empty panel with the
+   menu floating over it. (Measured: every other panel body shrank to 94px in a 120px
+   panel; this one stayed at 428. Removing flex-direction:column fixed it, and none of
+   min-height, overflow, flex-wrap or align-items made any difference.)
+   A stack of full-width rows does not need flex anyway. */
+.wfd-bar.wfd-barmenu { display: block; overflow: auto; }
+.wfd-bar.wfd-barmenu > * { display: block; margin: 0 0 3px; }
+.wfd-bar.wfd-barmenu > *,
+.wfd-bar.wfd-barmenu #examples-dd > button { width: 100%; box-sizing: border-box; }
+.wfd-bar.wfd-barmenu button,
+.wfd-bar.wfd-barmenu select { text-align: left; }
+.wfd-bar.wfd-barmenu #status-dot { width: 8px; }
+/* The readouts stay quiet: they are values, not rows you press. */
+.wfd-bar.wfd-barmenu #synth-status,
+.wfd-bar.wfd-barmenu #vperf-status { text-align: left; padding-left: 2px; }
+.wfd-bar.wfd-barmenu #version-tag { text-align: left; opacity: .7; }
+
+/* ── The main bar's two halves ────────────────────────────────────────────────
+   Left is the music, right is the app. The separator is the STATUS READOUT between
+   them: #synth-status is flex:1, so it takes all the slack and the two groups end up
+   at opposite ends of the bar on their own. A drawn divider on top of that was one
+   line too many — it gave the first button of the right-hand group an edge that did
+   not match its neighbours, to restate a gap you can already see. */
+
+
+#wfd-canvas { position: absolute; left: 0; top: 0; overflow: visible; transform-origin: 0 0; z-index: 0; }
+
+/* The wordmark on the canvas floor: big, dim, and behind every panel. Sized in
+   canvas px so it scales with the zoom like the rest of the workspace. */
+.canvas-wordmark {
+    display: flex; align-items: center; justify-content: center;
+    font: 700 300px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: -0.02em;
+    /* The accent, not the text colour, and enough of it to read. At 0.045 of a
+       neutral grey it was a rumour. The glow is what gives it presence without
+       raising the opacity to the point where it competes with a panel sitting on
+       top of it — light spreads, so a little carries further than a lot. */
+    color: var(--green);
+    opacity: 0.16;
+    text-shadow: 0 0 38px var(--glow), 0 0 90px var(--glow);
+    z-index: 0;
+}
+
+/* bpm + phrase counters on the canvas floor. Sized in canvas px like the
+   wordmark, so they scale with the zoom, and dimmer than it — the wordmark is a
+   label, these are a reading, and a reading that competes with the code is worse
+   than no reading. */
+.canvas-hud {
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    gap: 26px;
+    color: var(--text-1);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    z-index: 0;
+}
+.hud-bpm { display: flex; align-items: baseline; gap: 16px; opacity: 0.34; color: var(--green);
+           text-shadow: 0 0 26px var(--glow); }
+/* Separate properties, not the `font` shorthand: `font: 700 132px/1 inherit` is
+   INVALID — inherit is not a family name there — so the browser dropped the whole
+   declaration and this drew at the default 16px instead of 132. That, not the
+   opacity, is why the counters could not be read. The family still inherits from
+   .canvas-hud, which is what the shorthand was reaching for. */
+.hud-bpm-n { font-weight: 700; font-size: 132px; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.hud-bpm-u { font-weight: 600; font-size: 34px; line-height: 1; letter-spacing: 0.28em; text-transform: uppercase; }
+.hud-bars { display: flex; gap: 12px; width: 74%; opacity: 0.4; }
+.hud-cell {
+    position: relative; flex: 1; height: 48px; border-radius: 5px;
+    /* A dark trough with a lit fill reads at a glance from across a room; a pale
+       block with a slightly paler block inside it does not. */
+    background: rgba(0, 0, 0, 0.42); border: 1px solid var(--green); overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+}
+/* The fill is the beat position — the same discrete step the sidebar counters
+   make, just large enough to read without looking straight at it. */
+.hud-cell > i {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    background: var(--green); opacity: 0.95;
+    box-shadow: 0 0 18px var(--glow);
+}
+.hud-cell > span {
+    position: relative;
+    font-weight: 700; font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums;
+    /* The number sits ON the sweeping fill, so it has to survive both sides of the
+       edge. Plain white with a dark halo does that in every theme; a blend mode
+       looked clever and came out muddy pink over the accent. */
+    color: #fff;
+    text-shadow: 0 0 3px rgba(0, 0, 0, 0.95), 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+.hud-pos {
+    font-weight: 600; font-size: 30px; line-height: 1; letter-spacing: 0.16em; text-transform: uppercase;
+    opacity: 0.34; color: var(--green); text-shadow: 0 0 20px var(--glow);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Two background zones: the whole workspace, and the "home" rectangle the
+   default layout is arranged in — so you can always find your way back. */
+.canvas-workspace { background: rgba(255,255,255,0.012); border-radius: 6px; }
+.canvas-stage {
+    background: rgba(255,255,255,0.022);
+    border: 1px dashed var(--border-1);
+    border-radius: 6px;
+}
+
+#canvas-zoom-ind {
+    position: fixed; right: 10px; bottom: 8px; z-index: 130;
+    padding: 2px 8px; font-size: 10px; font-family: monospace;
+    background: var(--bg-2); color: var(--text-2);
+    border: 1px solid var(--border-1); border-radius: 4px; cursor: pointer;
+}
+#canvas-zoom-ind:hover { color: var(--green); border-color: var(--green); }
+
+/* ── Panels ─────────────────────────────────────────────────────────────── */
+.panel {
+    position: absolute;
+    display: flex; flex-direction: column;
+    min-width: 200px;
+    background: var(--bg-2);
+    border: 1px solid var(--border-1);
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.panel.collapsed { height: auto !important; }
+.panel-head {
+    height: 24px; flex-shrink: 0; position: relative; z-index: 1;
+    display: flex; align-items: center; padding: 0 6px;
+    background: var(--bg-3);
+    border-bottom: 1px solid var(--border-1);
+    border-radius: 5px 5px 0 0;
+    cursor: grab; touch-action: none; user-select: none;
+}
+.panel-head:active { cursor: grabbing; }
+/* Belt and braces with the dragstart guard in panel.js: header controls are chrome,
+   never draggable content. */
+.panel-head, .panel-head * { -webkit-user-drag: none; user-select: none; }
+
+/* Nothing on the canvas is selectable text except real editor content.
+   A selection over chrome is not just useless — on X11 it becomes the PRIMARY
+   selection, which the very next middle-click (the pan gesture) pastes into
+   whatever editor is under the pointer. Keeping chrome unselectable stops that
+   at the source; the middle-button guard in canvas.js is the second line. */
+#desktop { user-select: none; }
+#desktop .CodeMirror, #desktop .CodeMirror * { user-select: text; }
+.panel-title {
+    flex: 1; font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text-1);
+}
+.panel-collapse, .panel-pin, .panel-home-set, .panel-home-go, .panel-color-btn {
+    width: 18px; height: 18px; padding: 0;
+    font-size: 10px; line-height: 1;
+    background: transparent; border: none;
+    color: var(--text-2); cursor: pointer; border-radius: 2px;
+}
+.panel-collapse:hover, .panel-pin:hover, .panel-home-set:hover,
+.panel-home-go:hover, .panel-color-btn:hover { background: var(--bg-1); color: var(--text-1); }
+.panel-pin.on { color: var(--green); text-shadow: 0 0 6px var(--glow); }
+.panel-home-set.on { color: var(--green); opacity: 0.7; }
+.panel-home-go { color: var(--text-2); }
+
+.panel-color-wrap { position: relative; flex-shrink: 0; display: flex; align-items: center; }
+.panel-color-picker {
+    display: none; position: absolute; top: calc(100% + 4px); left: 50%;
+    transform: translateX(-50%); z-index: 20; gap: 5px; padding: 6px;
+    /* Two rows of five rather than one row of ten: a single row is wider than a
+       narrow panel and gets clipped, which is how a palette comes to look like it
+       only offers one colour. */
+    width: 148px; flex-wrap: wrap; justify-content: center;
+    background: var(--bg-1); border: 1px solid var(--border-2); border-radius: 4px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.55);
+}
+.panel-color-picker.open { display: flex; }
+.panel-color-swatch {
+    width: 22px; height: 22px; padding: 0; border-radius: 50%;
+    /* border-box is global here, so a 2px border inside an 18px box left only 14px
+       of actual colour. */
+    border: 2px solid transparent; background-clip: padding-box;
+    cursor: pointer; flex: 0 0 auto;
+}
+.panel-color-swatch:hover { border-color: var(--border-2); }
+.panel-color-swatch.on { border-color: var(--text-1) !important; box-shadow: 0 0 0 1px var(--green); }
+
+.panel-body { flex: 1; overflow: auto; padding: 8px 14px 14px 8px; }
+.panel-resize { position: absolute; right: 0; bottom: 0; width: 13px; height: 13px; cursor: nwse-resize; touch-action: none; }
+.panel-resize::after {
+    content: ""; position: absolute; right: 3px; bottom: 3px; width: 8px; height: 8px;
+    border-right: 2px solid var(--border-2); border-bottom: 2px solid var(--border-2);
+    border-radius: 0 0 2px 0;
+}
+
+/* ── Adopted content ────────────────────────────────────────────────────────
+   The editor panel hands its whole body to CodeMirror; the crash-panel sections
+   arrive with their own padding and borders, which a panel already provides. */
+.wfd-body-wfd-editor { padding: 0; overflow: hidden; }
+/* The counter-scale layer — see keepEditorUnscaled() in js/ui/desktop/desktop.js.
+   Its size, transform and font-size are all set from JS on every view change. */
+.wfd-cm-layer {
+    transform-origin: 0 0;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+}
+.wfd-cm-layer #editor-wrap { flex: 1; min-height: 0; overflow: hidden; }
+/* Inherit the layer's scaled font size rather than the authored 14px. */
+.wfd-cm-layer .CodeMirror { height: 100%; font-size: inherit; }
+.wfd-body-wfd-log { padding: 0; }
+.wfd-body-wfd-log #log { position: static; height: 100%; border: none; }
+body.desktop-ui .panel-body > .cp-section { border: none; padding: 0; margin: 0; }
+/* The panel header already names the section — its own <h3> would say it twice. */
+body.desktop-ui .panel-body > .cp-section > h3 { display: none; }
+body.desktop-ui .panel-body > .cp-section + .cp-section { margin-top: 10px; }
+body.desktop-ui .panel-body > .cp-section + .cp-section > h3 { display: block; }
+/* The merged control column is the exception to the rule above: with seven
+   sections under one panel title, EVERY one needs its own heading — and the
+   heading is also the fold handle, so hiding the first would make clock the one
+   section you cannot collapse. A hairline between them replaces the borders the
+   desktop rules strip off. */
+body.desktop-ui .wfd-body-wfd-controls > .cp-section > h3 { display: block; }
+body.desktop-ui .wfd-body-wfd-controls > .cp-section + .cp-section {
+    margin-top: 8px; padding-top: 8px;
+    border-top: 1px solid var(--border-1);
+}
+
+@media (pointer: coarse) {
+    .panel-resize { width: 22px; height: 22px; }
+    .panel-body { padding-right: 22px; padding-bottom: 22px; }
+}
+
+/* ── Screens & panel backdrops (js/ui/desktop/screens.js) ─────────────────── */
+.panel-backdrop-btn {
+    width: 18px; height: 18px; padding: 0;
+    font-size: 10px; line-height: 1;
+    background: transparent; border: none;
+    color: var(--text-2); cursor: pointer; border-radius: 2px;
+}
+.panel-backdrop-btn:hover { background: var(--bg-1); color: var(--text-1); }
+.panel-backdrop-btn.on { color: var(--green); text-shadow: 0 0 6px var(--glow); }
+
+/* Close. Same weight as the other header buttons — it is not a warning until it
+   is armed, and then it says so in red rather than in a dialog. */
+.panel-close {
+    width: 18px; height: 18px; padding: 0;
+    font-size: 14px; line-height: 1;
+    background: transparent; border: none;
+    color: var(--text-2); cursor: pointer; border-radius: 2px;
+}
+.panel-close:hover { background: var(--bg-1); color: var(--red); }
+
+/* ── Panel chrome keeps its size on SCREEN, not on the canvas ─────────────────
+   The canvas scales everything, which is what you want for the work and exactly
+   what you do not want for the controls: at the default fit zoom (~0.31) an 18px
+   close button is drawn six pixels across, and the galaxy's own close comes out
+   24x8. Sizing these in inverse-zoom units keeps the hit target constant however
+   far out you are. Clamped at both ends so the header cannot swell absurdly when
+   zoomed right out, nor vanish when zoomed right in. */
+.panel-head {
+    --wfd-chrome: clamp(16px, calc(18px / var(--wfd-zoom, 1)), 64px);
+}
+.panel-close, .panel-collapse, .panel-pin, .panel-home-set, .panel-home-go,
+.panel-color-btn, .panel-backdrop-btn {
+    width: var(--wfd-chrome); height: var(--wfd-chrome);
+    font-size: calc(var(--wfd-chrome) * 0.72);
+    line-height: 1;
+}
+/* The galaxy brought its own header, and it shrinks with everything else. */
+body.desktop-ui .wfd-hosted #galaxy-close {
+    padding: calc(4px / var(--wfd-zoom, 1)) calc(11px / var(--wfd-zoom, 1));
+    font-size: clamp(11px, calc(12px / var(--wfd-zoom, 1)), 26px);
+}
+.panel-backdrop-btn.armed, .panel-close.armed {
+    color: var(--red); background: var(--bg-1);
+    box-shadow: inset 0 0 0 1px var(--red);
+}
+
+/* Renaming a panel in place — the title IS the field, so there is no dialog and
+   nothing moves. Matches the tab strip's rename field. */
+.panel-title-input {
+    font: inherit; color: var(--green);
+    background: var(--bg-1); border: 1px solid var(--green);
+    border-radius: 2px; padding: 0 3px; margin: -1px 0;
+    outline: none; min-width: 40px;
+}
+
+/* Canvas context menu — every window, whether it is open, and a GO TO. Fixed to
+   the viewport, not the canvas: it is chrome for the workspace, not part of it, so
+   it must not pan, zoom or scale with it. */
+.wfd-menu {
+    position: fixed; z-index: 300;
+    min-width: 194px; max-height: 82vh; overflow: auto;
+    padding: 5px;
+    background: var(--bg-2);
+    border: 1px solid var(--border-2);
+    border-radius: 6px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.5);
+    font-size: 11px;
+}
+.wfd-menu-sec {
+    font-size: 9px; text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--text-2); opacity: 0.65;
+    padding: 7px 7px 3px;
+}
+.wfd-menu-sec:first-child { padding-top: 2px; }
+.wfd-menu-row {
+    display: flex; align-items: center; gap: 7px;
+    padding: 3px 6px; border-radius: 3px;
+    color: var(--text-2); cursor: pointer;
+}
+.wfd-menu-row:hover { background: var(--bg-1); color: var(--text-1); }
+.wfd-menu-row.on { color: var(--text-1); }
+/* The dot is the state: hollow = closed, filled = open. A checkbox would read as
+   "tick to apply"; this is already the truth about the panel. */
+.wfd-menu-dot {
+    width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%;
+    border: 1px solid var(--border-2); background: transparent;
+}
+.wfd-menu-row.on .wfd-menu-dot { background: var(--green); border-color: var(--green); }
+.wfd-menu-name { flex: 1 1 auto; white-space: nowrap; }
+.wfd-menu-goto {
+    flex: 0 0 auto; width: 17px; height: 17px; padding: 0;
+    font-size: 11px; line-height: 1;
+    background: transparent; border: none; border-radius: 3px;
+    color: var(--text-2); cursor: pointer; opacity: 0;
+}
+.wfd-menu-row:hover .wfd-menu-goto { opacity: 0.75; }
+.wfd-menu-goto:hover { opacity: 1; color: var(--green); background: var(--bg-3); }
+.wfd-menu-act {
+    display: block; width: 100%; text-align: left;
+    margin: 2px 0 0; padding: 4px 6px;
+    font-size: 11px; border-radius: 3px;
+    background: transparent; border: 1px solid transparent; color: var(--text-2);
+}
+.wfd-menu-act:hover { background: var(--bg-1); color: var(--green); border-color: var(--border-1); }
+
+/* The SCREEN panel's source overlay — hidden for the master mix so the GL canvas
+   shows through untouched, painted only when it is showing something else. */
+.wfd-screen-src { background: #000; }
+
+/* Layers panel — every live video layer, with its params as knobs. One box per
+   layer, because a layer is the unit you reach for. */
+.wfd-lay-wrap { padding: 6px; font-size: 11px; }
+.wfd-lay-empty { color: var(--text-2); opacity: 0.75; white-space: pre-wrap; line-height: 1.6; font-size: 10px; }
+.wfd-lay-box { border: 1px solid var(--border-1); border-radius: 4px; padding: 5px 6px; margin-bottom: 6px; }
+.wfd-lay-head { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
+.wfd-lay-name { color: var(--green); font-weight: 600; }
+.wfd-lay-scene { flex: 1; color: var(--text-2); font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wfd-lay-small {
+    font-size: 10px; padding: 1px 6px; border-radius: 3px; cursor: pointer;
+    background: transparent; color: var(--text-2); border: 1px solid var(--border-1);
+}
+.wfd-lay-small:hover { color: var(--text-1); border-color: var(--text-2); }
+.wfd-lay-code:hover { color: var(--green); border-color: var(--green); }
+/* A grid rather than a row: twenty knobs in a line is a scrollbar, and a knob you
+   have to scroll to is a knob you will not reach for mid-set. */
+.wfd-lay-knobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 5px 4px; }
+.wfd-lay-cell { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; }
+.wfd-lay-lab {
+    font-size: 9px; color: var(--text-2); max-width: 100%;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* A param under a pattern or a TimeVar has no knob — saying so beats a control that
+   would silently throw the movement away. */
+.wfd-lay-cell.patterned .wfd-lay-lab { color: var(--yellow); }
+.wfd-lay-pat {
+    font-size: 9px; color: var(--yellow); opacity: 0.8;
+    border: 1px dashed var(--yellow); border-radius: 3px; padding: 1px 4px; cursor: help;
+}
+
+/* Opacity + blend: how the layer MEETS the deck, so they sit under the header rather
+   than among the scene's own knobs. */
+.wfd-lay-mix { display: flex; align-items: center; gap: 5px; margin: 4px 0 2px; }
+.wfd-lay-mix .mod-knob { width: 24px; height: 24px; }
+.wfd-lay-blend {
+    flex: 1; min-width: 0; font-size: 9px; padding: 1px 3px;
+    background: var(--bg-1); color: var(--text-1);
+    border: 1px solid var(--border-1); border-radius: 3px;
+}
+
+/* The SCREEN panel's own source picker — small, top-right, over the picture. */
+.wfd-screen-pick {
+    position: absolute; right: 6px; top: 6px; z-index: 4;
+    font-size: 9px; padding: 1px 3px; max-width: 130px;
+    background: rgba(0,0,0,.66); color: var(--text-2);
+    border: 1px solid var(--border-1); border-radius: 3px;
+    opacity: 0; transition: opacity .12s ease;
+}
+/* Out of the way until you go looking — a permanent widget over the picture is a
+   permanent distraction, and this is a thing you set rarely. */
+.wfd-body-wfd-screen:hover .wfd-screen-pick { opacity: 1; }
+.wfd-screen-pick:focus { opacity: 1; }
+
+/* The FX chain on a layer row. Chips in chain order, then the picker — reading
+   left to right is reading the signal path. */
+.wfd-lay-fx { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 6px; }
+.wfd-lay-fxchip {
+    display: flex; align-items: center; gap: 3px;
+    padding: 1px 3px 1px 6px; border-radius: 10px;
+    background: var(--bg-1); border: 1px solid var(--border-1);
+}
+.wfd-lay-fxname { font-size: 9px; color: var(--text-2); }
+.wfd-lay-fxchip .mod-knob { width: 22px; height: 22px; }
+.wfd-lay-fxdel {
+    width: 14px; height: 14px; padding: 0; line-height: 1; font-size: 11px;
+    background: transparent; border: none; color: var(--text-2); cursor: pointer; border-radius: 50%;
+}
+.wfd-lay-fxdel:hover { color: var(--red); background: var(--bg-2); }
+.wfd-lay-fxadd {
+    font-size: 9px; padding: 1px 3px; border-radius: 10px;
+    background: transparent; color: var(--text-2);
+    border: 1px dashed var(--border-1); cursor: pointer; max-width: 74px;
+}
+.wfd-lay-fxadd:hover { color: var(--green); border-color: var(--green); }
+
+/* Outputs panel — the projector desk. One block per output, one row per surface,
+   because a surface is the unit that matters: one warped patch of content. */
+.wfd-out-wrap { padding: 6px; font-size: 11px; }
+.wfd-out-bar { display: flex; gap: 5px; margin-bottom: 7px; }
+.wfd-out-btn {
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 3px 9px; border-radius: 3px; cursor: pointer;
+    background: var(--bg-1); color: var(--text-2); border: 1px solid var(--border-1);
+}
+.wfd-out-btn:hover { color: var(--green); border-color: var(--green); }
+.wfd-out-empty { color: var(--text-2); opacity: 0.75; white-space: pre-wrap; line-height: 1.5; font-size: 10px; }
+.wfd-out-box { border: 1px solid var(--border-1); border-radius: 4px; padding: 5px 6px; margin-bottom: 6px; }
+.wfd-out-head {
+    display: flex; align-items: center; gap: 5px; margin-bottom: 4px;
+    font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--green);
+}
+.wfd-out-head > span { flex: 1; }
+.wfd-out-small {
+    font-size: 10px; padding: 1px 6px; border-radius: 3px; cursor: pointer;
+    background: transparent; color: var(--text-2); border: 1px solid var(--border-1);
+}
+.wfd-out-small:hover { color: var(--text-1); border-color: var(--text-2); }
+.wfd-out-del:hover { color: var(--red); border-color: var(--red); }
+.wfd-out-row { display: flex; gap: 4px; align-items: center; margin-top: 3px; }
+.wfd-out-sel {
+    flex: 1; min-width: 0; font-size: 10px; padding: 1px 3px;
+    background: var(--bg-1); color: var(--text-1); border: 1px solid var(--border-1); border-radius: 3px;
+}
+.wfd-out-mode { flex: 0 0 58px; }
+/* Four sliders, one per edge, in the order left/right/top/bottom — a whole row of
+   labels for four values you set by eye against a wall would be noise. */
+.wfd-out-blends { display: flex; gap: 4px; margin-top: 4px; }
+.wfd-out-blends input { flex: 1; min-width: 0; accent-color: var(--green); height: 12px; }
+
+/* The changelog in a panel reads as a document, not as a dashboard. */
+.wfd-changelog-body { overflow: auto; padding: 8px 10px; }
+.wfd-changelog-body .docs-section { margin-bottom: 14px; }
+/* Closing a detached buffer throws its text away — colour it like the tab strip's ×. */
+.wfd-buf-close { font-size: 13px; }
+.wfd-buf-close:hover { background: var(--bg-1); color: var(--red); }
+
+/* The mirrored frame sits behind the panel's own content. The panel background
+   goes translucent so the picture reads through it — the code stays first. */
+.wfd-backdrop {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    border-radius: 5px;
+    pointer-events: none;
+    opacity: 0.5;
+    z-index: 0;
+}
+.panel.has-backdrop { background: color-mix(in srgb, var(--bg-2) 55%, transparent); }
+.panel.has-backdrop > .panel-head,
+.panel.has-backdrop > .panel-body { position: relative; z-index: 1; }
+.panel.has-backdrop > .panel-head { background: color-mix(in srgb, var(--bg-3) 70%, transparent); }
+.panel.has-backdrop .CodeMirror { background: transparent; }
+.panel.has-backdrop .CodeMirror-gutters { background: color-mix(in srgb, var(--bg-1) 42%, transparent); border-right-color: transparent; }
+
+/* The SCREEN panel is a monitor: no padding, black behind, the canvas fills it. */
+.wfd-body-wfd-screen { padding: 0 !important; background: #000; overflow: hidden; }
+#wfd-screen-gl { display: block; width: 100%; height: 100%; }
+
+/* ── Hosted overlays ────────────────────────────────────────────────────────
+   mixer · modular · parts · room rules · docs · galaxy were each a fixed-position
+   floating window with its own drag code and its own .hidden toggle. Inside a
+   panel the panel owns position, size and visibility, so strip all of that —
+   position:relative rather than static, because the galaxy paints an absolutely
+   positioned starfield that needs a positioned ancestor to anchor to.
+
+   Their own .hidden rule has to stop applying: the root now stays laid out and
+   the PANEL is what disappears (desktop.js mirrors the one onto the other). */
+body.desktop-ui .wfd-hosted,
+body.desktop-ui .wfd-hosted.hidden,
+body.desktop-ui .wfd-hosted[hidden] {
+    position: relative !important;
+    inset: auto !important;
+    left: auto !important; top: auto !important; right: auto !important; bottom: auto !important;
+    width: 100% !important; height: 100% !important;
+    max-width: none !important; max-height: none !important;
+    min-width: 0 !important; min-height: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    z-index: auto !important;
+    background: transparent !important;
+    animation: none !important;
+    display: flex !important;
+}
+/* The galaxy is not a flex column — its children are absolutely placed. */
+body.desktop-ui #galaxy-overlay.wfd-hosted { display: block !important; }
+
+/* A hosted root brings its own header (mixer learn, modular name, parts filter),
+   which is worth keeping — but its drag affordance now lies, so say so. */
+body.desktop-ui .wfd-hosted .mixer-head,
+body.desktop-ui .wfd-hosted .modular-head,
+body.desktop-ui .wfd-hosted .parts-head,
+body.desktop-ui .wfd-hosted .rules-head,
+body.desktop-ui .wfd-hosted .piano-head,
+body.desktop-ui .wfd-hosted #galaxy-head { cursor: move; }
+body.desktop-ui .wfd-hosted .mixer-drag,
+body.desktop-ui .wfd-hosted .modular-drag,
+body.desktop-ui .wfd-hosted .parts-drag,
+body.desktop-ui .wfd-hosted .rules-drag,
+body.desktop-ui .wfd-hosted .piano-drag { pointer-events: none; }
+
+.wfd-float-body { padding: 0 !important; overflow: hidden !important; }
+
+/* ── Virtual piano (js/ui/piano.js) ────────────────────────────────────────
+   Same floating, draggable, non-modal shape as the mixer / parts / rules
+   panels, so it works in the classic layout and gets adopted as a desktop
+   panel with no extra code. */
+#piano-modal {
+    position: fixed; left: 16px; bottom: 46px; z-index: 130;
+    background: var(--bg-2); border: 1px solid var(--border-2);
+    box-shadow: 0 6px 26px rgba(0, 0, 0, 0.5);
+    font-family: monospace; font-size: 11px;
+    display: flex; flex-direction: column;
+    width: 620px; max-width: 96vw;
+    outline: none;
+}
+#piano-modal.hidden { display: none; }
+#piano-modal:focus-within { border-color: var(--green); }
+
+.piano-head { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-bottom: 1px solid var(--border-1); cursor: move; flex-wrap: wrap; }
+.piano-title { color: var(--green); font-weight: bold; font-size: 12px; }
+.piano-drag { flex: 1; align-self: stretch; min-width: 10px; }
+.piano-ctl { display: flex; align-items: center; gap: 3px; color: var(--text-2); }
+.piano-ctl b { color: var(--text-1); min-width: 12px; text-align: center; }
+.piano-ctl input[type="range"] { width: 62px; }
+.piano-synth, .piano-quant, .piano-target {
+    background: var(--bg-1); color: var(--text-1);
+    border: 1px solid var(--border-1); border-radius: 3px;
+    font-family: monospace; font-size: 11px; padding: 1px 3px;
+}
+.piano-head button, .piano-foot button {
+    background: var(--bg-3); color: var(--text-2);
+    border: 1px solid var(--border-1); border-radius: 3px;
+    font-family: monospace; font-size: 11px; padding: 1px 7px; cursor: pointer;
+}
+.piano-head button:hover, .piano-foot button:hover { color: var(--text-1); border-color: var(--border-2); }
+.piano-snap.on { color: var(--green); border-color: var(--green); }
+.piano-rec.on  { color: var(--red);   border-color: var(--red); animation: pulse 1.2s ease-in-out infinite; }
+
+/* The keyboard: white keys lay out the row, black keys are placed over them, so
+   the widths stay right at any panel size. */
+/* The case the keys sit in, and it is NOT themed — that was the bug. The key
+   colours are fixed (a white key is white on any skin, the way a piano is), but
+   the bed took var(--bg-1), so on the light themes it came out at luminance 234
+   against keys at 252 and the keyboard simply vanished. A piano has a dark case
+   around ivory keys; giving it one is both the authentic answer and the one that
+   works on all ten skins. */
+.piano-keys {
+    user-select: none; -webkit-user-drag: none; position: relative;
+    height: 120px; margin: 8px; touch-action: none;
+    background: #0c0e12;
+    border: 1px solid #000; border-radius: 3px;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+    padding-top: 3px;
+}
+/* A key is a key: white keys are WHITE. They were painted from --bg-3, a dark theme
+   variable, which gave a keyboard of dark slabs with a pale lip — readable as a
+   widget, not as a piano. The rest of the panel can be dark; the keys cannot. */
+.pk {
+    position: absolute; top: 0; height: 100%;
+    box-sizing: border-box; cursor: pointer;
+    /* Column, bottom-up: the degree sits above the note name, both at the foot of
+       the key where a finger is not covering them. */
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+}
+.pk:not(.pk-black) {
+    background: linear-gradient(#fcfcf8 0%, #f3f2ec 70%, #dcdad0 100%);
+    border: 1px solid #0a0c10; border-radius: 0 0 4px 4px;
+    box-shadow: inset -3px 0 4px -3px rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+.pk-black {
+    height: 62%;
+    background: linear-gradient(#3c434d 0%, #1b1f26 55%, #090b0e 100%);
+    border: 1px solid #000; border-radius: 0 0 3px 3px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.65);
+    z-index: 3;
+}
+.pk > span { pointer-events: none; line-height: 1.1; }
+.pk-name { font-size: 8px; color: #6c727c; padding-bottom: 3px; }
+/* The DEGREE — the number you type. This is the in-scale mark as well as the
+   label: a key with a number is a key you can write down, and a key without one
+   is grey precisely because there is no number for it. */
+.pk-deg  { font-size: 11px; font-weight: 700; color: #1f7a45; padding-bottom: 1px; }
+.pk-black .pk-deg { color: #6fe3a0; padding-bottom: 4px; }
+
+
+.pk.on:not(.pk-black) { background: linear-gradient(#d2f5da, #7fd39a); }
+.pk.on.pk-black       { background: linear-gradient(#4e9e6d, #1d5a36); }
+.pk.on { box-shadow: 0 0 10px var(--glow); }
+
+.piano-foot { display: flex; align-items: center; gap: 8px; padding: 0 8px 8px; flex-wrap: wrap; }
+.piano-hint { color: var(--text-2); opacity: 0.7; margin-left: auto; }
+
+/* Detach button on a scratch tab — only rendered when there is a host for it. */
+.ed-tab-detach {
+    background: none; border: none;
+    padding: 0 1px; font-size: 10px; line-height: 1;
+    color: var(--text-2); cursor: pointer;
+    opacity: 0; transition: opacity 0.1s, color 0.1s;
+}
+.ed-tab:hover .ed-tab-detach,
+.ed-tab.active .ed-tab-detach { opacity: 0.6; }
+.ed-tab-detach:hover { opacity: 1; color: var(--green); }
+
+/* A detached buffer's panel: the editor fills it, same as the main editor panel. */
+.wfd-buf-body { padding: 0 !important; overflow: hidden; }
+
+/* ── Layouts panel (js/ui/desktop/layoutbar.js) ─────────────────────────── */
+.wfd-body-wfd-layouts { padding: 0 !important; }
+.wfd-lb-pop {
+    padding: 6px;
+    font-family: monospace; font-size: 11px;
+}
+.wfd-lb-empty { color: var(--text-2); padding: 6px 4px; opacity: 0.7; }
+.wfd-lb-row { display: flex; align-items: center; gap: 3px; margin-bottom: 2px; }
+.wfd-lb-use {
+    flex: 1; text-align: left; padding: 4px 7px;
+    background: var(--bg-3); color: var(--text-1);
+    border: 1px solid var(--border-1); border-radius: 3px;
+    font-family: monospace; font-size: 11px; cursor: pointer;
+}
+.wfd-lb-use:hover { border-color: var(--green); color: var(--green); }
+.wfd-lb-small {
+    width: 22px; padding: 4px 0; flex: 0 0 auto;
+    background: var(--bg-3); color: var(--text-2);
+    border: 1px solid var(--border-1); border-radius: 3px;
+    font-family: monospace; font-size: 11px; cursor: pointer;
+}
+.wfd-lb-small:hover { color: var(--text-1); border-color: var(--border-2); }
+.wfd-lb-del:hover { color: var(--red); border-color: var(--red); }
+
+.wfd-lb-foot { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-1); }
+.wfd-lb-action {
+    padding: 4px 7px; text-align: left;
+    background: none; color: var(--text-2);
+    border: 1px solid var(--border-1); border-radius: 3px;
+    font-family: monospace; font-size: 10px; cursor: pointer;
+}
+.wfd-lb-action:hover { color: var(--text-1); border-color: var(--border-2); background: var(--bg-3); }
+.wfd-lb-danger:hover { color: var(--red); border-color: var(--red); }
+
+/* ── Rotary knobs ──────────────────────────────────────────────────────────
+   makeKnob({ rotary: true }) — a real dial: 270° sweep with the dead zone at the
+   bottom, an arc for the value and a pointer. Same drag maths as the bar form. */
+.mod-knob.rotary {
+    width: 42px; height: auto; padding: 0;
+    background: none; border: none;
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    cursor: ns-resize;
+}
+.mod-knob-dial { width: 34px; height: 34px; display: block; overflow: visible; }
+.mod-knob.rotary .mk-track   { fill: none; stroke: var(--border-1); stroke-width: 3; stroke-linecap: round; }
+.mod-knob.rotary .mk-arc     { fill: none; stroke: var(--green); stroke-width: 3; stroke-linecap: round; }
+.mod-knob.rotary .mk-cap     { fill: var(--bg-3); stroke: var(--border-1); stroke-width: 1; }
+.mod-knob.rotary .mk-pointer { stroke: var(--text-1); stroke-width: 2; stroke-linecap: round; }
+.mod-knob.rotary:hover .mk-cap { stroke: var(--border-2); }
+.mod-knob.rotary.dragging .mk-arc { stroke: var(--green); filter: drop-shadow(0 0 4px var(--glow)); }
+.mod-knob.rotary .mod-knob-val {
+    position: static; font-size: 9px; color: var(--text-2);
+    line-height: 1; text-align: center; width: 100%;
+}
+.mod-knob.rotary .mod-knob-edit { position: absolute; inset: auto; width: 46px; font-size: 9px; }
+
+/* Per-synth parameter knobs under the keyboard (js/ui/piano.js). */
+.piano-params {
+    display: flex; flex-wrap: wrap; gap: 4px 8px;
+    padding: 2px 8px 8px; align-items: flex-start;
+}
+.piano-param { display: flex; flex-direction: column; align-items: center; gap: 1px; position: relative; }
+.piano-param-name { color: var(--text-2); font-size: 9px; cursor: pointer; letter-spacing: 0.3px; }
+.piano-param-name:hover { color: var(--text-1); }
+
+/* Rename a buffer in place — see rename() in js/ui/tabs.js. */
+.ed-tab-rename {
+    background: var(--bg-1); color: var(--text-1);
+    border: 1px solid var(--green); border-radius: 2px;
+    font-family: monospace; font-size: 10.5px; letter-spacing: 0.4px;
+    padding: 0 3px; margin: -1px 0; outline: none; min-width: 34px;
+}
+
+/* Naming a workspace, likewise. */
+.wfd-lb-saverow { display: flex; gap: 3px; }
+.wfd-lb-name {
+    flex: 1; min-width: 0; padding: 4px 6px;
+    background: var(--bg-1); color: var(--text-1);
+    border: 1px solid var(--border-1); border-radius: 3px;
+    font-family: monospace; font-size: 10px; outline: none;
+}
+.wfd-lb-name:focus { border-color: var(--green); }
+.wfd-lb-save { flex: 0 0 auto; }
+
+/* MIDI on the piano: the keyboard toggle, and a CC tag on a bound knob. */
+.piano-midi.on { color: var(--green); border-color: var(--green); }
+.piano-cc {
+    position: absolute; top: -2px; right: -4px;
+    font-size: 8px; line-height: 1; padding: 1px 3px;
+    background: var(--bg-1); color: var(--green);
+    border: 1px solid var(--green); border-radius: 2px;
+    pointer-events: none;
+}
+.piano-cc.learning { color: var(--yellow); border-color: var(--yellow); animation: pulse 1.2s ease-in-out infinite; }

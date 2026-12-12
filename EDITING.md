@@ -319,6 +319,20 @@ description_en: "…"                   # optional
 ---
 ```
 
+### Apps that run on the site
+
+`interactive: true` puts a project in "À essayer ici, maintenant" with a ▶ Jouer
+button (its first link). Three apps live in the site itself:
+
+- **IBNIZ en direct** – `/lab/ibniz` (`src/components/IbnizPlayer.astro`, engine in
+  `public/lab/vendor/jibniz-009c312/`). The program is in the address: `#c=^xp&m=TYX`.
+- **Cadavre exquis codé** – `/lab/cadavre`, modes Strudel, Hydra, texte, pixels, IBNIZ.
+- **webFoxDot** – `/lab/webfoxdot/`, a solo build of Crash Server's FoxDot app, copied
+  into `public/lab/webfoxdot/` (don't edit it there). To update it after the app changed:
+  `./scripts/webfoxdot.sh` (needs `~/webfoxDot` on its `pages-build` branch), then
+  publish. Jams need the full app and its server; this copy is solo only. Drum samples
+  come from the webfoxdot-kit git repo through jsDelivr.
+
 ---
 
 ## Images

@@ -50,7 +50,7 @@ const TEXT = {
     m3: 'Text', m3d: 'A poem written together, verse after verse, read aloud.',
     m4: 'Pixels', m4d: 'A 6×6 image, everyone draws one cell.',
     m5: 'IBNIZ', m5d: 'An IBNIZ program (image and sound): everyone adds a few characters.',
-    ibnizGuide: 'IBNIZ for beginners (French)', ibnizLive: 'IBNIZ live (to try on your own)',
+    ibnizGuide: 'IBNIZ for beginners', ibnizLive: 'IBNIZ live (to try on your own)',
     hint: "For a workshop: start one named after the session, pass the link around the participants, and keep the last link as the session's archive (put it on the event page).",
   },
 };
@@ -90,7 +90,7 @@ const build = Date.now().toString(36);
     <a href="https://hydra.ojack.xyz/functions/" target="_blank" rel="noopener noreferrer">{t.hydraDocs} ↗</a>
   </p>
   <p class="cx-docs" id="cx-docs-ibniz" hidden>{t.docs}
-    <a href="/ressources/ibniz">{t.ibnizGuide}</a> ·
+    <a href={lang === 'fr' ? '/ressources/ibniz' : '/en/resources/ibniz'}>{t.ibnizGuide}</a> ·
     <a href={`${base}/lab/ibniz`}>{t.ibnizLive}</a>
   </p>
   <!-- The player runs sandboxed (opaque origin): code from a shared link cannot touch this page. -->

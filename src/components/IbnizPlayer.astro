@@ -28,7 +28,7 @@ const T = fr ? {
   title: 'IBNIZ live',
   desc: 'IBNIZ in the browser: a few characters of code make an image and a sound that change as you type. The page address holds your program.',
   intro: 'Type a few characters: the image changes as you type. The page address holds your program, copy it to share.',
-  guide: 'Getting started with IBNIZ: the guide (French) →',
+  guide: 'Getting started with IBNIZ: the guide →',
   warn: 'Warning: fast flashing images, not recommended for people with epilepsy.',
   start: '▶ Start', pause: '⏸ Pause', resume: '▶ Resume', reset: '⏮ Reset',
   soundOn: '🔊 Sound: on', soundOff: '🔇 Sound: off',
@@ -63,7 +63,7 @@ const base = fr ? '' : '/en';
 
   <div class="page-header">
     <h1>{T.title}</h1>
-    <p style="color:var(--muted);max-width:70ch">{T.intro} <a href="/ressources/ibniz">{T.guide}</a></p>
+    <p style="color:var(--muted);max-width:70ch">{T.intro} <a href={lang === 'fr' ? '/ressources/ibniz' : '/en/resources/ibniz'}>{T.guide}</a></p>
   </div>
 
   <div class="ib" id="ib" data-t={JSON.stringify({ pause: T.pause, resume: T.resume, soundOn: T.soundOn, soundOff: T.soundOff, copied: T.copied, copy: T.copy })}>

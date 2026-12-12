@@ -266,6 +266,7 @@ language: "Stack-based (Forth-like)"            # optional – coloured label on
 description: "Description en français…"         # required
 description_en: "English description…"         # optional
 guide: "/ressources/ibniz"                      # optional – our own guide, a "Notre guide" button on the card
+guide_en: "/en/resources/ibniz"                # optional – the same guide in English (used on the English Lab page)
 ---
 ```
 

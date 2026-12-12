@@ -31,7 +31,7 @@ const toolItem = (tool: (typeof allTools)[number]) => ({
   tag: tool.data.language,
   desc: !fr && tool.data.description_en ? tool.data.description_en : tool.data.description,
   url: tool.data.url,
-  guide: tool.data.guide,
+  guide: !fr && tool.data.guide_en ? tool.data.guide_en : tool.data.guide,
   players: playersOf(tool.data.name),
 });
 const byName = (a: (typeof allTools)[number], b: (typeof allTools)[number]) => a.data.name.localeCompare(b.data.name);

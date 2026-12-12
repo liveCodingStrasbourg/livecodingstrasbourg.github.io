@@ -34,9 +34,9 @@ const docItemsEn: LinkItem[] = [
   },
   {
     name: 'IBNIZ for beginners',
-    tag: 'Guide (FR)',
+    tag: 'Guide',
     desc: 'Image and sound from a few characters of code: the stack, the basic instructions, five programs to try, the editor keys.',
-    url: '/ressources/ibniz',
+    url: '/en/resources/ibniz',
   },
   {
     name: 'TOPLAP Strasbourg charter',

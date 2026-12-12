@@ -8,6 +8,8 @@ links:
     url: "/lab/ibniz"
   - label: "Guide IBNIZ (FR)"
     url: "/ressources/ibniz"
+  - label: "IBNIZ guide (EN)"
+    url: "/en/resources/ibniz"
 description: "IBNIZ, la machine de viznut qui fabrique image et son avec quelques caractères, directement dans le navigateur. On tape, l'image change à chaque frappe, et le lien de la page contient le programme : on le partage comme un message. Aussi en cadavre exquis, où chacun·e ajoute quelques caractères."
 description_en: "IBNIZ, viznut's machine that makes image and sound from a few characters, right in the browser. You type, the image changes with every keystroke, and the page address holds the program: share it like a message. Also as an exquisite corpse, where everyone adds a few characters."
 tech: |

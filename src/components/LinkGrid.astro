@@ -37,7 +37,7 @@ const external = (url?: string) => !!url && !url.startsWith('/');
       {it.desc && <p class="link-card__desc">{it.desc}</p>}
       <div class="link-card__foot">
         {it.url && <span class="link-card__host">{host(it.url)}{external(it.url) ? ' ↗' : ' →'}</span>}
-        {it.guide && <a class="link-card__guide" href={it.guide}>{fr ? 'Notre guide' : 'Our guide (FR)'}</a>}
+        {it.guide && <a class="link-card__guide" href={it.guide}>{fr ? 'Notre guide' : it.guide.startsWith('/en/') ? 'Our guide' : 'Our guide (FR)'}</a>}
       </div>
       {it.players && it.players.length > 0 && (
         <p class="link-card__players">

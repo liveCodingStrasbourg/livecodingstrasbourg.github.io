@@ -62,6 +62,7 @@ const tools = defineCollection({
     description_en: z.string().optional(),
     // our own beginner's guide for this tool, shown as a "Notre guide" button on its Lab card
     guide: z.string().optional(),
+    guide_en: z.string().optional(),   // the same guide in English, if there is one
   }),
 });
 

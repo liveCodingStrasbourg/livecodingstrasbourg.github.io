@@ -172,6 +172,10 @@ Details:
 - **Event page layout**: the type label and title, then four info boxes (date,
   time, place with a map link, `price`), the `description` as the lead text,
   then `details`, then the line-up.
+- **Venue info**: when `location` starts with a venue listed in
+  `src/lib/venues.ts` (for now: Le Shadok), the "Where" box also shows its tram
+  stop and links to its accessibility sheet and website. Add a venue there once
+  and every event there gets it.
 - **`participants`**: shown on the event page as line-up cards with the
   artist's picture, bio and links when the name matches an artist file (see
   [Artists](#artists)); without one, the card just shows the name ("Présentation
@@ -330,6 +334,14 @@ Tips:
   from GIMP / Squoosh (squoosh.app).
 - Covers are cropped to 16:9 on the agenda cards; the full poster is shown on
   the event page.
+- **Light copies, made for you**: before each build, `scripts/thumbs.mjs` makes
+  a light copy (640 px wide) of every image in `public/thumbs/` (not saved in
+  git, remade when missing). Grids, cards and artist pictures use those, and
+  the full file stays for the photo viewer and downloads. Event teasers
+  (`public/videos/*.mp4`) also get an 8-second silent loop in
+  `public/videos/thumbs/`, used as the moving thumbnail on the homepage and
+  agenda instead of the full video. That one needs `ffmpeg` on your computer;
+  without it, the poster is shown instead. `./publish.sh` runs all of this.
 - The homepage logo is drawn from `src/components/ToplapLogo.astro` (generated
   from the designer's `TOPLAP-logo-couleur.svg`). The downloadable logo files
   are in `public/downloads/logo/`.
@@ -406,9 +418,10 @@ or between `{ }` as it is.
 |---|---|---|
 | Homepage (hero buttons, intro text) | `src/pages/index.astro` | `src/pages/en/index.astro` |
 | Contact | `src/pages/contact.astro` | `src/pages/en/contact.astro` |
+| Book us (both languages in one file) | `src/components/BookUs.astro` | same file |
 | Charter | `src/pages/ressources/charte.astro` | `src/pages/en/ressources/charte.astro` |
 | Course (FR only) | `src/pages/ressources/cours-live-coding.astro` | — |
-| 404 page | `src/pages/404.astro` | — |
+| 404 page (the "crashing" terminal; FR and EN lines at the top of the file) | `src/pages/404.astro` | same file |
 
 In these files, write `{` and `}` as `&#123;` and `&#125;` (e.g. in code
 examples), otherwise they are read as code.

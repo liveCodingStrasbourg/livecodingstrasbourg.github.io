@@ -1,4 +1,5 @@
 ---
+import { thumb } from '../lib/thumbs';
 import Base from '../layouts/Base.astro';
 import FriseHeading from '../components/FriseHeading.astro';
 import ChaosPhotos from '../components/ChaosPhotos.astro';
@@ -58,7 +59,7 @@ const groups = typeOrder.map(type => ({
               </div>
             ) : item.data.type === 'image' && item.data.url ? (
               <a href={item.data.url} target="_blank" rel="noopener noreferrer" class="media-thumb">
-                <img src={item.data.url} alt={title} loading="lazy" />
+                <img src={thumb(item.data.url)} alt={title} loading="lazy" />
               </a>
             ) : (
               item.data.url && (

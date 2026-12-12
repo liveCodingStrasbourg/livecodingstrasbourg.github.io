@@ -7,6 +7,7 @@ import GeneratedCover from './GeneratedCover.astro';
 import ArtistName from './ArtistName.astro';
 import FriseHeading from './FriseHeading.astro';
 import { artistKey } from '../lib/artists';
+import { thumb } from '../lib/thumbs';
 
 interface Props { lang: 'fr' | 'en' }
 const { lang } = Astro.props;
@@ -51,7 +52,7 @@ const evTitle = (ev: (typeof events)[number]) => (lang === 'en' && ev.data.title
       {list.map((g, i) => (
         <li class="guest">
           <div class="guest__pic">
-            {g.image ? <img src={g.image} alt="" loading="lazy" /> : <GeneratedCover seed={g.name} ratio="1/1" />}
+            {g.image ? <img src={thumb(g.image)} alt="" loading="lazy" /> : <GeneratedCover seed={g.name} ratio="1/1" />}
           </div>
           <div class="guest__body">
             <div class="guest__name"><ArtistName name={g.name} lang={lang} index={1000 + i} /></div>

@@ -1,28 +1,150 @@
 ---
+// 404: the missing page "crashes" like a live coding set. A terminal types out the error, the server crashes and
+// reboots, then suggests where to go: the closest pages to the address that was asked for (from /search.json),
+// then the main pages. French by default, English for addresses under /en/. Without JavaScript the terminal
+// shows its final state; with "reduce motion" it shows it at once, without the glitch.
 import Base from '../layouts/Base.astro';
+
+const lines = {
+  fr: {
+    error: 'PageIntrouvable: cette page n’existe pas, ou plus.',
+    hint: '# le lien est peut-être cassé, ou l’adresse a changé.',
+    guess: '# vouliez-vous dire :',
+    main: '# ou bien :',
+    pages: [['/', 'accueil'], ['/agenda', 'agenda'], ['/artists', 'artistes'], ['/lab', 'lab'], ['/media', 'médias'], ['/contact', 'contact']],
+  },
+  en: {
+    error: 'PageNotFound: this page doesn’t exist, or not anymore.',
+    hint: '# the link may be broken, or the address has changed.',
+    guess: '# did you mean:',
+    main: '# or else:',
+    pages: [['/en/', 'home'], ['/en/agenda', 'agenda'], ['/en/artists', 'artists'], ['/en/lab', 'lab'], ['/en/media', 'media'], ['/en/contact', 'contact']],
+  },
+};
 ---
-<Base title="404" description="Page introuvable" alternate="/en/">
-  <div class="ascii-deco">{`
- _ _  ___ _ _
-| | || . | | |
-|__/|___|_  |
-        |___|
-`}</div>
+<Base title="404" description="Page introuvable / Page not found" alternate="/en/">
+  <h1 class="crash-title" data-text="404 — Segfault">404 — Segfault</h1>
 
-  <h1>404 — Segfault</h1>
-  <p style="line-height:1.7">
-    Cette page n'existe pas, ou plus. Le lien est peut-être cassé, ou l'URL a changé.
-  </p>
-  <p style="line-height:1.7;color:var(--muted)">
-    This page doesn't exist, or not anymore. The link might be broken, or the URL has changed.
-  </p>
-
-  <hr />
-
-  <p style="font-size:0.85rem;color:var(--muted)">
-    <a href="/">→ Accueil / Home</a> &nbsp;
-    <a href="/agenda">→ Agenda</a> &nbsp;
-    <a href="/artists">→ Artistes / Artists</a> &nbsp;
-    <a href="/lab">→ Lab</a>
-  </p>
+  {(['fr', 'en'] as const).map(lang => {
+    const L = lines[lang];
+    return (
+      <div class="term" data-lang={lang} hidden={lang === 'en'}>
+        <div class="term__bar" aria-hidden="true"><span></span><span></span><span></span> live.py — toplap@strasbourg</div>
+        <pre class="term__screen"><code><span class="l"><span class="p">toplap@strasbourg:~$</span> d1 &gt;&gt; play(page(<span class="s term__path">"…"</span>))</span>
+<span class="l e">Traceback (most recent call last):</span>
+<span class="l e">  File "live.py", line 404, in play</span>
+<span class="l e"><strong>{L.error}</strong></span>
+<span class="l c">{L.hint}</span>
+<span class="l"> </span>
+<span class="l"><span class="p">toplap@strasbourg:~$</span> Server.crash()</span>
+<span class="l"><span class="crash">█▓▒░ CRASH ░▒▓█</span></span>
+<span class="l c">rebooting… <span class="bar"></span></span>
+<span class="l"> </span>
+<span class="l"><span class="p">toplap@strasbourg:~$</span> suggestions()</span>
+<span class="l c term__guess-label" hidden>{L.guess}</span>
+<span class="term__guess"></span><span class="l c">{L.main}</span>
+{L.pages.map(([href, label]) => <span class="l">→ goto(<a href={href} class="s">"{href}"</a>)  <span class="c"># {label}</span></span>
+)}<span class="l"><span class="p">toplap@strasbourg:~$</span> <span class="cursor"></span></span></code></pre>
+      </div>
+    );
+  })}
 </Base>
+
+<script is:inline>
+  (() => {
+    const path = decodeURIComponent(location.pathname);
+    const lang = path.startsWith('/en/') || path === '/en' ? 'en' : 'fr';
+    document.querySelectorAll('.term').forEach(t => { t.hidden = t.dataset.lang !== lang; });
+    const term = document.querySelector(`.term[data-lang="${lang}"]`);
+    term.querySelector('.term__path').textContent = JSON.stringify(path);
+    if (lang === 'en') document.documentElement.lang = 'en';
+
+    // The closest pages: words of the address found in a page's address or title.
+    const words = path.toLowerCase().split(/[^a-z0-9à-ÿ]+/).filter(w => w.length > 1 && w !== 'en');
+    if (words.length) {
+      fetch('/search.json').then(r => r.json()).then(entries => {
+        const scored = entries.map(e => {
+          const url = lang === 'en' && e.ue ? e.ue : e.u, title = (lang === 'en' && e.te) || e.t;
+          const hay = `${url} ${title}`.toLowerCase();
+          return { url, title, score: words.filter(w => hay.includes(w)).length };
+        }).filter(e => e.score > 0).sort((a, b) => b.score - a.score)
+          .filter((e, i, list) => list.findIndex(o => o.url === e.url) === i).slice(0, 3);
+        if (!scored.length) return;
+        term.querySelector('.term__guess-label').hidden = false;
+        term.querySelector('.term__guess').append(...scored.map(e => {
+          const line = document.createElement('span');
+          line.className = 'l';
+          const a = Object.assign(document.createElement('a'), { href: e.url, className: 's', textContent: JSON.stringify(e.url) });
+          const c = Object.assign(document.createElement('span'), { className: 'c', textContent: `  # ${e.title}` });
+          line.append('→ goto(', a, ')', c);
+          return line;
+        }));
+      }).catch(() => {});
+    }
+
+    // Type the lines out one by one (shown at once for people asking for less motion).
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const all = [...term.querySelectorAll('.term__screen code > .l')];
+    all.forEach(l => l.classList.add('wait'));
+    let i = 0;
+    const next = () => {
+      if (i >= all.length) return;
+      const l = all[i++];
+      l.classList.remove('wait');
+      if (l.querySelector('.crash')) { document.body.classList.add('crashing'); setTimeout(() => document.body.classList.remove('crashing'), 600); }
+      setTimeout(next, l.querySelector('.crash') ? 700 : l.querySelector('.bar') ? 900 : 120);
+    };
+    setTimeout(next, 250);
+  })();
+</script>
+
+<style is:global>
+  /* global: the suggestion lines are added by the script, so scoped styles would miss them */
+  .crash-title { position: relative; display: inline-block; }
+  .term {
+    margin: 1rem 0 2rem; border: 2px solid var(--line); box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--pop-2);
+    background: #0d0b12; color: #e8e6f0;
+  }
+  .term__bar {
+    display: flex; align-items: center; gap: 6px; padding: 0.35rem 0.6rem; font-size: 0.72rem; color: #9a94aa;
+    background: #221d2b; border-bottom: 2px solid var(--line);
+  }
+  .term__bar span { width: 10px; height: 10px; border: 1px solid #000; }
+  .term__bar span:nth-child(1) { background: var(--pop-2); }
+  .term__bar span:nth-child(2) { background: var(--pop-1); }
+  .term__bar span:nth-child(3) { background: var(--pop-5); margin-right: 0.4rem; }
+  .term__screen { margin: 0; padding: 1rem 1.1rem 1.2rem; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; white-space: normal; background: none; border: 0; }
+  .term__screen code { display: block; background: none; padding: 0; color: inherit; }
+  .term .l { display: block; white-space: pre-wrap; min-height: 1.6em; }
+  .term .p { color: #46e06e; }
+  .term .s { color: #ffd23f; }
+  .term a.s { text-decoration: underline; text-underline-offset: 3px; }
+  .term a.s:hover { background: #ffd23f; color: #000; }
+  .term .c { color: #8d87a0; }
+  .term .e { color: #ff6b8a; }
+  .term .crash { color: #000; background: #ff3d6e; font-weight: bold; padding: 0 0.3rem; display: inline-block; }
+  .term .wait { display: none; }
+  .term .bar { display: inline-block; width: 10ch; height: 0.8em; vertical-align: -0.05em; background: repeating-linear-gradient(90deg, #46e06e 0 0.8ch, transparent 0.8ch 1ch); }
+  .term .cursor { display: inline-block; width: 0.6em; height: 1.1em; vertical-align: -0.2em; background: #e8e6f0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .term .bar { animation: term-boot 0.9s steps(10) both; }
+    .term .cursor { animation: term-blink 1s steps(1) infinite; }
+    body.crashing { animation: term-shake 0.6s steps(6); }
+    body.crashing .crash-title { animation: term-rgb 0.6s steps(3); }
+  }
+  @keyframes term-boot { from { width: 0; } to { width: 10ch; } }
+  @keyframes term-blink { 50% { opacity: 0; } }
+  @keyframes term-shake {
+    0% { transform: translate(0, 0); filter: none; }
+    20% { transform: translate(-6px, 2px) skewX(4deg); filter: hue-rotate(90deg) saturate(3); }
+    40% { transform: translate(5px, -3px); filter: invert(1); }
+    60% { transform: translate(-3px, 1px) skewX(-6deg); filter: hue-rotate(200deg); }
+    80% { transform: translate(2px, 0); filter: contrast(3); }
+    100% { transform: none; filter: none; }
+  }
+  @keyframes term-rgb {
+    0%, 100% { text-shadow: none; }
+    33% { text-shadow: -4px 0 #ff3d6e, 4px 0 #29d3ff; }
+    66% { text-shadow: 3px 2px #ff3d6e, -3px -2px #46e06e; }
+  }
+</style>

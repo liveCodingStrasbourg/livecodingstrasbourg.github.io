@@ -4,6 +4,7 @@
 // arrow keys, a swipe), close (×, Escape, a click beside the photo), and a button that saves it.
 // `items` may also hold clips ({ src: poster, video: mp4 }): an even tile with a ▶ badge, played in the same viewer.
 import type { MediaItem } from '../lib/similar';
+import { thumb } from '../lib/thumbs';
 interface Props { photos?: string[]; items?: MediaItem[]; title: string; lang: 'fr' | 'en' }
 const { title, lang } = Astro.props;
 const items: MediaItem[] = Astro.props.items ?? (Astro.props.photos ?? []).map((src) => ({ src }));
@@ -15,7 +16,7 @@ const L = fr ? { open: 'Agrandir la photo', play: 'Lire le clip', prev: 'Précé
   {items.map((it, i) => (
     <a href={it.video ?? it.src} class:list={['photo-open', { 'photo-open--clip': it.video }]} data-i={i}
        data-video={it.video} aria-label={`${it.video ? L.play : L.open} ${i + 1}`}>
-      <img src={it.src} alt={`${title} — ${it.video ? 'clip' : 'photo'} ${i + 1}`} loading="lazy" />
+      <img src={thumb(it.src)} alt={`${title} — ${it.video ? 'clip' : 'photo'} ${i + 1}`} loading="lazy" />
     </a>
   ))}
 </div>

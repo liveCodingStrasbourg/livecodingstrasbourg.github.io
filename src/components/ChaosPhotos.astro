@@ -9,6 +9,7 @@ import { getCollection } from 'astro:content';
 import FriseHeading from './FriseHeading.astro';
 import PhotoGrid from './PhotoGrid.astro';
 import { pickDistinct } from '../lib/similar';
+import { thumb } from '../lib/thumbs';
 
 interface Props { lang: 'fr' | 'en'; perEvent?: number; kind?: 'all' | 'chaos' | 'atelier'; open?: number }
 const { lang, perEvent = 8, kind = 'all', open = 1 } = Astro.props;
@@ -44,7 +45,7 @@ const picks = await Promise.all(events.map(ev => pickDistinct(ev.data.photos, ev
         return (
           <details class="chaos-photos__event" open={n < open}>
             <summary class="chaos-photos__head">
-              {shown[0] && <img class="chaos-photos__peek" src={shown[0].src} alt="" loading="lazy" />}
+              {shown[0] && <img class="chaos-photos__peek" src={thumb(shown[0].src)} alt="" loading="lazy" />}
               <span class="chaos-photos__text">
                 <span class="chaos-photos__title">{title}</span>
                 <span class="card__meta">{label} · {dateStr} · {counts}</span>

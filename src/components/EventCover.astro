@@ -1,5 +1,6 @@
 ---
 import GeneratedCover from './GeneratedCover.astro';
+import { thumb, teaserThumb } from '../lib/thumbs';
 
 interface Props {
   event: { data: { title: string; teaser?: string; clips?: string[]; cover_image?: string } };
@@ -8,24 +9,25 @@ interface Props {
   ratio?: string;
 }
 
-// Teaser video first (muted loop as a moving thumbnail), then the event's first
-// mini clip (plays only while on screen), then poster, then a generated pattern.
+// Teaser first (its light 8 s loop, see scripts/thumbs.mjs), then the event's first mini clip, then the poster,
+// then a generated pattern. Videos load only when they come on screen, and play only there (Base.astro).
 const { event, alt, class: className = 'event-thumb', ratio = '16/9' } = Astro.props;
 const { teaser, clips, cover_image, title } = event.data;
 const clip = clips?.[0];
+const loop = teaserThumb(teaser);
+const poster = thumb(cover_image);
 ---
-{teaser ? (
+{loop ? (
   <video
     class={className}
-    src={teaser}
-    poster={cover_image}
+    src={loop}
+    poster={poster}
     muted
-    autoplay
     loop
     playsinline
-    preload="metadata"
+    preload="none"
     aria-label={alt}
-    data-autoplay-thumb
+    data-clip
   ></video>
 ) : clip ? (
   <video
@@ -40,7 +42,7 @@ const clip = clips?.[0];
     data-clip
   ></video>
 ) : cover_image ? (
-  <img src={cover_image} alt={alt} class={className} loading="lazy" />
+  <img src={poster} alt={alt} class={className} loading="lazy" />
 ) : (
   <GeneratedCover seed={title} ratio={ratio} />
 )}

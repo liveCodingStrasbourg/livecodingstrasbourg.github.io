@@ -7,6 +7,7 @@ import GeneratedCover from './GeneratedCover.astro';
 import FriseHeading from './FriseHeading.astro';
 import { artistKey, hasArtistPage, artistPagePath } from '../lib/artists';
 import { splitParticipant } from '../lib/events';
+import { thumb } from '../lib/thumbs';
 
 interface Props { participants: string[]; lang: 'fr' | 'en'; upcoming?: boolean }
 const { participants, lang, upcoming = false } = Astro.props;
@@ -30,7 +31,7 @@ const pops = ['--pop-1', '--pop-2', '--pop-3', '--pop-4', '--pop-5', '--pop-6'];
     {ordered.map((p, i) => (
       <li class="lineup__card" style={`--pop: var(${pops[i % pops.length]})`}>
         <div class="lineup__pic">
-          {p.artist?.data.image ? <img src={p.artist.data.image} alt="" loading="lazy" /> : <GeneratedCover seed={p.name} ratio="1/1" />}
+          {p.artist?.data.image ? <img src={thumb(p.artist.data.image)} alt="" loading="lazy" /> : <GeneratedCover seed={p.name} ratio="1/1" />}
         </div>
         <div class="lineup__body">
           <h3 class="lineup__name">

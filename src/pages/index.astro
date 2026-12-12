@@ -20,6 +20,7 @@ const upcoming = (await getCollection('agenda')).filter(e => isUpcoming(e.data.d
     <div class="home-hero__cta">
       <a href="/agenda">{lang === 'fr' ? '→ Prochains évènements' : '→ Upcoming events'}</a>
       <a href="/contact" class="secondary">{lang === 'fr' ? 'Nous rejoindre' : 'Get in touch'}</a>
+      <a href="/book-us" class="secondary">{lang === 'fr' ? 'Nous inviter' : 'Book us'}</a>
     </div>
   </div>
 

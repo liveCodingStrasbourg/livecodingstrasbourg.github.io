@@ -1,0 +1,122 @@
+---
+// "Book us" page (FR /book-us, EN /en/book-us): what TOPLAP Strasbourg can bring to a school, a media library,
+// a festival or a venue, for whom, what we need, and how to ask (a pre-filled email).
+import Base from '../layouts/Base.astro';
+import FriseHeading from './FriseHeading.astro';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const p = fr ? '' : '/en';
+const email = 'livecodingstrasbourg@gmail.com';
+
+const offers = fr ? [
+  { icon: '⌨', title: 'Ateliers d’initiation', text: 'Créer de la musique (Strudel, Sonic Pi, FoxDot, SuperCollider) ou des visuels (Hydra, p5.js) en écrivant du code en direct. Pour débutant·es : aucune expérience de la programmation ni de la musique n’est nécessaire. Séance de 2 à 4 heures ou cycle de plusieurs séances, avec une petite restitution à la fin si le groupe le souhaite.' },
+  { icon: '♫', title: 'Concerts et soirées', text: 'Des sets de live coding audio et visuel, du concert d’une heure à la soirée complète façon Chaos Lab, avec une programmation d’artistes de la communauté : noise, techno, ambient, visuels génératifs, oscilloscopes.' },
+  { icon: '▦', title: 'Mapping et installations participatives', text: 'Des dispositifs où le public joue aussi : mapping vidéo collaboratif (shadokmapping), écrans pilotés depuis les téléphones, scénographies interactives.' },
+  { icon: '◉', title: 'Démos et rencontres', text: 'Présenter le live coding, son histoire et sa culture libre : démonstration en direct, discussion, pour une médiathèque, une classe, une conférence ou un festival.' },
+] : [
+  { icon: '⌨', title: 'Beginner workshops', text: 'Making music (Strudel, Sonic Pi, FoxDot, SuperCollider) or visuals (Hydra, p5.js) by writing code live. For beginners: no programming or music experience needed. A 2 to 4 hour session or a series of sessions, with a small showcase at the end if the group wants one.' },
+  { icon: '♫', title: 'Concerts and nights', text: 'Live coded audio and visual sets, from a one-hour concert to a full Chaos Lab-style night, with a line-up of artists from the community: noise, techno, ambient, generative visuals, oscilloscopes.' },
+  { icon: '▦', title: 'Mapping and participatory installations', text: 'Setups where the audience plays too: collaborative video mapping (shadokmapping), screens driven from phones, interactive scenography.' },
+  { icon: '◉', title: 'Demos and talks', text: 'Introducing live coding, its history and its free culture: a live demo and a discussion, for a media library, a class, a conference or a festival.' },
+];
+
+const audiences = fr
+  ? ['Écoles, collèges, lycées, universités', 'Médiathèques et tiers-lieux', 'Festivals, salles de concert, lieux culturels', 'Associations, MJC, centres socioculturels']
+  : ['Schools and universities', 'Media libraries and community spaces', 'Festivals, concert venues, arts centres', 'Associations and youth and community centres'];
+
+const needs = fr ? [
+  ['Ateliers', 'une salle avec des tables et des prises, idéalement un vidéoprojecteur et du wifi. Les participant·es viennent avec un ordinateur portable et un casque ; sinon, parlons-en.'],
+  ['Concerts', 'un système son (entrées stéréo) et un ou plusieurs vidéoprojecteurs ou écrans en HDMI. Nous envoyons une fiche technique précise pour chaque soirée.'],
+] : [
+  ['Workshops', 'a room with tables and power sockets, ideally a projector and wifi. Participants bring a laptop and headphones; if that’s a problem, let’s talk.'],
+  ['Concerts', 'a sound system (stereo inputs) and one or more projectors or screens over HDMI. We send a detailed tech rider for each night.'],
+];
+
+const subject = fr ? 'Invitation TOPLAP Strasbourg' : 'Booking TOPLAP Strasbourg';
+const body = fr
+  ? 'Bonjour,\n\nNous sommes : \nNous aimerions : (atelier, concert, installation, démo…)\nDate(s) envisagée(s) : \nLieu : \nPublic (âge, nombre) : \nMatériel disponible sur place : \n\nMerci !'
+  : 'Hello,\n\nWe are: \nWe would like: (workshop, concert, installation, demo…)\nDate(s): \nPlace: \nAudience (age, number): \nEquipment available on site: \n\nThanks!';
+const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+---
+<Base
+  title={fr ? 'Nous inviter' : 'Book us'}
+  description={fr
+    ? 'Inviter TOPLAP Strasbourg : ateliers d’initiation au live coding, concerts, mapping et installations participatives, démos. Pour écoles, médiathèques, festivals et lieux.'
+    : 'Book TOPLAP Strasbourg: beginner live coding workshops, concerts, mapping and participatory installations, demos. For schools, media libraries, festivals and venues.'}
+>
+  <div class="page-header">
+    <h1>{fr ? 'Nous inviter' : 'Book us'}</h1>
+    <p style="color:var(--muted)">{fr
+      ? 'Ateliers, concerts, installations : TOPLAP Strasbourg vient chez vous pour faire découvrir le live coding, la musique et les images écrites en direct.'
+      : 'Workshops, concerts, installations: TOPLAP Strasbourg comes to you to share live coding, music and images written live.'}</p>
+  </div>
+
+  <FriseHeading label={fr ? 'Ce que nous proposons' : 'What we offer'} />
+  <ul class="book-offers">
+    {offers.map((o, i) => (
+      <li style={`--pop: var(--pop-${(i % 6) + 1})`}>
+        <span class="book-offers__icon" aria-hidden="true">{o.icon}</span>
+        <h2>{o.title}</h2>
+        <p>{o.text}</p>
+      </li>
+    ))}
+  </ul>
+
+  <div class="book-cols">
+    <section>
+      <FriseHeading label={fr ? 'Pour qui' : 'For whom'} />
+      <ul class="book-list">{audiences.map(a => <li>{a}</li>)}</ul>
+      <p class="book-note">{fr
+        ? <>Déjà fait : un cycle d’ateliers au Shadok, des initiations tous publics, et les Chaos Labs depuis 2022. <a href="/agenda">Voir l’agenda →</a></>
+        : <>Already done: a workshop series at Le Shadok, beginner sessions open to all, and the Chaos Labs since 2022. <a href="/en/agenda">See the agenda →</a></>}</p>
+    </section>
+    <section>
+      <FriseHeading label={fr ? 'Ce qu’il nous faut' : 'What we need'} />
+      <dl class="book-needs">
+        {needs.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}
+      </dl>
+    </section>
+  </div>
+
+  <div class="book-cta">
+    <div>
+      <h2>{fr ? 'Parlons de votre projet' : 'Tell us about your project'}</h2>
+      <p>{fr
+        ? 'Écrivez-nous avec la date, le lieu, le public et ce que vous imaginez : nous revenons vers vous avec une proposition et un devis adapté (nous sommes une association).'
+        : 'Write to us with the date, the place, the audience and what you have in mind: we come back to you with a proposal and a quote that fits (we are a non-profit).'}</p>
+    </div>
+    <a class="book-cta__btn" href={mailto}>{fr ? 'Écrire un email →' : 'Send an email →'}</a>
+    <p class="book-cta__alt">{email} · <a href={`${p}/contact`}>{fr ? 'autres contacts' : 'other contacts'}</a></p>
+  </div>
+</Base>
+
+<style>
+  .book-offers { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 14px; }
+  .book-offers li { padding: 0.9rem 1rem 1rem; border: 2px solid var(--line); border-top: var(--px) solid var(--pop); box-shadow: var(--px) var(--px) 0 var(--pop); background: var(--bg); }
+  .book-offers__icon {
+    display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-bottom: 0.4rem;
+    background: var(--pop); color: #000; border: 2px solid #000; font-size: 1.1rem;
+  }
+  .book-offers h2 { font-size: 1.05rem; margin: 0 0 0.35rem; }
+  .book-offers p { margin: 0; font-size: 0.88rem; line-height: 1.6; color: var(--muted); }
+  .book-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 0 2rem; }
+  .book-list { margin: 0.4rem 0 0.8rem; padding-left: 1.2rem; line-height: 1.8; }
+  .book-list li::marker { content: '▸ '; color: var(--pop-2); }
+  .book-note { font-size: 0.85rem; color: var(--muted); }
+  .book-needs dt { font-weight: bold; margin-top: 0.5rem; }
+  .book-needs dd { margin: 0.15rem 0 0; font-size: 0.88rem; line-height: 1.6; color: var(--muted); }
+  .book-cta {
+    margin: 2.2rem 0 1rem; padding: 1.2rem 1.4rem; border: 2px solid var(--line);
+    box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--pop-3); background: var(--bg);
+  }
+  .book-cta h2 { margin: 0 0 0.4rem; font-size: 1.2rem; }
+  .book-cta p { margin: 0 0 0.9rem; line-height: 1.6; }
+  .book-cta__btn {
+    display: inline-block; padding: 0.5rem 1rem; font-weight: bold; text-decoration: none; text-transform: uppercase; letter-spacing: 0.05em;
+    background: var(--toplap-yellow); color: #000; border: 2px solid #000; box-shadow: 3px 3px 0 var(--pop-2);
+  }
+  .book-cta__btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--pop-2); }
+  .book-cta__alt { margin: 0.7rem 0 0 !important; font-size: 0.8rem; color: var(--muted); }
+</style>

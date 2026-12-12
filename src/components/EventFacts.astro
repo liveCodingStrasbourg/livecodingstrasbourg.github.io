@@ -1,6 +1,7 @@
 ---
 // Event page: the key facts in one box (when, what time, where, how much).
 import { splitLocation } from '../lib/events';
+import { venueFor } from '../lib/venues';
 
 interface Props {
   data: { date: Date; time_start?: string; time_end?: string; duration?: string; location?: string; price?: string; price_en?: string };
@@ -14,6 +15,7 @@ const time = data.time_start
   : data.duration;
 const place = splitLocation(data.location);
 const map = data.location ? `https://www.openstreetmap.org/search?query=${encodeURIComponent(data.location)}` : undefined;
+const venue = venueFor(data.location);
 const price = !fr && data.price_en ? data.price_en : data.price;
 ---
 <dl class="event-facts">
@@ -33,7 +35,13 @@ const price = !fr && data.price_en ? data.price_en : data.price;
       <dd>
         <strong>{place.venue}</strong>
         {place.address && <span class="event-facts__address">{place.address}</span>}
-        <a href={map} target="_blank" rel="noopener noreferrer" class="event-facts__map">{fr ? 'Plan ↗' : 'Map ↗'}</a>
+        {venue?.transit && <span class="event-facts__transit">🚋 {venue.transit[lang]}</span>}
+        <span class="event-facts__links">
+          <a href={map} target="_blank" rel="noopener noreferrer">{fr ? 'Plan ↗' : 'Map ↗'}</a>
+          <a href="https://www.cts-strasbourg.eu/" target="_blank" rel="noopener noreferrer">{fr ? 'Itinéraire CTS ↗' : 'CTS journey planner ↗'}</a>
+          {venue?.access && <a href={venue.access} target="_blank" rel="noopener noreferrer">{fr ? 'Accessibilité ↗' : 'Accessibility ↗'}</a>}
+          {venue?.site && <a href={venue.site} target="_blank" rel="noopener noreferrer">{fr ? 'Site du lieu ↗' : 'Venue website ↗'}</a>}
+        </span>
       </dd>
     </div>
   )}
@@ -63,5 +71,6 @@ const price = !fr && data.price_en ? data.price_en : data.price;
   .event-facts dd { margin: 0; font-weight: bold; line-height: 1.4; }
   .event-facts dd::first-letter { text-transform: uppercase; }
   .event-facts__address { display: block; font-weight: normal; font-size: 0.82rem; color: var(--muted); }
-  .event-facts__map { display: inline-block; margin-top: 0.25rem; font-size: 0.78rem; font-weight: normal; }
+  .event-facts__transit { display: block; margin-top: 0.3rem; font-weight: normal; font-size: 0.82rem; }
+  .event-facts__links { display: flex; flex-wrap: wrap; gap: 0.1rem 0.8rem; margin-top: 0.35rem; font-size: 0.78rem; font-weight: normal; }
 </style>

@@ -1,4 +1,5 @@
 ---
+import { thumb } from '../../lib/thumbs';
 import Base from '../../layouts/Base.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n';
 import { getCollection } from 'astro:content';
@@ -28,13 +29,13 @@ const sorted = artists
           {page ? (
             <a href={page} class="artist-card__cover-link" aria-label={artist.data.name}>
               {artist.data.image ? (
-                <img src={artist.data.image} alt="" class="artist-card__cover" loading="lazy" />
+                <img src={thumb(artist.data.image)} alt="" class="artist-card__cover" loading="lazy" />
               ) : (
                 <GeneratedCover seed={artist.data.name} />
               )}
             </a>
           ) : artist.data.image ? (
-            <img src={artist.data.image} alt={artist.data.name} class="artist-card__cover" loading="lazy" />
+            <img src={thumb(artist.data.image)} alt={artist.data.name} class="artist-card__cover" loading="lazy" />
           ) : (
             <GeneratedCover seed={artist.data.name} />
           )}

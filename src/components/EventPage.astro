@@ -9,6 +9,7 @@ import EventLineup from './EventLineup.astro';
 import { useTranslations } from '../i18n';
 import { shortLinkFor } from '../lib/shortlinks';
 import { detailParagraphs, isUpcoming, typeLabel } from '../lib/events';
+import { thumb } from '../lib/thumbs';
 
 interface Props { event: CollectionEntry<'agenda'>; lang: 'fr' | 'en' }
 const { event, lang } = Astro.props;
@@ -62,7 +63,7 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
     </div>
   )}
 
-  {data.teaser && <video class="event-teaser" src={data.teaser} poster={data.cover_image} controls playsinline preload="metadata"></video>}
+  {data.teaser && <video class="event-teaser" src={data.teaser} poster={thumb(data.cover_image)} controls playsinline preload="none"></video>}
 
   {data.participants.length > 0 && <EventLineup participants={data.participants} lang={lang} upcoming={upcoming} />}
 

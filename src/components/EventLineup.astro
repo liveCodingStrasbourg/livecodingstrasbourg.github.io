@@ -55,11 +55,13 @@ const pops = ['--pop-1', '--pop-2', '--pop-3', '--pop-4', '--pop-5', '--pop-6'];
   .lineup { margin-top: 2rem; }
   .lineup__grid {
     list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr)); gap: 14px; align-items: start;
+    /* two columns that stack like a wall: each card sits right under the one above, whatever its height */
+    columns: 2 400px; column-gap: 14px;
   }
   .lineup__card {
     display: grid; grid-template-columns: 110px 1fr; gap: 0.9rem; align-items: start;
     padding: 0.7rem; border: 2px solid var(--line); box-shadow: var(--px) var(--px) 0 var(--pop); background: var(--bg);
+    break-inside: avoid; margin: 0 var(--px) 14px 0;
   }
   .lineup__pic { width: 110px; aspect-ratio: 1; overflow: hidden; border: 2px solid var(--line); }
   .lineup__pic img { width: 100%; height: 100%; object-fit: cover; display: block; }

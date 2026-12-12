@@ -1,0 +1,230 @@
+---
+// /lab/ibniz and /en/lab/ibniz: IBNIZ in the browser. Type a few characters, the image (and the sound) change as
+// you type; the program lives in the page address (#c=code&m=TYX, the same format as flupe's jibniz demo), so
+// copying the address shares it. Engine: public/lab/vendor/jibniz-009c312/jibniz.js (patched, see its header).
+// The compiler only turns IBNIZ characters into fixed snippets of JavaScript, so code from a link can't do
+// anything else than draw and make sound; endless loops are cut by the engine's jump budget.
+import Base from '../layouts/Base.astro';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const T = fr ? {
+  title: 'IBNIZ en direct',
+  desc: 'IBNIZ dans le navigateur : quelques caractères de code fabriquent une image et un son, qui changent à chaque frappe. Le lien de la page contient votre programme.',
+  intro: 'Écrivez quelques caractères : l’image change à chaque frappe. L’adresse de la page contient votre programme, copiez-la pour le partager.',
+  guide: 'Débuter avec IBNIZ : le guide →',
+  warn: 'Attention : images qui clignotent vite, déconseillé aux personnes épileptiques.',
+  start: '▶ Lancer', pause: '⏸ Pause', resume: '▶ Reprendre', reset: '⏮ Zéro',
+  soundOn: '🔊 Son : oui', soundOff: '🔇 Son : non',
+  mode: 'Mode vidéo', modeHelp: 'TYX : la pile reçoit le temps, Y et X de chaque pixel. T : le temps seulement, comme pour le son.',
+  code: 'Votre programme IBNIZ',
+  share: 'Partager ce programme', copy: 'Copier le lien', copied: 'Copié ✓',
+  examples: 'Des programmes à essayer', by: 'par',
+  cadavre: 'Jouer à plusieurs : un cadavre exquis IBNIZ, où chacun·e ajoute quelques caractères →',
+  credits: 'Moteur : <a href="https://github.com/flupe/jibniz" target="_blank" rel="noopener noreferrer">jibniz</a> de flupe (licence MIT), une version JavaScript d’<a href="http://viznut.fi/ibniz/" target="_blank" rel="noopener noreferrer">IBNIZ</a> de viznut. Le son est approximatif : pour le vrai, installez IBNIZ.',
+  back: 'Lab',
+} : {
+  title: 'IBNIZ live',
+  desc: 'IBNIZ in the browser: a few characters of code make an image and a sound that change as you type. The page address holds your program.',
+  intro: 'Type a few characters: the image changes as you type. The page address holds your program, copy it to share.',
+  guide: 'Getting started with IBNIZ: the guide (French) →',
+  warn: 'Warning: fast flashing images, not recommended for people with epilepsy.',
+  start: '▶ Start', pause: '⏸ Pause', resume: '▶ Resume', reset: '⏮ Reset',
+  soundOn: '🔊 Sound: on', soundOff: '🔇 Sound: off',
+  mode: 'Video mode', modeHelp: 'TYX: the stack gets the time, Y and X of each pixel. T: the time only, as for sound.',
+  code: 'Your IBNIZ program',
+  share: 'Share this program', copy: 'Copy link', copied: 'Copied ✓',
+  examples: 'Programs to try', by: 'by',
+  cadavre: 'Play together: an IBNIZ exquisite corpse, where everyone adds a few characters →',
+  credits: 'Engine: <a href="https://github.com/flupe/jibniz" target="_blank" rel="noopener noreferrer">jibniz</a> by flupe (MIT licence), a JavaScript version of viznut’s <a href="http://viznut.fi/ibniz/" target="_blank" rel="noopener noreferrer">IBNIZ</a>. The sound is approximate: for the real thing, install IBNIZ.',
+  back: 'Lab',
+};
+// The guide's programs first, then classics from viznut's IBNIZ and jibniz's demo.
+const examples: [string, string, string?][] = [
+  ['^xp', fr ? 'motif XOR' : 'XOR pattern'],
+  ['**', fr ? 'zoom de texture' : 'texture zoomer'],
+  ['&*', fr ? 'triangles de Sierpinski' : 'Sierpinski triangles'],
+  ['d3r15&*', '42 melody'],
+  ['sv5rvs--', 'plasma'],
+  ['+%', 'jupiter storm'],
+  ['^x7r+Md8r&', 'xor muncher'],
+  ['sxsaxAr+waxBr+^', 'spinny', 'FreeFull'],
+  ['ax8r+3lwd*xd*+q1x/x9r+^', 'xor tunnel'],
+  ['wpp2rr+d*+M8rd11rx*', 'mindrape01', 'asiekierka'],
+  ['Ud8l2X.FF&.8-xL4X1l4i-!LpEX3@d2@*1l1@+3!d*d2@d*dv-0@+2!+4-<?L0:i;F^4r1337+', fr ? 'ensembles de Julia (bougez la souris)' : 'Julia sets (move the mouse)'],
+];
+const base = fr ? '' : '/en';
+---
+<Base title={T.title} description={T.desc}>
+  <p style="font-size:0.82rem;margin-bottom:1.2rem">
+    <a href={`${base}/lab#play`}>← {T.back}</a>
+  </p>
+
+  <div class="page-header">
+    <h1>{T.title}</h1>
+    <p style="color:var(--muted);max-width:70ch">{T.intro} <a href="/ressources/ibniz">{T.guide}</a></p>
+  </div>
+
+  <div class="ib" id="ib" data-t={JSON.stringify({ pause: T.pause, resume: T.resume, soundOn: T.soundOn, soundOff: T.soundOff, copied: T.copied, copy: T.copy })}>
+    <div class="ib__screen">
+      <canvas id="ib-canvas" width="256" height="256" aria-label="IBNIZ"></canvas>
+      <button type="button" class="ib__start" id="ib-start">{T.start}</button>
+      <p class="ib__warn">⚠ {T.warn}</p>
+    </div>
+
+    <div class="ib__side">
+      <label class="ib__label" for="ib-code">{T.code}</label>
+      <textarea id="ib-code" rows="4" spellcheck="false" autocomplete="off" autocapitalize="off">^xp</textarea>
+      <div class="ib__row">
+        <button type="button" id="ib-pause" disabled>{T.pause}</button>
+        <button type="button" id="ib-reset" disabled>{T.reset}</button>
+        <button type="button" id="ib-sound" disabled>{T.soundOff}</button>
+        <span class="ib__clock" id="ib-clock" aria-hidden="true">T 0000</span>
+      </div>
+      <fieldset class="ib__mode">
+        <legend>{T.mode}</legend>
+        <label><input type="radio" name="ib-mode" value="TYX" checked /> TYX</label>
+        <label><input type="radio" name="ib-mode" value="T" /> T</label>
+        <p>{T.modeHelp}</p>
+      </fieldset>
+
+      <div class="ib__share">
+        <div class="ib__label">{T.share}</div>
+        <div class="ib__share-row">
+          <input id="ib-link" readonly />
+          <button type="button" id="ib-copy">{T.copy}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="ib__h2">{T.examples}</h2>
+  <ul class="ib__examples">
+    {examples.map(([code, name, author], i) => (
+      <li style={`--pop: var(--pop-${(i % 6) + 1})`}>
+        <button type="button" data-code={code}>
+          <code>{code.length > 28 ? code.slice(0, 26) + '…' : code}</code>
+          <span>{name}{author && <em> — {T.by} {author}</em>}</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+
+  <p class="ib__cadavre"><a href={`${base}/lab/cadavre`}>{T.cadavre}</a></p>
+  <p class="ib__credits" set:html={T.credits} />
+
+  <script is:inline src="/lab/vendor/jibniz-009c312/jibniz.js"></script>
+  <script is:inline>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const L = JSON.parse($('ib').dataset.t);
+      const code = $('ib-code'), canvas = $('ib-canvas');
+      const modes = [...document.querySelectorAll('input[name="ib-mode"]')];
+
+      // Program and mode from the address: #c=…&m=TYX (same as jibniz's demo).
+      const q = new URLSearchParams(location.hash.slice(1));
+      if (q.has('c')) code.value = q.get('c').slice(0, 4000);
+      const mode = () => modes.find(m => m.checked).value;
+      if (q.get('m') === 'T') modes[1].checked = true;
+
+      const link = () => { const p = new URLSearchParams({ c: code.value, m: mode() }); return `${location.origin}${location.pathname}#${p}`; };
+      const syncLink = () => { history.replaceState(null, '', link()); $('ib-link').value = location.href; };
+      syncLink();
+
+      let con = null, timer = null;
+      const install = () => {
+        if (!con) return;
+        con.mode = mode();
+        con.reset();
+        con.install(new jibniz.Program(code.value));
+      };
+      code.addEventListener('input', () => { syncLink(); clearTimeout(timer); timer = setTimeout(install, 120); });
+      modes.forEach(m => m.addEventListener('change', () => { syncLink(); install(); }));
+
+      // Starts on a click: the images can flash, and browsers only allow sound after a click.
+      $('ib-start').addEventListener('click', async () => {
+        $('ib-start').disabled = true;
+        con = new jibniz.Console(canvas);
+        await con.init();
+        // jibniz reads the mouse in page pixels; the canvas is scaled, so give it 0–255 coordinates.
+        canvas.addEventListener('pointermove', e => {
+          const r = canvas.getBoundingClientRect();
+          con.x = Math.max(0, Math.min(255, (e.clientX - r.left) / r.width * 256 | 0));
+          con.y = Math.max(0, Math.min(255, (e.clientY - r.top) / r.height * 256 | 0));
+        });
+        install();
+        con.run();
+        $('ib-start').hidden = true;
+        ['ib-pause', 'ib-reset', 'ib-sound'].forEach(id => { $(id).disabled = false; });
+        const tick = () => { if (con.running) $('ib-clock').textContent = 'T ' + (con.time & 0xffff).toString(16).toUpperCase().padStart(4, '0'); requestAnimationFrame(tick); };
+        tick();
+      });
+      $('ib-pause').addEventListener('click', e => { con.toggle(); e.target.textContent = con.running ? L.pause : L.resume; });
+      $('ib-reset').addEventListener('click', () => install());
+      $('ib-sound').addEventListener('click', e => { con.setSound(!con.sound); e.target.textContent = con.sound ? L.soundOn : L.soundOff; });
+
+      document.querySelectorAll('.ib__examples button').forEach(b => b.addEventListener('click', () => {
+        code.value = b.dataset.code;
+        syncLink();
+        install();
+        if (!con) $('ib-start').focus();
+        code.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }));
+
+      $('ib-copy').addEventListener('click', async e => {
+        try { await navigator.clipboard.writeText($('ib-link').value); e.target.textContent = L.copied; }
+        catch { $('ib-link').select(); }
+        setTimeout(() => { e.target.textContent = L.copy; }, 1500);
+      });
+    })();
+  </script>
+</Base>
+
+<style>
+  .ib { display: grid; grid-template-columns: minmax(0, 512px) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+  @media (max-width: 760px) { .ib { grid-template-columns: 1fr; } }
+  .ib__screen { position: relative; }
+  .ib__screen canvas {
+    display: block; width: 100%; aspect-ratio: 1; image-rendering: pixelated; background: #000;
+    border: 2px solid var(--line); box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--pop-2);
+  }
+  .ib__start {
+    position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%);
+    font: inherit; font-weight: bold; font-size: 1.1rem; padding: 0.6rem 1.2rem; cursor: pointer;
+    background: var(--toplap-yellow); color: #000; border: 2px solid #000; box-shadow: 4px 4px 0 var(--pop-2);
+  }
+  .ib__warn { font-size: 0.75rem; color: var(--muted); margin: 0.7rem 0 0; }
+  .ib__label { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.3rem; }
+  .ib__side textarea {
+    display: block; width: 100%; box-sizing: border-box; resize: vertical; font: inherit; font-size: 1.15rem; line-height: 1.5;
+    padding: 0.6rem 0.7rem; background: #0d0b12; color: #46e06e; caret-color: #ffd23f;
+    border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--pop-5); overflow-wrap: anywhere;
+  }
+  .ib__side textarea:focus { outline: none; box-shadow: 3px 3px 0 var(--toplap-yellow); }
+  .ib__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.9rem 0; }
+  .ib__row button, .ib__share button {
+    font: inherit; font-size: 0.85rem; font-weight: bold; padding: 0.3rem 0.7rem; cursor: pointer;
+    color: var(--fg); background: var(--bg); border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--line);
+  }
+  .ib__row button:hover:not(:disabled), .ib__share button:hover { background: var(--toplap-yellow); color: #000; }
+  .ib__row button:disabled { opacity: 0.45; cursor: default; }
+  .ib__clock { font-size: 0.8rem; color: var(--muted); margin-left: auto; }
+  .ib__mode { border: 2px dashed var(--line); padding: 0.4rem 0.8rem 0.6rem; margin: 0 0 1rem; }
+  .ib__mode legend { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 0 0.3rem; }
+  .ib__mode label { display: inline-flex; gap: 0.3rem; align-items: center; margin-right: 1rem; font-weight: bold; }
+  .ib__mode p { margin: 0.3rem 0 0; font-size: 0.78rem; color: var(--muted); }
+  .ib__share-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .ib__share input { flex: 1 1 200px; font: inherit; font-size: 0.8rem; color: var(--fg); background: var(--bg); border: 2px solid var(--line); padding: 0.35rem 0.5rem; }
+  .ib__h2 { margin-top: 2.2rem; font-size: 1.1rem; }
+  .ib__examples { list-style: none; padding: 0; margin: 0.6rem 0 1.6rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 10px; }
+  .ib__examples button {
+    width: 100%; height: 100%; text-align: left; display: grid; gap: 0.3rem; padding: 0.55rem 0.7rem; cursor: pointer;
+    font: inherit; color: var(--fg); background: var(--bg); border: 2px solid var(--line); border-top: var(--px) solid var(--pop); box-shadow: 3px 3px 0 var(--pop);
+  }
+  .ib__examples button:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--pop); }
+  .ib__examples code { font-size: 0.95rem; font-weight: bold; background: #0d0b12; color: #46e06e; padding: 0.1rem 0.4rem; justify-self: start; overflow-wrap: anywhere; }
+  .ib__examples span { font-size: 0.8rem; color: var(--muted); }
+  .ib__cadavre { font-weight: bold; }
+  .ib__credits { font-size: 0.8rem; color: var(--muted); max-width: 75ch; }
+</style>

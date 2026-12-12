@@ -2,6 +2,7 @@
 // Dedicated artist page (FR and EN routes share it): /artists/<id>/ and /en/artists/<id>/.
 import Base from '../layouts/Base.astro';
 import GeneratedCover from './GeneratedCover.astro';
+import ToolTags from './ToolTags.astro';
 import { getCollection } from 'astro:content';
 import { artistKey } from '../lib/artists';
 
@@ -12,8 +13,6 @@ const en = lang === 'en';
 const bio = en && d.bio_en ? d.bio_en : d.bio;
 const base = en ? '/en' : '';
 
-const toolKey = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
-const toolUrls = new Map((await getCollection('tools')).map(t => [toolKey(t.data.name), t.data.url]));
 
 const events = (await getCollection('agenda'))
   .filter(e => e.data.participants?.some((p: string) => artistKey(p) === artistKey(d.name)))
@@ -34,16 +33,7 @@ const fmt = (date: Date) => date.toLocaleDateString(en ? 'en-GB' : 'fr-FR', { da
         <h1>{d.name}</h1>
       </div>
       {bio && <p style="line-height:1.7">{bio}</p>}
-      {d.tools?.length > 0 && (
-        <div style="margin-top:0.8rem">
-          {d.tools.map((tool: string) => {
-            const url = toolUrls.get(toolKey(tool));
-            return url
-              ? <a href={url} target="_blank" rel="noopener noreferrer" class="tag tag--link">{tool} ↗</a>
-              : <span class="tag">{tool}</span>;
-          })}
-        </div>
-      )}
+      <ToolTags tools={d.tools} class="artist-page__tools" />
       {d.links?.length > 0 && (
         <div class="event-links" style="margin-top:1rem">
           {d.links.map((l: { label: string; url: string }) => (

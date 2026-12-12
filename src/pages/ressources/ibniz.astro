@@ -99,17 +99,18 @@ const keys = [
 
   <section class="doc-section" id="essais">
     <h2>Premiers essais</h2>
-    <p>Copie ces programmes et observe ce qui se passe :</p>
+    <p>Copie ces programmes dans IBNIZ, ou essaie-les tout de suite dans <a href="/lab/ibniz">IBNIZ en direct</a>, notre version dans le navigateur :</p>
     <ul class="ibniz-try">
       {examples.map(([code, what]) => (
         <li>
           <code class="ibniz-try__code">{code}</code>
           <span>{what}</span>
+          <a class="ibniz-try__run" href={`/lab/ibniz#${new URLSearchParams({ c: code, m: 'TYX' })}`}>▶ Essayer</a>
           <button type="button" class="ibniz-try__copy" data-code={code}>Copier</button>
         </li>
       ))}
     </ul>
-    <p><strong>Astuce :</strong> change un chiffre pendant que ça tourne. Le code se recompile en direct, c’est l’esprit du live coding.</p>
+    <p><strong>Astuce :</strong> change un chiffre pendant que ça tourne (dans IBNIZ en direct aussi). Le code se recompile en direct, c’est l’esprit du live coding.</p>
   </section>
 
   <section class="doc-section" id="editeur">
@@ -126,6 +127,7 @@ const keys = [
       <li>N’aie pas peur de « casser » : un résultat bizarre est souvent le plus intéressant.</li>
       <li>Garde la documentation officielle sous la main pour la liste complète des instructions (boucles, mémoire, sous-programmes, souris/clavier…) : <a href="http://viznut.fi/ibniz/" target="_blank" rel="noopener noreferrer">site d’IBNIZ</a> et <a href="https://github.com/viznut/IBNIZ" target="_blank" rel="noopener noreferrer">code source et documentation</a>.</li>
     </ul>
+    <p>Et pour jouer à plusieurs : le <a href="/lab/cadavre">cadavre exquis codé</a> a un mode IBNIZ, où chacun·e ajoute quelques caractères au programme puis passe le lien.</p>
     <p class="ibniz-bye">Bon glitch !</p>
   </section>
 </Base>
@@ -152,6 +154,10 @@ const keys = [
   .ibniz-try li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; padding: 0.5rem 0.7rem; border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--pop-5); }
   .ibniz-try__code { font-size: 1.05rem; font-weight: bold; min-width: 7ch; background: #0d0b12; color: #46e06e; padding: 0.15rem 0.5rem; }
   .ibniz-try li span { flex: 1; min-width: 12rem; font-size: 0.9rem; }
+  .ibniz-try__run {
+    font-size: 0.75rem; font-weight: bold; padding: 0.15rem 0.5rem; text-decoration: none;
+    background: var(--toplap-yellow); color: #000; border: 2px solid #000; box-shadow: 2px 2px 0 var(--pop-2);
+  }
   .ibniz-try__copy { font: inherit; font-size: 0.75rem; padding: 0.15rem 0.5rem; cursor: pointer; background: var(--bg); color: var(--fg); border: 2px solid var(--line); }
   .ibniz-try__copy:hover { background: var(--toplap-yellow); color: #000; }
   .ibniz-bye { font-weight: bold; font-size: 1.1rem; }

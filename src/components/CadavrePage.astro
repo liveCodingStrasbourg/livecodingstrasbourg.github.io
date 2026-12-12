@@ -10,7 +10,7 @@ const TEXT = {
     title: 'Cadavre exquis codé', projects: 'Projets',
     desc: 'Un morceau, une image, un poème ou un dessin en pixels qui grandit de main en main, par simples liens.',
     intro1: "Une œuvre qui n'existe que dans les liens qu'on se passe : un morceau", intro2: 'une image',
-    intro3: 'un poème ou un dessin en pixels. Pas de compte, pas de serveur : chaque lien est une version, personne ne peut effacer la vôtre.',
+    intro3: 'un programme IBNIZ, un poème ou un dessin en pixels. Pas de compte, pas de serveur : chaque lien est une version, personne ne peut effacer la vôtre.',
     playerNote: '', tech: 'Comment ça marche, techniquement →',
     docs: 'Aide :', strudelStart: 'débuter avec Strudel', strudelDocs: 'documentation Strudel',
     hydraStart: 'documentation Hydra', hydraDocs: 'toutes les fonctions Hydra',
@@ -25,13 +25,15 @@ const TEXT = {
     m2: 'Image', m2d: 'Une chaîne Hydra : chacun·e ajoute une transformation.',
     m3: 'Texte', m3d: 'Un poème à plusieurs, vers après vers, lu à voix haute.',
     m4: 'Pixels', m4d: 'Une image de 6×6 cases, chacun·e en dessine une.',
+    m5: 'IBNIZ', m5d: 'Un programme IBNIZ (image et son) : chacun·e ajoute quelques caractères.',
+    ibnizGuide: 'IBNIZ pour débutant·es', ibnizLive: 'IBNIZ en direct (pour essayer seul·e)',
     hint: "Pour un atelier : commencez un cadavre avec le nom de la séance, faites tourner le lien entre participant·es, et gardez le dernier lien comme archive (à mettre sur la page de l'évènement).",
   },
   en: {
     title: 'Coded exquisite corpse', projects: 'Projects',
     desc: 'A piece of music, an image, a poem or a pixel drawing that grows from hand to hand, as plain links.',
     intro1: 'A work that only exists in the links people pass on: a piece of music', intro2: 'an image',
-    intro3: 'a poem or a pixel drawing. No account, no server: every link is its own version, nobody can erase yours.',
+    intro3: 'an IBNIZ program, a poem or a pixel drawing. No account, no server: every link is its own version, nobody can erase yours.',
     tech: 'How it works, technically →',
     docs: 'Help:', strudelStart: 'getting started with Strudel', strudelDocs: 'Strudel documentation',
     hydraStart: 'Hydra documentation', hydraDocs: 'all Hydra functions',
@@ -47,6 +49,8 @@ const TEXT = {
     m2: 'Image', m2d: 'A Hydra chain: everyone adds a transformation.',
     m3: 'Text', m3d: 'A poem written together, verse after verse, read aloud.',
     m4: 'Pixels', m4d: 'A 6×6 image, everyone draws one cell.',
+    m5: 'IBNIZ', m5d: 'An IBNIZ program (image and sound): everyone adds a few characters.',
+    ibnizGuide: 'IBNIZ for beginners (French)', ibnizLive: 'IBNIZ live (to try on your own)',
     hint: "For a workshop: start one named after the session, pass the link around the participants, and keep the last link as the session's archive (put it on the event page).",
   },
 };
@@ -56,7 +60,7 @@ const build = Date.now().toString(36);
 ---
 <Base title={t.title} description={t.desc}>
   <p style="font-size:0.82rem;margin-bottom:1.2rem">
-    <a href={`${base}/projects`}>← {t.projects}</a> · <a href={`${base}/projects/cadavre-exquis-code/`}>{t.title}</a>
+    <a href={`${base}/lab#play`}>← Lab</a> · <a href={`${base}/projects/cadavre-exquis-code/`}>{t.title}</a>
   </p>
 
   <div class="page-header">
@@ -84,6 +88,10 @@ const build = Date.now().toString(36);
   <p class="cx-docs" id="cx-docs-hydra" hidden>{t.docs}
     <a href="https://hydra.ojack.xyz/docs/" target="_blank" rel="noopener noreferrer">{t.hydraStart} ↗</a> ·
     <a href="https://hydra.ojack.xyz/functions/" target="_blank" rel="noopener noreferrer">{t.hydraDocs} ↗</a>
+  </p>
+  <p class="cx-docs" id="cx-docs-ibniz" hidden>{t.docs}
+    <a href="/ressources/ibniz">{t.ibnizGuide}</a> ·
+    <a href={`${base}/lab/ibniz`}>{t.ibnizLive}</a>
   </p>
   <!-- The player runs sandboxed (opaque origin): code from a shared link cannot touch this page. -->
   <iframe
@@ -115,6 +123,7 @@ const build = Date.now().toString(36);
         <button type="submit" name="mode" value="hydra" class="cx-mode" style="--pop:var(--pop-3)"><b>◐ {t.m2}</b><span>{t.m2d}</span></button>
         <button type="submit" name="mode" value="texte" class="cx-mode" style="--pop:var(--pop-2)"><b>¶ {t.m3}</b><span>{t.m3d}</span></button>
         <button type="submit" name="mode" value="pixels" class="cx-mode" style="--pop:var(--pop-5)"><b>▦ {t.m4}</b><span>{t.m4d}</span></button>
+        <button type="submit" name="mode" value="ibniz" class="cx-mode" style="--pop:var(--pop-6)"><b>▤ {t.m5}</b><span>{t.m5d}</span></button>
       </div>
       <p class="cx-new__hint">{t.hint}</p>
     </form>
@@ -139,9 +148,10 @@ const build = Date.now().toString(36);
       } catch {}
       document.getElementById('cx-docs-strudel').hidden = kind !== 'strudel';
       document.getElementById('cx-docs-hydra').hidden = kind !== 'hydra';
+      document.getElementById('cx-docs-ibniz').hidden = kind !== 'ibniz';
 
-      // The four kinds of cadavre (MODES in public/lab/cadavre-app.html).
-      const KINDS = ['strudel', 'hydra', 'texte', 'pixels'];
+      // The kinds of cadavre (MODES in public/lab/cadavre-app.html).
+      const KINDS = ['strudel', 'hydra', 'texte', 'pixels', 'ibniz'];
       const encode = obj => {
         const bytes = new TextEncoder().encode(JSON.stringify(obj));
         let bin = '';

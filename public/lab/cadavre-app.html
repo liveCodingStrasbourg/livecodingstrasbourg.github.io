@@ -11,10 +11,11 @@
   It only talks to the parent through postMessage (new link hash, height).
 
   Link payload (#p=base64url(JSON)):
-    v2: {v: 2, m: 'strudel' | 'hydra' | 'texte' | 'pixels', t: 'title', l: [[name, line], ...]}
+    v2: {v: 2, m: 'strudel' | 'hydra' | 'texte' | 'pixels' | 'ibniz', t: 'title', l: [[name, line], ...]}
         l may be empty: a new cadavre has no lines until its first person adds one.
         (Older links start with a built-in example line; they keep it.)
     pixels line: 'col,row:' + 16 palette digits (one 4×4 cell of a 6×6 image)
+    ibniz line: a few IBNIZ characters; the program is all lines one after the other (jibniz, see vendor/)
     v1 (legacy): [[name, line], ...]  → strudel, no title
 -->
 <style>
@@ -64,6 +65,8 @@
   input:focus { outline: none; border-color: #000; box-shadow: 3px 3px 0 #FFED00; }
   canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 2px solid var(--line); }
   #hydra { max-width: 480px; margin-bottom: 0.8rem; box-shadow: 4px 4px 0 var(--pop); }
+  #ibniz { max-width: 360px; aspect-ratio: 1; image-rendering: pixelated; margin-bottom: 0.8rem; box-shadow: 4px 4px 0 var(--pop); }
+  .warn { font-size: 0.75rem; color: var(--muted); margin: -0.4rem 0 0.8rem; }
   details { margin-top: 1.2rem; font-size: 0.85rem; }
   summary { cursor: pointer; }
   code { font-family: inherit; }
@@ -73,6 +76,8 @@
   <h2 id="title" hidden></h2>
   <div class="mode" id="mode"></div>
   <canvas id="hydra" width="1280" height="720" hidden></canvas>
+  <canvas id="ibniz" width="256" height="256" hidden></canvas>
+  <p class="warn" id="ibniz-warn" hidden>⚠ Images qui peuvent clignoter vite.</p>
   <div class="px-stage" id="px-stage" hidden>
     <canvas id="pixels" width="240" height="240"></canvas>
     <div class="px-tools">
@@ -98,6 +103,7 @@
     <button type="button" id="play">▶ Jouer</button>
     <button type="button" id="stop">■ Stop</button>
     <button type="button" id="replay">⏮ Rejouer la construction</button>
+    <button type="button" id="sound" hidden>🔇 Son : non</button>
     <span class="status" id="status"></span>
   </div>
 
@@ -180,6 +186,25 @@
             <em>Lire</em> le fait dire à voix haute par le navigateur.</p>`,
           check: () => '',
         },
+        ibniz: {
+          label: 'Image et son · IBNIZ',
+          seed: '^xp',
+          lineLabel: 'Vos caractères IBNIZ (ajoutés à la suite du programme)',
+          firstLabel: 'Le début du programme',
+          firstPlaceholder: '^xp',
+          placeholder: 's',
+          help: `<p>IBNIZ fabrique une image (et un son) à partir de quelques caractères. Le programme, c’est toutes les lignes
+            mises bout à bout : chaque personne ajoute quelques caractères qui transforment ce qui vient avant.
+            Pour comprendre la pile et les instructions : <em>IBNIZ pour débutant·es</em>, dans le Lab.</p>
+            <ul>
+              <li>Pour commencer : <code>^xp</code> (motif XOR), <code>**</code> (zoom), <code>sv5rvs--</code> (plasma)</li>
+              <li>Pour transformer : <code>s</code> (sinus), <code>d*</code> (multiplier par soi-même), <code>4r</code> (rotation des bits),
+                <code>F&amp;</code> (masque), <code>1+</code>, <code>x^</code>…</li>
+              <li>Les nombres sont en hexadécimal majuscule (<code>A</code> à <code>F</code>), et <code>d</code> n’est pas <code>D</code>.</li>
+            </ul>`,
+          check: code => /^[\x20-\x7E]+$/.test(code) && !code.includes('$') ? ''
+            : 'Une ligne IBNIZ : des caractères simples (sans accents), et pas de $.',
+        },
         pixels: {
           label: 'Pixels',
           seed: '2,2:0220222222220220',
@@ -215,11 +240,13 @@
 
       // Trailing ; , and spaces go; so does a Hydra .out() / .out(o0): the player adds .out() itself.
       const clean = s => s.trim().replace(/[;,\s]+$/, '').replace(/(\s*\.out\([^()]*\))+$/, '').replace(/[;,\s]+$/, '');
+      // Text and IBNIZ lines are only trimmed (in IBNIZ, ; and , are instructions).
+      const norm = (m, s) => m === 'texte' || m === 'ibniz' ? s.trim() : clean(s);
       // `first`: the line opens the piece (for Hydra, that's the source).
       const checkLine = (mode, code, first = false) => {
         if (!code) return 'Ligne vide.';
         if (code.length > 140) return 'Ligne trop longue (140 caractères max).';
-        if (first && mode !== 'texte' && mode !== 'pixels' && mode !== 'hydra') return FORBIDDEN.test(code) ? 'Ligne refusée.' : '';
+        if (first && mode === 'strudel') return FORBIDDEN.test(code) ? 'Ligne refusée.' : '';
         return MODES[mode].check(code, first);
       };
 
@@ -234,9 +261,9 @@
             mode = data.m;
             title = String(data.t || '').slice(0, 60);
             lines = data.l
-              .filter((l, i) => Array.isArray(l) && typeof l[1] === 'string' && !checkLine(mode, mode === 'texte' ? l[1].trim() : clean(l[1]), i === 0))
+              .filter((l, i) => Array.isArray(l) && typeof l[1] === 'string' && !checkLine(mode, norm(mode, l[1]), i === 0))
               .slice(0, GRID * GRID)
-              .map(([n, c]) => [String(n || '').slice(0, 20), mode === 'texte' ? c.trim() : clean(c)]);
+              .map(([n, c]) => [String(n || '').slice(0, 20), norm(mode, c)]);
             // Links made before 30 Nov 2026 always opened with this example beat, which then
             // played under everyone's lines. Drop it when nobody signed or changed it.
             if (mode === 'strudel' && lines[0] && !lines[0][0] && lines[0][1] === 's("bd*2 [~ sd] bd sd")') lines = lines.slice(1);
@@ -252,7 +279,7 @@
 
       const M = MODES[mode];
       const MAX_LINES = mode === 'pixels' ? GRID * GRID : 24;
-      const STEP_MS = { strudel: 8000, hydra: 4000, texte: 3000, pixels: 500 }[mode];
+      const STEP_MS = { strudel: 8000, hydra: 4000, texte: 3000, pixels: 500, ibniz: 3000 }[mode];
       $('mode').textContent = M.label;
       if (title) { $('title').textContent = title; $('title').hidden = false; }
       const setLabels = () => {
@@ -277,6 +304,12 @@
       if (mode === 'hydra') {
         $('hydra').hidden = false;
         $('play').textContent = '▶ Voir';
+      }
+      if (mode === 'ibniz') {
+        $('ibniz').hidden = false;
+        $('ibniz-warn').hidden = false;
+        $('play').textContent = '▶ Voir';
+        $('sound').hidden = false;
       }
       if (mode === 'pixels') {
         $('px-stage').hidden = false;
@@ -430,6 +463,7 @@
       const LIBS = {
         strudel: './vendor/strudel-web-1.3.0/index.js',
         hydra: './vendor/hydra-synth-1.4.0.js',
+        ibniz: './vendor/jibniz-009c312/jibniz.js',
       };
       const loaded = {};
       const load = name => loaded[name] ??= new Promise((ok, fail) => {
@@ -457,7 +491,7 @@
         strudel.aliasBank('https://raw.githubusercontent.com/todepond/samples/main/tidal-drum-machines-alias.json'),
         import('./vendor/strudel-soundfonts-1.3.0.mjs').then(m => m.registerSoundfonts()),
       ]).then(rs => rs.forEach(r => r.status === 'rejected' && console.warn('[cadavre] sons :', r.reason)));
-      let strudelReady = null, strudelError = null, hydra = null;
+      let strudelReady = null, strudelError = null, hydra = null, ibniz = null;
       const players = {
         async pixels() { drawPixels(); },
         async strudel(ls) {
@@ -480,6 +514,16 @@
           // Run inside the sandbox only; lines were checked against FORBIDDEN.
           (0, eval)(code);
         },
+        async ibniz(ls) {
+          await load('ibniz');
+          // One console for the page; the program is all the lines, one per line (a \ comment ends with its line).
+          ibniz ??= (async () => { const c = new jibniz.Console($('ibniz')); await c.init(); return c; })();
+          const con = await ibniz;
+          con.mode = 'TYX';
+          con.reset();
+          con.install(new jibniz.Program(ls.map(([, c]) => c).join('\n')));
+          if (!con.running) con.run();
+        },
         async texte(ls) {
           speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(ls.map(([, c]) => c).join('\n'));
@@ -492,6 +536,7 @@
         pixels: () => {},
         strudel: () => { if (strudelReady) strudel.hush(); },
         hydra: () => { if (hydra) solid(0, 0, 0).out(); },
+        ibniz: async () => { if (ibniz) (await ibniz).pause(); },
         texte: () => speechSynthesis.cancel(),
       };
 
@@ -532,13 +577,20 @@
           return [$('name').value.trim().slice(0, 20), `${selected[0]},${selected[1]}:${drawing.join('')}`];
         }
         const raw = $('code').value;
-        const code = mode === 'texte' ? raw.trim() : clean(raw);
+        const code = norm(mode, raw);
         const err = checkLine(mode, code, lines.length === 0);
         if (err) { status(err); return null; }
         return [$('name').value.trim().slice(0, 20), code];
       };
 
       $('play').addEventListener('click', () => { stopReplay(); run(lines); });
+      // IBNIZ sound starts muted; this click also lets the browser start audio.
+      $('sound').addEventListener('click', async () => {
+        if (!ibniz) await run(lines.length ? lines : [['', M.seed]]);
+        const con = await ibniz;
+        con.setSound(!con.sound);
+        $('sound').textContent = con.sound ? '🔊 Son : oui' : '🔇 Son : non';
+      });
       $('stop').addEventListener('click', () => { stopReplay(); stops[mode](); status('■ arrêté'); });
       // Try your line on its own (or, for a first Hydra line, the source alone)…
       $('try').addEventListener('click', () => { const l = pending(); if (l && mode !== 'pixels') { stopReplay(); run([l]); } });

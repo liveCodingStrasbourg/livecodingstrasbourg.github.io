@@ -5,6 +5,7 @@ import { getLangFromUrl, useTranslations } from '../../i18n';
 import { getCollection } from 'astro:content';
 import GeneratedCover from '../../components/GeneratedCover.astro';
 import GuestArtists from '../../components/GuestArtists.astro';
+import ToolTags from '../../components/ToolTags.astro';
 import { hasArtistPage, artistPagePath } from '../../lib/artists';
 
 const lang = getLangFromUrl(Astro.url);
@@ -42,9 +43,7 @@ const sorted = artists
           <div class="artist-card__body">
             <div class="artist-card__name">{page ? <a href={page}>{artist.data.name} →</a> : artist.data.name}</div>
             <div class="artist-card__bio">{bio}</div>
-            <div style="margin-top:0.5rem;font-size:0.8rem;color:var(--muted)">
-              {artist.data.tools?.join(', ')}
-            </div>
+            <ToolTags tools={artist.data.tools} class="artist-card__tools" />
             {artist.data.links?.length > 0 && (
               <div style="margin-top:0.5rem;font-size:0.8rem">
                 {artist.data.links.map((link: {label: string, url: string}) => (

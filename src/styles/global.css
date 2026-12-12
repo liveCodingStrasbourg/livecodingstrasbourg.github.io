@@ -2089,3 +2089,7 @@ html.tv-switch { animation: tv-switch 0.35s steps(4) both; }
 
 /* Footer: the credit line on the left, the TV on the right. */
 .site-footer { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+
+/* Tools of an artist as linked tags (ToolTags.astro) */
+.artist-card__tools { margin-top: 0.6rem; }
+.artist-page__tools { margin-top: 0.8rem; }

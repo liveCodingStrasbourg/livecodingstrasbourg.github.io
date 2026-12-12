@@ -1,0 +1,24 @@
+---
+// A list of tool names as tags; a tool listed in the Lab (tools collection, same name, case and punctuation
+// ignored) links to its website. Used on artist cards and pages, the artist pop-ups and event pages.
+import { getCollection } from 'astro:content';
+interface Props { tools: string[]; class?: string }
+const { tools, class: className } = Astro.props;
+const key = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
+const urls = new Map((await getCollection('tools')).map(t => [key(t.data.name), t.data.url]));
+---
+{tools.length > 0 && (
+  <div class:list={['tool-tags', className]}>
+    {tools.map(tool => {
+      const url = urls.get(key(tool));
+      return url
+        ? <a href={url} target="_blank" rel="noopener noreferrer" class="tag tag--link">{tool} ↗</a>
+        : <span class="tag">{tool}</span>;
+    })}
+  </div>
+)}
+
+<style>
+  .tool-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .tool-tags :global(.tag) { margin: 0; }
+</style>

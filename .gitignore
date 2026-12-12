@@ -1,5 +1,5 @@
 # build output
-dist/
+/dist/
 # light image copies, remade before each build (scripts/thumbs.mjs)
 public/thumbs/
 # generated types

@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="lib/codemirror/foldgutter.css">
   <link rel="stylesheet" href="css/style.css">
   <!-- Apply the saved/default theme before first paint (default: cyberpunk) -->
-  <script>try{var t=localStorage.getItem('theme')||'cyberpunk';document.documentElement.className=(t==='dark')?'':t;}catch(e){document.documentElement.className='cyberpunk';}</script>
+  <script>try{var t=localStorage.getItem('theme')||'toplap';document.documentElement.className=(t==='dark')?'':t;}catch(e){document.documentElement.className='cyberpunk';}</script>
 </head>
 <body>
   <!-- ── Left: editor column ───────────────────────────────────────────── -->
@@ -206,6 +206,7 @@
         <option value="sakura">Sakura</option>
         <option value="fiesta">Fiesta</option>
         <option value="solar">Solar Opposites</option>
+        <option value="toplap">TOPLAP</option>
       </select>
       <div class="cp-row ui-size-row" title="how big the whole interface is — text, buttons, panels and all. The editor and the visuals scale with it.">
         <span class="ui-size-lab">size</span>
@@ -1536,7 +1537,7 @@
             sample: (name, beats, opts) => { liveSample(name, beats, opts || {}); return name; },
             audioin: (which, opts) => { audioin(which, opts); return '\u25cf audioin'; },
             // scenes() — the contact sheet. 255 of them and no way to see any.
-            scenes: () => { toggleSceneBrowser(); return '\u25a6 scenes'; },
+            scenes: () => { if (STATIC_HOST) return 'scenes: not in the web version'; toggleSceneBrowser(); return '\u25a6 scenes'; },
             // midicc / midiprog / midinrpn — the settings of an external instrument,
             // as one-shots. The same things a midiout() line can carry per step, for
             // when you just want to set the thing up and get on with playing.
@@ -1657,8 +1658,8 @@
                 const sel = document.getElementById('theme-select');
                 const THEMES = sel && sel.options.length
                     ? [...sel.options].map(o => o.value)
-                    : ['dark', 'nova', 'cyberpunk', 'synthwave', 'hacker', 'brutalist', 'paper', 'sakura', 'fiesta', 'solar'];
-                const cur = localStorage.getItem('theme') || 'cyberpunk';
+                    : ['dark', 'nova', 'cyberpunk', 'synthwave', 'hacker', 'brutalist', 'paper', 'sakura', 'fiesta', 'solar', 'toplap'];
+                const cur = localStorage.getItem('theme') || 'toplap';
                 if (name == null) {
                     log(`theme: ${cur}  ·  theme("synthwave")  ·  theme(n)  ·  theme("paper", 2) fades over 2 beats:`, 'info');
                     THEMES.forEach((x, i) => log(`  ${String(i).padStart(2)}.  ${x}${x === cur ? '   ←' : ''}`, 'info'));
@@ -2962,7 +2963,11 @@ b4 >> play(x..., fbdelay=0.5, fbtime=0.375, fbfeed=0.6, amp=0.5)
     // behind this page, so solo only. The build adds <meta name="wfd-host" content="static">;
     // the normal app never has it and is unchanged.
     const STATIC_HOST = document.querySelector('meta[name="wfd-host"]')?.content === 'static';
-    if (STATIC_HOST) document.body.classList.add('is-static');
+    if (STATIC_HOST) {
+        document.body.classList.add('is-static');
+        // Who makes it and how to support it (js/ui/static-card.js).
+        import('./js/ui/static-card.js').then(m => m.showStaticCard()).catch(() => {});
+    }
     const _askedSession = _qs.get('session') || _qs.get('s') || _qs.get('') || null;
     const _sessionSlug = STATIC_HOST ? null : _askedSession;
     const SOLO_KEY = 'wfd-buffer';

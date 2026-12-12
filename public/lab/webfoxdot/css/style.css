@@ -235,6 +235,44 @@
 /* signature: a whisper of blossom pink under the wordmark — soft, never neon */
 :root.sakura .title { text-shadow: 0 0 6px rgba(224,90,140,0.25); }
 
+/* TOPLAP — the TOPLAP Strasbourg site in daylight: cream page, logo-yellow panels,
+   black ink and borders, saturated pop accents (pink, cyan, green, orange, violet).
+   The default of the web version on livecodingstrasbourg.github.io. */
+:root.toplap {
+    --bg-1:        #fffbea;   /* page / editor — cream */
+    --bg-2:        #ffed00;   /* toolbar / panels — logo yellow */
+    --bg-3:        #ffffff;   /* buttons / insets — white */
+    --border-1:    #1a1a1a;
+    --border-2:    #000000;
+    --text-1:      #111111;   /* ink */
+    --text-2:      #5a5246;
+    --green:       #00a85a;
+    --green-dim:   rgba(0,168,90,0.16);
+    --glow:        rgba(255,95,174,0.35);
+    --blue:        #0088e0;
+    --yellow:      #e09a00;   /* amber — readable on cream */
+    --red:         #e8003d;
+    --purple:      #8a3dff;
+    --orange:      #ff6a00;
+    --flash-col:   rgba(34,199,255,0.28);
+    --synth-col:   #00a85a;
+    --pattern-col: #8a3dff;
+    --timevar-col: #ff6a00;
+    --keyword-col: #0088e0;
+    --cm-keyword:  #e6007e;   /* magenta */
+    --cm-number:   #0088e0;   /* cyan-blue */
+    --cm-string:   #00a85a;   /* green */
+    --cm-def:      #ff6a00;   /* orange */
+}
+/* signature: black-bordered buttons with a pink offset shadow, like the site's cards */
+:root.toplap button { border: 2px solid #000; box-shadow: 2px 2px 0 #ff5fae; }
+:root.toplap button:hover:not(:disabled) { background: #22c7ff; }
+:root.toplap .title { color: #000; text-shadow: 2px 2px 0 #ff5fae; }
+:root.toplap #static-card { border: 2px solid #000; box-shadow: 6px 6px 0 #ff5fae; border-radius: 0; }
+:root.toplap #static-card h2 { color: #000; }
+:root.toplap #static-card a { color: #c4006a; }
+:root.toplap #static-card .sc-support { background: #ff5fae; color: #000; border: 2px solid #000; box-shadow: 2px 2px 0 #000; border-radius: 0; }
+
 /* Fiesta — the beta 4 celebration skin. Deep aubergine night strung with confetti:
    magenta ribbon, mint / cyan / gold / coral accents. Festive, high-contrast, and
    unlike anything else in the set. */
@@ -2157,8 +2195,14 @@ body.is-static #btn-galaxy {
     pointer-events: none;
     filter: grayscale(0.6);
 }
-/* …and the desktop layout is left out of it altogether. */
-body.is-static #btn-desktop { display: none; }
+/* The web version is a lighter app: no desktop layout, no scene browser, no share link,
+   no split view, and the server features (go live, galaxy) are left out rather than greyed. */
+body.is-static #btn-desktop,
+body.is-static #btn-scenes,
+body.is-static #btn-share,
+body.is-static #btn-split,
+body.is-static #btn-multiplayer,
+body.is-static #btn-galaxy { display: none; }
 #pwa-offline-badge {
     color: var(--yellow); border: 1px solid var(--yellow);
     background: transparent; border-radius: 5px; font-size: 11px; padding: 1px 7px; cursor: default;

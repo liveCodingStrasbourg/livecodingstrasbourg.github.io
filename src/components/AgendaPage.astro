@@ -1,0 +1,191 @@
+---
+// The agenda (FR and EN, see pages/agenda.astro and pages/en/agenda.astro): upcoming events, then past
+// events grouped by year, with type filters (workshops, Chaos Labs, concerts, others).
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { useTranslations } from '../i18n';
+import { isUpcoming, splitLocation } from '../lib/events';
+import EventCover from './EventCover.astro';
+import FriseHeading from './FriseHeading.astro';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const t = useTranslations(lang);
+const base = fr ? '' : '/en';
+
+const allEvents = await getCollection('agenda');
+const byDate = (a: any, b: any) => new Date(a.data.date).getTime() - new Date(b.data.date).getTime();
+const upcoming = allEvents.filter(e => isUpcoming(e.data.date)).sort(byDate);
+const past = allEvents.filter(e => !isUpcoming(e.data.date)).sort((a, b) => byDate(b, a));
+const years = [...new Set(past.map(e => new Date(e.data.date).getFullYear()))];
+
+const typeLabel: Record<string, string> = {
+  'chaos-lab': 'Chaos Lab',
+  atelier: fr ? 'Atelier' : 'Workshop',
+  concert: 'Concert',
+  jam: 'Jam',
+  other: fr ? 'Autre' : 'Other',
+};
+// Filter groups: jams and "other" share one button.
+const group = (type: string) => (type === 'jam' || type === 'other' ? 'other' : type);
+const filters = [
+  ['all', fr ? 'Tout' : 'All'],
+  ['atelier', fr ? 'Ateliers' : 'Workshops'],
+  ['chaos-lab', 'Chaos Labs'],
+  ['concert', 'Concerts'],
+  ['other', fr ? 'Jams et autres' : 'Jams & more'],
+].filter(([key]) => key === 'all' || allEvents.some(e => group(e.data.type) === key));
+
+// Cards stay short: the place's name only, the description cut to a few lines (full text on the event
+// page), and at most 3 tags, without the one repeating the type ("Workshop" or "atelier").
+const cardTags = (ev: { data: { type: string; tags?: string[] } }) =>
+  (ev.data.tags ?? []).filter(tag => ![typeLabel[ev.data.type] ?? '', ev.data.type].some(x => x.toLowerCase() === tag.toLowerCase())).slice(0, 3);
+
+// A workshop whose subtitle gives its theme ("Thème : le 8 bit") shows the theme as the card title,
+// and its generic title ("Atelier livecoding au Shadok") underneath.
+const themeOf = (subtitle?: string) => subtitle?.match(/^(?:Th[eè]me)\s*:\s*(.+)$/i)?.[1];
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+function card(ev: any) {
+  const pick = (frValue: any, enValue: any) => (!fr && enValue ? enValue : frValue);
+  let title = pick(ev.data.title, ev.data.title_en);
+  let subtitle = pick(ev.data.subtitle, ev.data.subtitle_en);
+  const theme = themeOf(subtitle);
+  if (theme) { subtitle = title; title = cap(theme); }
+  const desc = pick(ev.data.description, ev.data.description_en);
+  const dateStr = new Date(ev.data.date).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const venue = ev.data.location ? splitLocation(ev.data.location)!.venue : '';
+  return { title, subtitle, desc, dateStr, venue, href: `${base}/agenda/${ev.id}`, kind: group(ev.data.type) };
+}
+---
+<Base title={t('agenda.title')}>
+  <div class="page-header">
+    <h1>{t('agenda.title')}</h1>
+    <p class="agenda-subscribe">
+      <a href="webcal://livecodingstrasbourg.github.io/agenda.ics">📅 {fr ? "S'abonner au calendrier" : 'Subscribe to the calendar'}</a>
+      · <a href="/agenda.ics" download>{fr ? 'fichier .ics' : '.ics file'}</a>
+      <span>{fr
+        ? 'Google Agenda, Apple, Thunderbird, téléphone : les nouveaux évènements arrivent tout seuls.'
+        : 'Google Calendar, Apple, Thunderbird, phone: new events show up by themselves.'}</span>
+    </p>
+  </div>
+
+  <div class="agenda-filters" role="group" aria-label={fr ? 'Filtrer par type' : 'Filter by type'}>
+    {filters.map(([key, label], i) => (
+      <button type="button" data-filter={key} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
+    ))}
+  </div>
+
+  <div class="agenda-section">
+    <FriseHeading label={fr ? 'À venir' : 'Upcoming'} />
+    {upcoming.length === 0 ? (
+      <p style="color:var(--muted)">{t('agenda.empty')}</p>
+    ) : (
+      <div class="chaos-grid">
+        {upcoming.map(ev => {
+          const c = card(ev);
+          return (
+            <a href={c.href} class="card" data-kind={c.kind}>
+              <EventCover event={ev} alt={c.title} />
+              <div class="card__body">
+                <div class="card__meta">
+                  {c.dateStr}
+                  {ev.data.time_start ? ` — ${ev.data.time_start}${ev.data.time_end ? ` – ${ev.data.time_end}` : ''}` : ''}
+                  {ev.data.duration ? ` — ${ev.data.duration}` : ''}
+                  {c.venue ? ` — ${c.venue}` : ''}
+                </div>
+                <div class="card__title">{c.title}</div>
+                {c.subtitle && <div class="card__subtitle">{c.subtitle}</div>}
+                <p class="card__desc">{c.desc}</p>
+                <span class="tag">{typeLabel[ev.data.type] ?? ev.data.type}</span>
+                {cardTags(ev).map((tag: string) => <span class="tag">{tag}</span>)}
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    )}
+    <p class="agenda-none" hidden>{fr ? 'Rien de ce type à venir pour le moment.' : 'Nothing of this kind coming up yet.'}</p>
+  </div>
+
+  {past.length > 0 && <FriseHeading label={fr ? 'Événements passés' : 'Past events'} />}
+  {years.map(year => (
+    <div class="agenda-section agenda-year">
+      <h2 class="agenda-year__title">{year}</h2>
+      <div class="chaos-grid">
+        {past.filter(ev => new Date(ev.data.date).getFullYear() === year).map(ev => {
+          const c = card(ev);
+          return (
+            <a href={c.href} class="card card--past" data-kind={c.kind}>
+              <EventCover event={ev} alt={c.title} />
+              <div class="card__body">
+                <div class="card__meta">{c.dateStr}{c.venue ? ` — ${c.venue}` : ''}</div>
+                <div class="card__title">{c.title}</div>
+                {c.subtitle && <div class="card__subtitle">{c.subtitle}</div>}
+                {ev.data.participants?.length > 0 && (
+                  <div class="card__people">{ev.data.participants.join(', ')}</div>
+                )}
+                <div style="margin-top:0.4rem">
+                  <span class="tag">{typeLabel[ev.data.type] ?? ev.data.type}</span>
+                  {cardTags(ev).map((tag: string) => <span class="tag">{tag}</span>)}
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  ))}
+</Base>
+
+<script is:inline>
+  // Type filter: shows only the cards of one kind, hides the years left empty. The choice is kept in the URL (#atelier).
+  (() => {
+    const buttons = [...document.querySelectorAll('.agenda-filters button')];
+    const apply = key => {
+      if (!buttons.some(b => b.dataset.filter === key)) key = 'all';
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
+      document.querySelectorAll('.agenda-section').forEach(section => {
+        const cards = [...section.querySelectorAll('.card[data-kind]')];
+        cards.forEach(c => { c.hidden = key !== 'all' && c.dataset.kind !== key; });
+        const empty = cards.length > 0 && cards.every(c => c.hidden);
+        if (section.classList.contains('agenda-year')) section.hidden = empty;
+        const none = section.querySelector('.agenda-none');
+        if (none) none.hidden = !empty;
+      });
+    };
+    buttons.forEach(b => b.addEventListener('click', () => {
+      const key = b.dataset.filter;
+      history.replaceState(null, '', key === 'all' ? location.pathname : '#' + key);
+      apply(key);
+    }));
+    apply(location.hash.slice(1) || 'all');
+  })();
+</script>
+
+<style>
+  .agenda-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.6rem; }
+  .agenda-filters button {
+    font: inherit; font-size: 0.82rem; cursor: pointer; padding: 0.2rem 0.6rem;
+    color: var(--fg); background: var(--bg); border: 2px solid var(--line);
+  }
+  .agenda-filters button:hover { border-color: var(--accent); }
+  .agenda-filters button[aria-pressed="true"] {
+    color: #000; background: var(--toplap-yellow); border-color: #000; box-shadow: 3px 3px 0 var(--pop-2);
+  }
+  .agenda-year__title {
+    font-size: 1.1rem; margin: 1.6rem 0 0.8rem; padding-bottom: 0.2rem; border-bottom: 2px solid var(--line);
+  }
+  .agenda-year:first-of-type .agenda-year__title { margin-top: 0.4rem; }
+  .card--past { opacity: 0.72; }
+  .card[hidden], .agenda-section[hidden] { display: none; }
+  .card__desc {
+    font-size: 0.85rem; margin: 0.3rem 0 0.5rem; color: var(--muted);
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden;
+  }
+  .card__people {
+    font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  }
+</style>

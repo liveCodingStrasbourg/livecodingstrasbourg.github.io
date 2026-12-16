@@ -94,6 +94,7 @@ const navLinks = [
           <span class="theme-toggle__to-dark">{lang === 'fr' ? 'Sombre' : 'Dark'}</span>
         </button>
         {altPath && <a href={altPath} class="lang-switch">{otherLangLabel}</a>}
+        <button type="button" class="site-search__toggle" aria-controls="site-search-input" aria-expanded="false" aria-label={lang === 'fr' ? 'Rechercher' : 'Search'}>🔍</button>
       </div>
     </div>
     <nav class="site-nav" aria-label="Navigation principale">
@@ -180,6 +181,13 @@ const navLinks = [
         render();
       };
       input.addEventListener('focus', load, { once: true });
+      const toggle = document.querySelector('.site-search__toggle');
+      toggle?.addEventListener('click', () => {
+        const header = toggle.closest('.site-header');
+        const open = header.classList.toggle('search-open');
+        toggle.setAttribute('aria-expanded', String(open));
+        if (open) input.focus();
+      });
       input.addEventListener('input', search);
       input.addEventListener('keydown', e => {
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {

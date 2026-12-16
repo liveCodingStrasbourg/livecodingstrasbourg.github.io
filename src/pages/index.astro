@@ -30,18 +30,24 @@ const upcoming = (await getCollection('agenda')).filter(e => isUpcoming(e.data.d
   <OpenCallNote lang="fr" />
 
   <FriseHeading label={lang === 'fr' ? 'Qui sommes-nous ?' : 'Who we are'} />
-  <p style="line-height:1.7">
-    <strong>TOPLAP Strasbourg</strong> est une association à but non lucratif dédiée à la <strong>création numérique innovante sous toutes ses formes</strong>. Ancrée dans le réseau international <strong>TOPLAP</strong> (<em>The Organisation for the Promotion of Live Algorithm Programming</em>), collectif mondial né en 2004 autour du <em>live coding</em>, elle en partage l'esprit tout en portant une ambition plus large : faire vivre à Strasbourg un foyer de l'art numérique dans sa diversité.
+  <p class="home-intro">
+    <strong>TOPLAP Strasbourg</strong> est une association qui fait vivre à Strasbourg le <em>live coding</em> (écrire du code en direct, projeté à l'écran, pour créer sons et images devant le public) et l'art numérique sous toutes ses formes. Concerts, Chaos Labs et ateliers ouverts à tous les niveaux : on y partage outils, codes et savoir-faire.
   </p>
-  <p style="line-height:1.7">
-    Le <em>live coding</em> — écrire et modifier du code en temps réel, souvent projeté à l'écran, pour générer sons et images devant le public — est l'une de nos pratiques fondatrices. Mais nous ne nous y limitons pas : performance audiovisuelle, VJing et arts visuels, scénographie innovante, installations et dispositifs participatifs, où le public n'est pas seulement spectateur mais partie prenante de l'œuvre.
-  </p>
-  <p style="line-height:1.7">
-    Deux engagements traversent toutes nos activités : la <strong>culture libre et l'open source</strong> — partage des outils, des codes sources et des savoir-faire — et la <strong>transmission</strong>, par l'éducation, la formation et la médiation, pour rendre la création numérique accessible à toutes et à tous. L'association réunit artistes, VJ, développeurs, musiciens, plasticiens, scénographes, enseignants, curieux et amateurs autour de l'art numérique et de l'expérimentation.
-  </p>
-  <p style="line-height:1.7;color:var(--muted);font-size:0.9rem">
-    Nos rendez-vous réguliers — les <strong>Chaos Labs</strong> — rassemblent live codeurs, VJ et public dans une logique d'algorave : code projeté, musique générée en direct, image en temps réel. Entre deux soirées, des <strong>ateliers</strong> ouverts à tous les niveaux font vivre la transmission au quotidien.
-  </p>
+  <details class="home-more">
+    <summary>En savoir plus sur l'association</summary>
+    <p>
+      <strong>TOPLAP Strasbourg</strong> est une association à but non lucratif dédiée à la <strong>création numérique innovante sous toutes ses formes</strong>. Ancrée dans le réseau international <strong>TOPLAP</strong> (<em>The Organisation for the Promotion of Live Algorithm Programming</em>), collectif mondial né en 2004 autour du <em>live coding</em>, elle en partage l'esprit tout en portant une ambition plus large : faire vivre à Strasbourg un foyer de l'art numérique dans sa diversité.
+    </p>
+    <p>
+      Le <em>live coding</em> — écrire et modifier du code en temps réel, souvent projeté à l'écran, pour générer sons et images devant le public — est l'une de nos pratiques fondatrices. Mais nous ne nous y limitons pas : performance audiovisuelle, VJing et arts visuels, scénographie innovante, installations et dispositifs participatifs, où le public n'est pas seulement spectateur mais partie prenante de l'œuvre.
+    </p>
+    <p>
+      Deux engagements traversent toutes nos activités : la <strong>culture libre et l'open source</strong> — partage des outils, des codes sources et des savoir-faire — et la <strong>transmission</strong>, par l'éducation, la formation et la médiation, pour rendre la création numérique accessible à toutes et à tous. L'association réunit artistes, VJ, développeurs, musiciens, plasticiens, scénographes, enseignants, curieux et amateurs autour de l'art numérique et de l'expérimentation.
+    </p>
+    <p>
+      Nos rendez-vous réguliers — les <strong>Chaos Labs</strong> — rassemblent live codeurs, VJ et public dans une logique d'algorave : code projeté, musique générée en direct, image en temps réel. Entre deux soirées, des <strong>ateliers</strong> ouverts à tous les niveaux font vivre la transmission au quotidien.
+    </p>
+  </details>
 
   <HomeValues lang={lang} />
 
@@ -77,11 +83,12 @@ const upcoming = (await getCollection('agenda')).filter(e => isUpcoming(e.data.d
     </details>
   </div>
 
-  <hr />
-
-  <p style="font-size:0.85rem;color:var(--muted)">
-    <a href="/agenda">→ {t('nav.agenda')}</a> &nbsp;
-    <a href="/artists">→ {t('nav.artists')}</a> &nbsp;
-    <a href="/lab">→ Lab</a>
-  </p>
 </Base>
+
+<style>
+  .home-intro { font-size: 1.08rem; line-height: 1.7; max-width: 72ch; }
+  .home-more { margin: -0.2rem 0 1.4rem; max-width: 72ch; }
+  .home-more summary { cursor: pointer; color: var(--accent); font-size: 0.88rem; }
+  .home-more[open] summary { margin-bottom: 0.8rem; }
+  .home-more p { line-height: 1.7; }
+</style>

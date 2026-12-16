@@ -47,7 +47,7 @@ const isNext = featured === upcoming[0];
 {others.length > 0 && (
   <div class="home-dates">
     <div class="home-dates__label">{fr ? 'Aussi au programme' : 'Also coming up'}</div>
-    <ul>
+    <ul class="home-events__list">
       {others.map((ev, i) => (
         <li style={`--pop: var(--pop-${(i % 5) + 3})`}>
           <a href={`${base}${ev.id}`}>

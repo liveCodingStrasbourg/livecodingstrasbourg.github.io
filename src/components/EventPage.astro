@@ -27,6 +27,9 @@ const title = pick(data.title, data.title_en);
 const subtitle = pick(data.subtitle, data.subtitle_en);
 const details = pick(data.details, data.details_en);
 const desc = pick(data.description, data.description_en);
+// With a detailed text, the description would repeat it: the lead keeps only its first sentence.
+const firstSentence = (text: string) => text.match(/^.+?[.!?…](?=\s|$)/s)?.[0] ?? text;
+const lead = details ? firstSentence(desc) : desc;
 const short = await shortLinkFor(event.id);
 const upcoming = isUpcoming(data.date);
 const label = (fr_: string, en: string) => (fr ? fr_ : en);
@@ -60,7 +63,7 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
     </p>
   )}
 
-  <p class="event-lead">{desc}</p>
+  <p class="event-lead">{lead}</p>
 
   {details && (
     <div class="event-details">

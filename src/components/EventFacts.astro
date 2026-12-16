@@ -1,5 +1,5 @@
 ---
-// Event page: the key facts in one box (when, what time, where, how much).
+// Event page: the key facts in one box: date · time · price on one line, then the place and its links.
 import { splitLocation } from '../lib/events';
 import { venueFor } from '../lib/venues';
 
@@ -18,59 +18,33 @@ const map = data.location ? `https://www.openstreetmap.org/search?query=${encode
 const venue = venueFor(data.location);
 const price = !fr && data.price_en ? data.price_en : data.price;
 ---
-<dl class="event-facts">
-  <div class="event-facts__item" style="--pop: var(--pop-1)">
-    <dt>{fr ? 'Quand' : 'When'}</dt>
-    <dd>{date}</dd>
-  </div>
-  {time && (
-    <div class="event-facts__item" style="--pop: var(--pop-2)">
-      <dt>{fr ? 'Horaire' : 'Time'}</dt>
-      <dd>{time}</dd>
-    </div>
-  )}
+<div class="event-facts">
+  <p class="event-facts__when">{date}{time && <> · {time}</>}{price && <> · {price}</>}</p>
   {place && (
-    <div class="event-facts__item event-facts__item--wide" style="--pop: var(--pop-3)">
-      <dt>{fr ? 'Où' : 'Where'}</dt>
-      <dd>
-        <strong>{place.venue}</strong>
-        {place.address && <span class="event-facts__address">{place.address}</span>}
-        {venue?.transit && <span class="event-facts__transit">🚋 {venue.transit[lang]}</span>}
-        <span class="event-facts__links">
-          <a href={map} target="_blank" rel="noopener noreferrer">{fr ? 'Plan ↗' : 'Map ↗'}</a>
-          <a href="https://www.cts-strasbourg.eu/" target="_blank" rel="noopener noreferrer">{fr ? 'Itinéraire CTS ↗' : 'CTS journey planner ↗'}</a>
-          {venue?.access && <a href={venue.access} target="_blank" rel="noopener noreferrer">{fr ? 'Accessibilité ↗' : 'Accessibility ↗'}</a>}
-          {venue?.site && <a href={venue.site} target="_blank" rel="noopener noreferrer">{fr ? 'Site du lieu ↗' : 'Venue website ↗'}</a>}
-        </span>
-      </dd>
+    <div class="event-facts__where">
+      <strong>{place.venue}</strong>
+      {place.address && <span class="event-facts__address">{place.address}</span>}
+      {venue?.transit && <span class="event-facts__transit">🚋 {venue.transit[lang]}</span>}
+      <span class="event-facts__links">
+        <a href={map} target="_blank" rel="noopener noreferrer">{fr ? 'Plan ↗' : 'Map ↗'}</a>
+        <a href="https://www.cts-strasbourg.eu/" target="_blank" rel="noopener noreferrer">{fr ? 'Itinéraire CTS ↗' : 'CTS journey planner ↗'}</a>
+        {venue?.access && <a href={venue.access} target="_blank" rel="noopener noreferrer">{fr ? 'Accessibilité ↗' : 'Accessibility ↗'}</a>}
+        {venue?.site && <a href={venue.site} target="_blank" rel="noopener noreferrer">{fr ? 'Site du lieu ↗' : 'Venue website ↗'}</a>}
+      </span>
     </div>
   )}
-  {price && (
-    <div class="event-facts__item" style="--pop: var(--pop-4)">
-      <dt>{fr ? 'Entrée' : 'Entry'}</dt>
-      <dd>{price}</dd>
-    </div>
-  )}
-</dl>
+</div>
 
 <style>
   .event-facts {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px;
-    margin: 0 0 1.6rem; padding: 0;
+    margin: 0 0 1.6rem; padding: 0.7rem 0.9rem 0.8rem; max-width: 72ch;
+    border: 2px solid var(--line); border-top: var(--px) solid var(--pop-1);
+    box-shadow: 3px 3px 0 var(--pop-3); background: var(--bg);
   }
-  .event-facts__item {
-    margin: 0; padding: 0.6rem 0.8rem 0.7rem;
-    border: 2px solid var(--line); border-top: var(--px) solid var(--pop);
-    box-shadow: 3px 3px 0 var(--pop); background: var(--bg);
-  }
-  .event-facts__item--wide { grid-column: span 2; }
-  @media (max-width: 520px) { .event-facts__item--wide { grid-column: auto; } }
-  .event-facts dt {
-    font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.2rem;
-  }
-  .event-facts dd { margin: 0; font-weight: bold; line-height: 1.4; }
-  .event-facts dd::first-letter { text-transform: uppercase; }
-  .event-facts__address { display: block; font-weight: normal; font-size: 0.82rem; color: var(--muted); }
-  .event-facts__transit { display: block; margin-top: 0.3rem; font-weight: normal; font-size: 0.82rem; }
-  .event-facts__links { display: flex; flex-wrap: wrap; gap: 0.1rem 0.8rem; margin-top: 0.35rem; font-size: 0.78rem; font-weight: normal; }
+  .event-facts__when { margin: 0; font-family: var(--font-mono); font-weight: bold; line-height: 1.45; }
+  .event-facts__when::first-letter { text-transform: uppercase; }
+  .event-facts__where { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px dashed var(--line); line-height: 1.4; }
+  .event-facts__address { display: block; font-size: 0.82rem; color: var(--muted); }
+  .event-facts__transit { display: block; margin-top: 0.3rem; font-size: 0.82rem; }
+  .event-facts__links { display: flex; flex-wrap: wrap; gap: 0.1rem 0.8rem; margin-top: 0.35rem; font-size: 0.78rem; }
 </style>

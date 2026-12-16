@@ -24,6 +24,9 @@ participants:
   - 520STill
   - Aurélie Verdun (scénographie)
 teaser: "/videos/2026-12-18-teaser-concert.mp4"
+links:
+  - label: "Explorer la soirée : teaser interactif / Explore the night: interactive teaser"
+    url: "/lab/chaoslab14/"
 cover_image: "/images/events/2026-12-18-concert-flyer.webp"
 tools:
   - Hydra

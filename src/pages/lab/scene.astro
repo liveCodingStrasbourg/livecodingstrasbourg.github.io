@@ -85,7 +85,10 @@
     import { joinRoom } from '/lab/vendor/trystero-0.26.0.mjs';
     import qrcode from '/lab/vendor/qrcode-generator-2.0.4.mjs';
 
-    const APP = { appId: 'toplap-strasbourg-live' };
+    // Large public Nostr relays, chosen rather than Trystero's random pick (several of its defaults are down or
+    // refuse these messages, and phones then never find the scene). Same list on both pages.
+    const RELAYS = ['wss://nos.lol', 'wss://relay.primal.net', 'wss://nostr.mom', 'wss://relay.snort.social'];
+    const APP = { appId: 'toplap-strasbourg-live', relayConfig: { urls: RELAYS } };
     const SHARDS = 8;
     const $ = id => document.getElementById(id);
     const mem = $('memory'), live = $('live');

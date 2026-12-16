@@ -40,8 +40,10 @@ export function initWorkshopWS(url = RELAY_URL) {
     _connectWS();
 }
 
-// Auto-connect to relay on module load
-initWorkshopWS();
+// Auto-connect to the local relay on module load, except in the static web build (wfd-host=static):
+// there no relay runs on the visitor's machine, and the retries would fail every 3 s (and make recent
+// Chrome ask for local network access). The BroadcastChannel still works there.
+if (document.querySelector('meta[name="wfd-host"]')?.content !== 'static') initWorkshopWS();
 
 function _connectWS() {
     if (!_wsUrl) return;

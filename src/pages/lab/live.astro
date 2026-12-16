@@ -40,7 +40,10 @@
   <script is:inline type="module">
     import { joinRoom, selfId } from '/lab/vendor/trystero-0.26.0.mjs';
 
-    const APP = { appId: 'toplap-strasbourg-live' };
+    // Large public Nostr relays, chosen rather than Trystero's random pick (several of its defaults are down or
+    // refuse these messages, and phones then never find the scene). Same list on both pages.
+    const RELAYS = ['wss://nos.lol', 'wss://relay.primal.net', 'wss://nostr.mom', 'wss://relay.snort.social'];
+    const APP = { appId: 'toplap-strasbourg-live', relayConfig: { urls: RELAYS } };
     const SHARDS = 8;
     const room = (decodeURIComponent(location.hash.slice(1)) || 'live').replace(/[^\w-]/g, '').slice(0, 40) || 'live';
     const shard = Math.floor(Math.random() * SHARDS);

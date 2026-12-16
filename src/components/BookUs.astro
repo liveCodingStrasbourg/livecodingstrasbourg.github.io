@@ -23,8 +23,8 @@ const offers = fr ? [
 ];
 
 const audiences = fr
-  ? ['Écoles, collèges, lycées, universités', 'Médiathèques et tiers-lieux', 'Festivals, salles de concert, lieux culturels', 'Associations, MJC, centres socioculturels']
-  : ['Schools and universities', 'Media libraries and community spaces', 'Festivals, concert venues, arts centres', 'Associations and youth and community centres'];
+  ? ['Écoles, collèges, lycées, universités', 'Écoles d’ingénieurs et d’informatique', 'Médiathèques et tiers-lieux', 'Festivals, salles de concert, lieux culturels', 'Associations, MJC, centres socioculturels', 'Entreprises : séminaires, team building, événements', 'Événements privés']
+  : ['Schools and universities', 'Engineering and computing schools', 'Media libraries and community spaces', 'Festivals, concert venues, arts centres', 'Associations and youth and community centres', 'Companies: seminars, team building, events', 'Private events'];
 
 const needs = fr ? [
   ['Ateliers', 'une salle avec des tables et des prises, idéalement un vidéoprojecteur et du wifi. Les participant·es viennent avec un ordinateur portable et un casque ; sinon, parlons-en.'],
@@ -43,8 +43,8 @@ const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${en
 <Base
   title={fr ? 'Nous inviter' : 'Book us'}
   description={fr
-    ? 'Inviter TOPLAP Strasbourg : ateliers d’initiation au live coding, concerts, mapping et installations participatives, démos. Pour écoles, médiathèques, festivals et lieux.'
-    : 'Book TOPLAP Strasbourg: beginner live coding workshops, concerts, mapping and participatory installations, demos. For schools, media libraries, festivals and venues.'}
+    ? 'Inviter TOPLAP Strasbourg : ateliers d’initiation au live coding, concerts, mapping et installations participatives, démos. Pour écoles, médiathèques, festivals, lieux, entreprises et événements privés.'
+    : 'Book TOPLAP Strasbourg: beginner live coding workshops, concerts, mapping and participatory installations, demos. For schools, media libraries, festivals, venues, companies and private events.'}
 >
   <div class="page-header">
     <h1>{fr ? 'Nous inviter' : 'Book us'}</h1>
@@ -69,8 +69,8 @@ const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${en
       <FriseHeading label={fr ? 'Pour qui' : 'For whom'} />
       <ul class="book-list">{audiences.map(a => <li>{a}</li>)}</ul>
       <p class="book-note">{fr
-        ? <>Déjà fait : un cycle d’ateliers au Shadok, des initiations tous publics, et les Chaos Labs depuis 2022. <a href="/agenda">Voir l’agenda →</a></>
-        : <>Already done: a workshop series at Le Shadok, beginner sessions open to all, and the Chaos Labs since 2022. <a href="/en/agenda">See the agenda →</a></>}</p>
+        ? <>Déjà fait, depuis 2016 : des ateliers à l’Elastic Bar, au Shadok, à la Pérestroïka et à La Grenze ; en médiathèques, en école d’ingénieurs et d’informatique (Epitech Mulhouse), en entreprise et en privé ; hors de Strasbourg, à l’Open Bidouille de Mutzig, à Tübingen, à la Zone 51 de Sélestat et jusqu’à Riga ; et les Chaos Labs depuis 2022. <a href="/agenda">Voir l’agenda →</a></>
+        : <>Already done, since 2016: workshops at Elastic Bar, Le Shadok, La Pérestroïka and La Grenze; in media libraries, at an engineering and computing school (Epitech Mulhouse), for companies and private events; outside Strasbourg, at Open Bidouille in Mutzig, in Tübingen, at Zone 51 in Sélestat and as far as Riga; and the Chaos Labs since 2022. <a href="/en/agenda">See the agenda →</a></>}</p>
     </section>
     <section>
       <FriseHeading label={fr ? 'Ce qu’il nous faut' : 'What we need'} />

@@ -12,6 +12,11 @@ const agenda = defineCollection({
     time_end: z.string().optional(),
     duration: z.string().optional(),
     location: z.string().optional(),
+    // The room inside the venue ("Cybergrange"), shown after its name.
+    room: z.string().optional(),
+    room_en: z.string().optional(),
+    // An interactive page made for the event (a teaser to explore): a big button on its page and on the homepage.
+    explore: z.string().optional(),
     // Entry price, shown in the event's key facts ("Prix libre", "3€++"…).
     price: z.string().optional(),
     price_en: z.string().optional(),

@@ -33,6 +33,7 @@ const upcoming = (await getCollection('agenda')).filter(e => isUpcoming(e.data.d
   <p class="home-intro">
     <strong>TOPLAP Strasbourg</strong> is an association that brings <em>live coding</em> (writing code live, projected on screen, to make sound and images in front of an audience) and digital art in all its forms to Strasbourg. Concerts, Chaos Labs and workshops open to all levels: we share tools, code and know-how.
   </p>
+  <p class="home-partner">Partner: <a href="https://www.shadok.strasbourg.eu/" target="_blank" rel="noopener noreferrer">Le Shadok ↗</a>, Strasbourg’s digital factory. We enjoy working there, thinking things through together and growing our partnership around digital art: workshops, concerts, and what comes next.</p>
   <details class="home-more">
     <summary>More about the association</summary>
     <p>
@@ -87,6 +88,7 @@ const upcoming = (await getCollection('agenda')).filter(e => isUpcoming(e.data.d
 
 <style>
   .home-intro { font-size: 1.08rem; line-height: 1.7; max-width: 72ch; }
+  .home-partner { max-width: 72ch; font-size: 0.92rem; padding-left: 0.8rem; border-left: var(--px) solid var(--pop-3); }
   .home-more { margin: -0.2rem 0 1.4rem; max-width: 72ch; }
   .home-more summary { cursor: pointer; color: var(--accent); font-size: 0.88rem; }
   .home-more[open] summary { margin-bottom: 0.8rem; }

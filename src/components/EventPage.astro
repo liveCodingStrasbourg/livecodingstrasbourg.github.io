@@ -54,6 +54,16 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
 
   <EventFacts data={data} lang={lang} />
 
+  {data.explore && (
+    <a href={data.explore} class="event-explore">
+      <span class="event-explore__play" aria-hidden="true">▶</span>
+      <span>
+        <strong>{label('Explorer la soirée', 'Explore the night')}</strong>
+        <span class="event-explore__sub">{label('Un teaser interactif : bougez la souris, vous jouez les visuels.', 'An interactive teaser: move the mouse, you play the visuals.')}</span>
+      </span>
+    </a>
+  )}
+
   {upcoming && (
     <p class="event-charter">
       <span class="event-charter__icon" aria-hidden="true">♥</span>
@@ -156,6 +166,14 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
 
 <style>
   .event-head { margin-bottom: 1.2rem; }
+  .event-explore {
+    display: flex; gap: 0.9rem; align-items: center; max-width: 72ch; margin: -0.6rem 0 1.6rem; padding: 0.8rem 1rem;
+    color: #000; background: var(--toplap-yellow); border: 2px solid #000; box-shadow: 4px 4px 0 var(--pop-2); text-decoration: none;
+  }
+  .event-explore:hover { box-shadow: 6px 6px 0 var(--pop-3); transform: translate(-1px, -1px); }
+  .event-explore__play { flex: none; display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; background: #000; color: var(--toplap-yellow); font-size: 1.1rem; }
+  .event-explore strong { display: block; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .event-explore__sub { display: block; font-size: 0.85rem; font-family: var(--font-text); }
   .event-head__type {
     display: inline-block; margin-bottom: 0.6rem; padding: 0.05rem 0.5rem;
     font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: bold;

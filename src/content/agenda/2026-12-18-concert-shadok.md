@@ -8,6 +8,8 @@ time_end: "22:00"
 price: "Prix libre"
 price_en: "Pay what you want"
 location: "Le Shadok, 25 Presqu'île André Malraux, 67100 Strasbourg"
+room: "Cybergrange"
+explore: "/lab/chaoslab14/"
 description: "Une soirée de concerts au Shadok autour des arts visuels, de la musique d'oscilloscope et du live coding : du code projeté, des sons et des images fabriqués en direct, devant vous."
 description_en: "A night of concerts at Le Shadok around visual art, oscilloscope music and live coding: projected code, sound and images made live, right in front of you."
 details: |
@@ -24,9 +26,6 @@ participants:
   - 520STill
   - Aurélie Verdun (scénographie)
 teaser: "/videos/2026-12-18-teaser-concert.mp4"
-links:
-  - label: "Explorer la soirée : teaser interactif / Explore the night: interactive teaser"
-    url: "/lab/chaoslab14/"
 cover_image: "/images/events/2026-12-18-concert-flyer.webp"
 tools:
   - Hydra

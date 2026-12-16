@@ -133,6 +133,8 @@ time_end: "22h"                                         # optional
 duration: "21h++"                                       # optional, free text, instead of times
 location: "Le Shadok, 25 Presqu'île André Malraux, 67100 Strasbourg"   # optional
 price: "Prix libre"                                     # optional – entry, shown in the info boxes
+room: "Cybergrange"                                     # optional – the room inside the venue, after its name (room_en too)
+explore: "/lab/chaoslab14/"                             # optional – an interactive page for the event: a big button on its page and on the homepage
 price_en: "Pay what you want"                           # optional
 subtitle: "Thème : les filtres"                         # optional, shown in orange under the title
 subtitle_en: "Theme: filters"                           # optional

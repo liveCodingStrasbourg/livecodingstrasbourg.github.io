@@ -85,6 +85,16 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
     </div>
   )}
 
+  {data.after && (
+    <a href={data.after.href} class="event-after">
+      <span class="event-after__arrow" aria-hidden="true">→</span>
+      <span>
+        <strong>{pick(data.after.label, data.after.label_en)}</strong>
+        {data.after.sub && <span class="event-after__sub">{pick(data.after.sub, data.after.sub_en)}</span>}
+      </span>
+    </a>
+  )}
+
   {data.teaser && <video class="event-teaser" src={data.teaser} poster={thumb(data.cover_image)} controls playsinline preload="none"></video>}
 
   {data.participants.length > 0 && <EventLineup participants={data.participants} lang={lang} upcoming={upcoming} />}
@@ -174,6 +184,14 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
   .event-explore__play { flex: none; display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; background: #000; color: var(--toplap-yellow); font-size: 1.1rem; }
   .event-explore strong { display: block; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.04em; }
   .event-explore__sub { display: block; font-size: 0.85rem; font-family: var(--font-text); }
+  .event-after {
+    display: flex; gap: 0.9rem; align-items: center; max-width: 72ch; margin: 0.4rem 0 1.6rem; padding: 0.8rem 1rem;
+    color: #ddd; background: #000; border: 2px solid #000; box-shadow: 4px 4px 0 var(--pop-2); text-decoration: none;
+  }
+  .event-after:hover { box-shadow: 6px 6px 0 var(--pop-3); transform: translate(-1px, -1px); }
+  .event-after__arrow { flex: none; font-size: 1.6rem; color: var(--toplap-yellow); }
+  .event-after strong { display: block; font-size: 1rem; }
+  .event-after__sub { display: block; font-size: 0.85rem; font-family: var(--font-text); color: #aaa; }
   .event-head__type {
     display: inline-block; margin-bottom: 0.6rem; padding: 0.05rem 0.5rem;
     font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: bold;

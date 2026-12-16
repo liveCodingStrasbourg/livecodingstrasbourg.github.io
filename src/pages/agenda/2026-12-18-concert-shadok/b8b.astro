@@ -1,0 +1,73 @@
+---
+// After our concert of 18 Dec 2026: our friends' party (B8B n°8), not an agenda event of ours.
+// Their text, as they wrote it (the 1-for-l and 0-for-o are on purpose). The address stays theirs to give.
+import Base from '../../../layouts/Base.astro';
+const ours = '/agenda/2026-12-18-concert-shadok/';
+const bits = [
+  ['000', 'DOCTOR BAKINSTOK', 'disques de dub && disques bizarres. 0rd0nnance i11isib1e, effets sec0ndaires garantis'],
+  ['001', 'RANDY EDGEWOOD EXPERIENCE', '1ive e1ectr0 FMR. Expérience n0n repr0ductib1e, même par 1ui'],
+  ['010', 'BLUTWAND', 'synthwave 1ive. Ça va saigner, jusqu\'aux murs'],
+  ['011', 'CYBERFLUTE', '1ive e1ectr0nic machines. Kein Scheiß, heute geht a11es f1öten'],
+  ['100', 'JOHN BOUCLE IS BOUCLED', 'm0utarde 1ive tech. while(true) ça dégage 1es sinus'],
+  ['101', 'IMALA', 'tech djset, SXBbebe. Imala, et un peu 1à'],
+  ['110', 'DREAMFISH', 'tech djset. Du rêve, des arêtes, zér0 fi1et'],
+  ['111', 'EVIY', 'tribe djset. Le bit de p0ids heavy'],
+];
+---
+<Base title="B8B n°8 : Un octet s'il vous plaît" description="Après notre concert au Shadok, le 18 décembre : la soirée B8B n°8 de nos ami·es, après 22h, jusqu'à 5h." image="/images/events/2026-12-18-b8b-affiche.webp">
+  <p style="font-size:0.82rem;margin-bottom:1.2rem">
+    <a href={ours}>← Concert au Shadok, 18 décembre</a>
+  </p>
+
+  <p class="b8b-note">Pas une soirée TOPLAP : celle de nos ami·es, juste après la nôtre. On joue au Shadok jusqu'à 22h ; après, la soirée continue chez eux, jusqu'à 5h. Texte et affiche : les leurs.</p>
+
+  <div class="b8b">
+    <img src="/images/events/2026-12-18-b8b-affiche.webp" alt="Affiche : Un octet s'il vous plaît, vendredi 18 décembre" class="b8b__poster" />
+    <div class="b8b__text">
+      <h1>BITTE EIN BYTE // UN OCTET S'IL VOUS PLAÎT</h1>
+      <p class="b8b__sub">B8B n°8, 1a der au dmnt d'0res</p>
+      <p><strong>VENDREDI 18 DÉCEMBRE, 21h-5h</strong> (8 heures, l'0ctet est c0mp1et)<br />Le f1y dit 19h. Le f1y a t0rt. Bug c0nnu, patché ici.<br />3 € + carte de membre</p>
+
+      <p>Achtung 1es binaires, 1es n0n-binaires, 1es hexadécimaux et t0us 1es autres !</p>
+      <p>Depuis 1e temps qu'0n v0us sert du bit à 1a canette, ben ça n0us fait un 0ctet t0ut r0nd. Huitième B8B, huit z0z0s aux machines, huit viei11es tr0nches recyc1ées sur 1e f1yer. S'isch kein Zufa11, s'isch Ka1kü1.</p>
+      <p>Et c'est le 18. Demande à ChatGPT (0u à que1qu'un qui sait c0mpter) :<br /><code>1 & 8 = 0</code> → y a p1us rien. Le dmnt d0rt.<br /><code>1 && 8 = true</code> → d0nc tu viens, y a pas de if.</p>
+
+      <h2>LES 8 BITS</h2>
+      <ul class="b8b__bits">
+        {bits.map(([n, name, what]) => <li><code>{n}</code> <strong>{name}</strong> : {what}</li>)}
+      </ul>
+
+      <h2>REAL TIME PR0ST-PR0CESSING</h2>
+      <p>CRISPR && W.S. == sp1iffs génératifs + c0cktai1s de pixe1s</p>
+
+      <h2>PRESS START</h2>
+      <p>PHOTOPHORE, Chapter 1 (Arcade RMX) : 1e jeu vidé0 en dém0, avec s0n auteur en vrai. Lâche ta canette, prends 1a manette</p>
+
+      <h2>V0RSPIEL</h2>
+      <p>Tu t'ennuies avant 21h ? N0s petits camarades de TOPLAP c0dent en direct au Shadok dès 19h : du s0n et des visue1s écrits 1igne par 1igne, des 0sci110s qui chantent, et 1es c0pains de CRASH SERVER dans 1a b0uc1e. Prix libre.<br />Ça finit à 22h, n0us 0n b00te à 21h. C'est pas un c0nf1it d'h0raire, c'est du mu1tithreading.<br /><a href={ours}>→ notre concert au Shadok</a></p>
+
+      <h2>RÄUMUNGSVERKAUF ! T0UT D0IT DISPARAÎTRE !</h2>
+      <p>2.5 € le bit, 4 balles l'0ctet. Les basses, 1es bières, tes tympans, ta dignité : rien ne sera repris ni échangé.</p>
+
+      <p>Dmntdaur, dmntdort, dmnt d'ores : 0n n'a jamais su 1'écrire, 0n a t0uj0urs su y a11er. Last B8B dans ces murs, un grand merci à ce11es et ceux qui 1es 0nt fait tenir, et n0us avec. Danke sehr, auf Wiedersehen.</p>
+
+      <p>L'adresse ? T0i-même tu sais, n0us 1e sach0ns.<br />bit.te8b.it<br />&lt;3 tfc titan tne m2r crews</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .b8b-note { max-width: 72ch; font-size: 0.9rem; color: var(--muted); border-left: var(--px) solid var(--pop-5); padding-left: 0.9rem; }
+  .b8b { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 2rem; align-items: start; margin-top: 1.4rem; }
+  .b8b__poster { width: 100%; height: auto; border: 2px solid #000; box-shadow: 4px 4px 0 var(--pop-2); position: sticky; top: 1rem; }
+  .b8b__text { max-width: 68ch; }
+  .b8b__text h1 { font-size: clamp(1.4rem, 3.5vw, 2rem); line-height: 1.15; }
+  .b8b__text h2 { font-size: 1rem; letter-spacing: 0.06em; margin: 1.6rem 0 0.4rem; }
+  .b8b__sub { color: var(--accent2); }
+  .b8b__bits { list-style: none; padding: 0; }
+  .b8b__bits li { margin: 0.35rem 0; }
+  @media (max-width: 760px) {
+    .b8b { grid-template-columns: 1fr; }
+    .b8b__poster { position: static; max-width: 24rem; }
+  }
+</style>

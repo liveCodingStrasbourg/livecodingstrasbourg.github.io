@@ -17,6 +17,8 @@ const agenda = defineCollection({
     room_en: z.string().optional(),
     // An interactive page made for the event (a teaser to explore): a big button on its page and on the homepage.
     explore: z.string().optional(),
+    // What comes next the same night (a friends' event): a link box under the details, to its own page.
+    after: z.object({ href: z.string(), label: z.string(), label_en: z.string().optional(), sub: z.string().optional(), sub_en: z.string().optional() }).optional(),
     // Entry price, shown in the event's key facts ("Prix libre", "3€++"…).
     price: z.string().optional(),
     price_en: z.string().optional(),

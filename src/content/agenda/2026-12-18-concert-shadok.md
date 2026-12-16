@@ -10,6 +10,12 @@ price_en: "Pay what you want"
 location: "Le Shadok, 25 Presqu'île André Malraux, 67100 Strasbourg"
 room: "Cybergrange"
 explore: "/lab/chaoslab14/"
+after:
+  href: "/agenda/2026-12-18-concert-shadok/b8b/"
+  label: "Et après 22h : B8B n°8, Un octet s'il vous plaît"
+  label_en: "And after 10 pm: B8B #8, Un octet s'il vous plaît"
+  sub: "Notre concert fini, la soirée continue chez nos ami·es, jusqu'à 5h."
+  sub_en: "Once our concert is over, the night goes on at our friends' party, until 5 am."
 description: "Une soirée de concerts au Shadok autour des arts visuels, de la musique d'oscilloscope et du live coding : du code projeté, des sons et des images fabriqués en direct, devant vous."
 description_en: "A night of concerts at Le Shadok around visual art, oscilloscope music and live coding: projected code, sound and images made live, right in front of you."
 details: |

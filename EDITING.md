@@ -135,6 +135,7 @@ location: "Le Shadok, 25 Presqu'île André Malraux, 67100 Strasbourg"   # optio
 price: "Prix libre"                                     # optional – entry, shown in the info boxes
 room: "Cybergrange"                                     # optional – the room inside the venue, after its name (room_en too)
 explore: "/lab/chaoslab14/"                             # optional – an interactive page for the event: a big button on its page and on the homepage
+after: { href: "/agenda/…/b8b/", label: "…", sub: "…" }   # optional – what comes next that night (a friends' event): a link box under the details (label_en / sub_en for English)
 price_en: "Pay what you want"                           # optional
 subtitle: "Thème : les filtres"                         # optional, shown in orange under the title
 subtitle_en: "Theme: filters"                           # optional

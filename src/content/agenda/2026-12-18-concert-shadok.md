@@ -69,6 +69,11 @@ photos:
   - "/images/chaos-labs/cl14-timo-merc-29.webp"
   - "/images/chaos-labs/cl14-timo-merc-30.webp"
   - "/images/chaos-labs/cl14-timo-merc-31.webp"
+links:
+  - label: "Dossier de presse (PDF)"
+    url: "/downloads/presse/chaos-lab-14-dossier-de-presse.pdf"
+  - label: "Press kit in English (PDF)"
+    url: "/downloads/presse/chaos-lab-14-press-kit-en.pdf"
 credits: "[Timo Merc](https://www.instagram.com/timo.merc)"
 tools:
   - Hydra

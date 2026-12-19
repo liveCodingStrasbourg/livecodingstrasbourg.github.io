@@ -19,7 +19,9 @@ const playable = all.filter(p => p.data.interactive && !isOpenCall(p))
   .map(p => ({ p, play: p.data.links.find(l => l.url.startsWith('/lab/'))?.url }))
   .filter(x => x.play)
   .sort((a, b) => a.p.data.title.localeCompare(b.p.data.title));
-const labUrl = (url: string) => (lang === 'en' ? '/en' : '') + url;
+// Only some Lab pages have an English version (src/pages/en/lab); the others, like webFoxDot, have one address.
+const enLab = new Set(Object.keys(import.meta.glob('../pages/en/lab/*.astro')).map(f => f.split('/').pop()!.replace('.astro', '')));
+const labUrl = (url: string) => (lang === 'en' && enLab.has(url.split('/')[2]) ? '/en' : '') + url;
 const others = all
   .filter(p => !isOpenCall(p) && !p.data.interactive && !(p.data.series && SERIES[p.data.series]))
   .sort((a, b) => a.data.title.localeCompare(b.data.title));
@@ -68,7 +70,7 @@ const deadlineStr = (d: Date) => d.toLocaleDateString(lang === 'fr' ? 'fr-FR' : 
       </div>
       <div class="project-series__items">
         {items.map(p => (
-          <a href={projectPath(p.id, lang)} class="card project-mini" id={p.id}>
+          <a href={projectPath(p.id, lang)} class="card project-mini" id={p.data.interactive ? undefined : p.id}>
             <div class="project-mini__body">
               <div class="card__title">{projectTitle(p, lang)}</div>
               {p.data.period && <div class="card__meta">{p.data.period}</div>}

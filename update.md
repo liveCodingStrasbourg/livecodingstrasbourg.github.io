@@ -31,7 +31,7 @@ the new site and `new-site` is no longer needed.
 
 ## 2. One-time setup on a computer
 
-You need **git** and **Node.js 22 or newer** (`node --version` to check).
+You need **git** and **Node.js 22.23 or newer** (`node --version` to check).
 
 ```sh
 git clone git@github.com:liveCodingStrasbourg/livecodingstrasbourg.github.io.git
@@ -158,7 +158,7 @@ Edit the text between the tags in the French file **and** its English twin:
 
 | | French | English |
 |---|---|---|
-| Homepage + FAQ | `src/pages/index.astro` | `src/pages/en/index.astro` |
+| Homepage + FAQ | `src/components/HomePage.astro` (`fr:`) | same file (`en:`) |
 | Charter | `src/pages/charte.astro` | `src/pages/en/charter.astro` |
 
 Only change words between `>` and `<`; leave the tags and anything in `{ }` alone.

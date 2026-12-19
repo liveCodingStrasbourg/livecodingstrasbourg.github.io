@@ -1,0 +1,125 @@
+---
+// The homepage (FR / and EN /en/): logo and calls to action, next events, who we are, values, questions.
+// The texts of both languages are in T, as HTML.
+import Base from '../layouts/Base.astro';
+import ToplapLogo from './ToplapLogo.astro';
+import FriseHeading from './FriseHeading.astro';
+import OpenCallNote from './OpenCallNote.astro';
+import HomeEvents from './HomeEvents.astro';
+import HomeValues from './HomeValues.astro';
+import { getLocalePath, useTranslations } from '../i18n';
+import { getCollection } from 'astro:content';
+import { isUpcoming } from '../lib/events';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const T = {
+  fr: {
+    events: `→ Prochains évènements`, join: `Nous rejoindre`, book: `Nous inviter`,
+    who: `Qui sommes-nous ?`,
+    intro: `<strong>TOPLAP Strasbourg</strong> est une association qui fait vivre à Strasbourg le <em>live coding</em> (écrire du code en direct, projeté à l'écran, pour créer sons et images devant le public) et l'art numérique sous toutes ses formes. Concerts, Chaos Labs et ateliers ouverts à tous les niveaux : on y partage outils, codes et savoir-faire.`,
+    partner: `Partenaire : <a href="https://www.shadok.strasbourg.eu/" target="_blank" rel="noopener noreferrer">le Shadok ↗</a>, fabrique du numérique à Strasbourg. Nous avons le plaisir d’y travailler, d’y poursuivre notre réflexion et d’y développer notre partenariat autour de l’art numérique : ateliers, concerts, et la suite.`,
+    more: `En savoir plus sur l'association`,
+    about: [
+      `<strong>TOPLAP Strasbourg</strong> est une association à but non lucratif dédiée à la <strong>création numérique innovante sous toutes ses formes</strong>. Ancrée dans le réseau international <strong>TOPLAP</strong> (<em>The Organisation for the Promotion of Live Algorithm Programming</em>), collectif mondial né en 2004 autour du <em>live coding</em>, elle en partage l'esprit tout en portant une ambition plus large : faire vivre à Strasbourg un foyer de l'art numérique dans sa diversité.`,
+      `Le <em>live coding</em> — écrire et modifier du code en temps réel, souvent projeté à l'écran, pour générer sons et images devant le public — est l'une de nos pratiques fondatrices. Mais nous ne nous y limitons pas : performance audiovisuelle, VJing et arts visuels, scénographie innovante, installations et dispositifs participatifs, où le public n'est pas seulement spectateur mais partie prenante de l'œuvre.`,
+      `Deux engagements traversent toutes nos activités : la <strong>culture libre et l'open source</strong> — partage des outils, des codes sources et des savoir-faire — et la <strong>transmission</strong>, par l'éducation, la formation et la médiation, pour rendre la création numérique accessible à toutes et à tous. L'association réunit artistes, VJ, développeurs, musiciens, plasticiens, scénographes, enseignants, curieux et amateurs autour de l'art numérique et de l'expérimentation.`,
+      `Nos rendez-vous réguliers — les <strong>Chaos Labs</strong> — rassemblent live codeurs, VJ et public dans une logique d'algorave : code projeté, musique générée en direct, image en temps réel. Entre deux soirées, des <strong>ateliers</strong> ouverts à tous les niveaux font vivre la transmission au quotidien.`,
+    ],
+    faqTitle: `Questions fréquentes`,
+    faq: [
+      [`Qu'est-ce que le live coding ?`,
+        `Le live coding est une pratique artistique qui consiste à écrire et modifier du code informatique en direct pour créer de la musique, des visuels ou d'autres formes d'expression artistique. C'est une façon de fusionner programmation et performance artistique.`],
+      [`Faut-il savoir programmer pour participer ?`,
+        `Non, aucune expertise préalable en programmation n'est nécessaire. Nos ateliers sont conçus pour être accessibles à tous les niveaux, y compris aux débutants complets. Nous vous accompagnons dans vos premiers pas.`],
+      [`Faut-il apporter son matériel ?`,
+        `Nous vous encourageons à apporter votre ordinateur portable et un casque si vous en avez un, pour pratiquer directement pendant l'atelier. Sans ordinateur, vous pouvez toujours participer en observant ou en partageant avec d'autres participant·es.`],
+      [`Les ateliers sont-ils payants ?`,
+        `Nos ateliers sont à prix libre : chacun·e contribue selon ses moyens. Il n'y a pas d'obligation, mais contribuer aide à faire perdurer ces ateliers. Il est aussi tout à fait possible de venir sans s'inscrire.`],
+      [`Comment être informé·e des prochains ateliers ?`,
+        `Le meilleur moyen est de rejoindre notre serveur Discord (lien sur la page <a href="/contact">contact</a>). Vous pouvez aussi suivre l'<a href="/agenda">agenda</a>, son <a href="/rss.xml">flux RSS</a> ou nos réseaux sociaux.`],
+    ],
+  },
+  en: {
+    events: `→ Upcoming events`, join: `Get in touch`, book: `Book us`,
+    who: `Who we are`,
+    intro: `<strong>TOPLAP Strasbourg</strong> is an association that brings <em>live coding</em> (writing code live, projected on screen, to make sound and images in front of an audience) and digital art in all its forms to Strasbourg. Concerts, Chaos Labs and workshops open to all levels: we share tools, code and know-how.`,
+    partner: `Partner: <a href="https://www.shadok.strasbourg.eu/" target="_blank" rel="noopener noreferrer">Le Shadok ↗</a>, Strasbourg’s digital factory. We enjoy working there, thinking things through together and growing our partnership around digital art: workshops, concerts, and what comes next.`,
+    more: `More about the association`,
+    about: [
+      `<strong>TOPLAP Strasbourg</strong> is a non-profit association dedicated to <strong>innovative digital creation in all its forms</strong>. Rooted in the international <strong>TOPLAP</strong> network (<em>The Organisation for the Promotion of Live Algorithm Programming</em>), a worldwide collective born in 2004 around <em>live coding</em>, we share its spirit while carrying a broader ambition: to give Strasbourg a home for digital art in all its diversity.`,
+      `<em>Live coding</em> — writing and modifying code in real time, often projected on screen, to generate sound and image in front of an audience — is one of our founding practices. But we don't stop there: audiovisual performance, VJing and visual arts, innovative scenography, installations and participatory devices, where the audience isn't just watching but taking part in the work.`,
+      `Two commitments run through everything we do: <strong>free/libre and open-source culture</strong> — sharing tools, source code and know-how — and <strong>transmission</strong>, through education, training and outreach, to make digital creation accessible to everyone. The association brings together artists, VJs, developers, musicians, visual artists, scenographers, teachers, and curious amateurs around digital art and experimentation.`,
+      `Our recurring events — the <strong>Chaos Labs</strong> — bring together live coders, VJs and audiences in an algorave spirit: projected code, music generated live, real-time image. Between shows, <strong>workshops</strong> open to all levels keep transmission going day to day.`,
+    ],
+    faqTitle: `FAQ`,
+    faq: [
+      [`What is live coding?`,
+        `Live coding is an artistic practice where you write and modify computer code live to create music, visuals or other forms of artistic expression. It's a way of merging programming and performance.`],
+      [`Do I need to know how to code?`,
+        `No, no prior programming experience is needed. Our workshops are designed to be accessible at every level, including complete beginners. We'll guide you through your first steps.`],
+      [`Should I bring my own equipment?`,
+        `We encourage you to bring your laptop and headphones if you have them, so you can practise during the workshop. Without a computer you can still take part by watching or sharing with other participants.`],
+      [`Do the workshops cost anything?`,
+        `Our workshops are pay-what-you-want: everyone contributes according to their means. There's no obligation, but contributing helps keep the workshops going. You're also welcome to come without signing up.`],
+      [`How do I hear about upcoming workshops?`,
+        `The best way is to join our Discord server (link on the <a href="/en/contact">contact</a> page). You can also follow the <a href="/en/agenda">agenda</a>, its <a href="/rss.xml">RSS feed</a> or our social media.`],
+    ],
+  },
+}[lang];
+
+const hasUpcoming = (await getCollection('agenda')).some(e => isUpcoming(e.data.date));
+---
+<Base>
+  <div class="home-hero">
+    <h1 class="home-hero__title"><ToplapLogo class="home-logo" /></h1>
+    <p class="home-hero__tagline">{t('site.tagline')}</p>
+    <div class="home-hero__cta">
+      <a href={getLocalePath(lang, '/agenda')}>{T.events}</a>
+      <a href={getLocalePath(lang, '/contact')} class="secondary">{T.join}</a>
+      <a href={getLocalePath(lang, '/book-us')} class="secondary">{T.book}</a>
+    </div>
+  </div>
+
+  <HomeEvents lang={lang} />
+
+  <OpenCallNote lang={lang} />
+
+  <FriseHeading label={T.who} />
+  <p class="home-intro" set:html={T.intro} />
+  <p class="home-partner" set:html={T.partner} />
+  <details class="home-more">
+    <summary>{T.more}</summary>
+    {T.about.map(text => <p set:html={text} />)}
+  </details>
+
+  <HomeValues lang={lang} />
+
+  {!hasUpcoming && (
+    <>
+      <FriseHeading label={t('nav.agenda')} />
+      <p class="muted">{t('agenda.empty')}</p>
+    </>
+  )}
+
+  <FriseHeading label={T.faqTitle} />
+  <div class="faq">
+    {T.faq.map(([question, answer]) => (
+      <details>
+        <summary>{question}</summary>
+        <p set:html={answer} />
+      </details>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .home-hero__title { margin: 0; font-size: inherit; }
+  .home-intro { font-size: 1.08rem; line-height: 1.7; max-width: 72ch; }
+  .home-partner { max-width: 72ch; font-size: 0.92rem; padding-left: 0.8rem; border-left: var(--px) solid var(--pop-3); }
+  .home-more { margin: -0.2rem 0 1.4rem; max-width: 72ch; }
+  .home-more summary { cursor: pointer; color: var(--accent); font-size: 0.88rem; }
+  .home-more[open] summary { margin-bottom: 0.8rem; }
+  .home-more p { line-height: 1.7; }
+</style>

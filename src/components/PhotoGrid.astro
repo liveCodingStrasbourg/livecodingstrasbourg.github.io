@@ -4,7 +4,7 @@
 // arrow keys, a swipe), close (×, Escape, a click beside the photo), and a button that saves it.
 // `items` may also hold clips ({ src: poster, video: mp4 }): an even tile with a ▶ badge, played in the same viewer.
 import type { MediaItem } from '../lib/similar';
-import { thumb } from '../lib/thumbs';
+import { thumbImg } from '../lib/thumbs';
 interface Props { photos?: string[]; items?: MediaItem[]; title: string; lang: 'fr' | 'en' }
 const { title, lang } = Astro.props;
 const items: MediaItem[] = Astro.props.items ?? (Astro.props.photos ?? []).map((src) => ({ src }));
@@ -16,7 +16,7 @@ const L = fr ? { open: 'Agrandir la photo', play: 'Lire le clip', prev: 'Précé
   {items.map((it, i) => (
     <a href={it.video ?? it.src} class:list={['photo-open', { 'photo-open--clip': it.video }]} data-i={i}
        data-video={it.video} aria-label={`${it.video ? L.play : L.open} ${i + 1}`}>
-      <img src={thumb(it.src)} alt={`${title} — ${it.video ? 'clip' : 'photo'} ${i + 1}`} loading="lazy" />
+      <img {...thumbImg(it.src, '(max-width: 720px) 50vw, 280px')} alt={`${title} — ${it.video ? 'clip' : 'photo'} ${i + 1}`} loading="lazy" />
     </a>
   ))}
 </div>
@@ -24,12 +24,13 @@ const L = fr ? { open: 'Agrandir la photo', play: 'Lire le clip', prev: 'Précé
 <dialog class="photo-view" aria-label={title}>
   <img alt="" />
   <video controls playsinline preload="none" hidden></video>
-  <button type="button" class="pv-btn pv-close" aria-label={L.close}>×</button>
+  {/* autofocus: otherwise the hidden video takes the focus and swallows the arrow keys */}
+  <button type="button" class="pv-btn pv-close" aria-label={L.close} autofocus>×</button>
   {items.length > 1 && <button type="button" class="pv-btn pv-prev" aria-label={L.prev}>‹</button>}
   {items.length > 1 && <button type="button" class="pv-btn pv-next" aria-label={L.next}>›</button>}
   <div class="pv-bar">
     <span class="pv-count"></span>
-    <a class="pv-save" download>{L.save} ↓</a>
+    <a class="pv-save" href={items[0]?.video ?? items[0]?.src} download>{L.save} ↓</a>
   </div>
 </dialog>
 

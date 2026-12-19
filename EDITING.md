@@ -56,7 +56,7 @@ npm run build
 | Lab page layout and section order | `src/components/LabIndex.astro` |
 | Charter | `src/pages/charte.astro` and `src/pages/en/charter.astro` |
 | Course "Introduction au live coding" | `src/pages/ressources/cours-live-coding.astro` |
-| Homepage text and buttons | `src/pages/index.astro` and `src/pages/en/index.astro` |
+| Homepage text and buttons | `src/components/HomePage.astro` (both languages, in `T`) |
 | Menu labels, page titles, tagline | `src/i18n/index.ts` |
 | Colours (dark & light mode) | top of `src/styles/global.css` |
 | Old URLs that should redirect | `redirects` in `astro.config.mjs` |
@@ -362,7 +362,7 @@ Tips:
 - Covers are cropped to 16:9 on the agenda cards; the full poster is shown on
   the event page.
 - **Light copies, made for you**: before each build, `scripts/thumbs.mjs` makes
-  a light copy (640 px wide) of every image in `public/thumbs/` (not saved in
+  two light copies (640 and 400 px wide) of every image in `public/thumbs/` (not saved in
   git, remade when missing). Grids, cards and artist pictures use those, and
   the full file stays for the photo viewer and downloads. Event teasers
   (`public/videos/*.mp4`) also get an 8-second silent loop in
@@ -443,7 +443,7 @@ or between `{ }` as it is.
 
 | Page | French | English |
 |---|---|---|
-| Homepage (hero buttons, intro text) | `src/pages/index.astro` | `src/pages/en/index.astro` |
+| Homepage (hero buttons, intro text) | `src/components/HomePage.astro` (`fr:`) | same file (`en:`) |
 | Contact | `src/pages/contact.astro` | `src/pages/en/contact.astro` |
 | Book us (both languages in one file) | `src/components/BookUs.astro` | same file |
 | Charter | `src/pages/charte.astro` | `src/pages/en/charter.astro` |

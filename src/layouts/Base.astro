@@ -34,6 +34,9 @@ if (alternate !== undefined) {
   altPath = currentPath.replace(/^\/en/, '') || '/';
 }
 
+// Both versions of the page, each with its full address (search engines ignore relative ones).
+const versions = altPath ? { [lang]: canonicalURL, [otherLang]: new URL(altPath, Astro.site ?? Astro.url).toString() } : {};
+
 const navLinks = [
   { href: getLocalePath(lang, '/agenda'), label: t('nav.agenda') },
   { href: getLocalePath(lang, '/artists'), label: t('nav.artists') },
@@ -59,7 +62,7 @@ const navLinks = [
   <meta name="description" content={pageDesc} />
   <link rel="canonical" href={canonicalURL} />
   {noindex && <meta name="robots" content="noindex" />}
-  {altPath && <link rel="alternate" hreflang={otherLang} href={altPath} />}
+  {Object.entries(versions).map(([code, href]) => <link rel="alternate" hreflang={code} href={href} />)}
   <link rel="alternate" type="text/calendar" title="TOPLAP Strasbourg — Agenda" href="/agenda.ics" />
   <link rel="alternate" type="application/rss+xml" title="TOPLAP Strasbourg — Agenda" href="/rss.xml" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

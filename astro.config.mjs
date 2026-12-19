@@ -5,6 +5,10 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://livecodingstrasbourg.github.io',
   base: '/',
+  // Keep the spaces between inline elements (Astro 7 removes them by default).
+  compressHTML: true,
+  // Browsers the CSS is built for: keeps the -webkit- prefixes older Safari versions need.
+  vite: { build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] } },
   integrations: [sitemap({ filter: (page) => !/\/lab\/(live|scene)\/?$/.test(page) })],
   build: {
     format: 'directory',

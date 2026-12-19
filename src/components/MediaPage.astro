@@ -1,0 +1,107 @@
+---
+// The Media page (FR /media, EN /en/media): photos and clips of our events, the photo archive, Instagram, the logo.
+import { thumbImg } from '../lib/thumbs';
+import Base from '../layouts/Base.astro';
+import FriseHeading from './FriseHeading.astro';
+import ChaosPhotos from './ChaosPhotos.astro';
+import InstagramFeed from './InstagramFeed.astro';
+import { useTranslations } from '../i18n';
+import { getCollection } from 'astro:content';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const t = useTranslations(lang);
+
+const allMedia = await getCollection('media');
+
+const typeOrder = ['video', 'image', 'audio', 'link'] as const;
+const typeLabel: Record<(typeof typeOrder)[number], string> = {
+  video: fr ? 'Vidéos' : 'Videos',
+  image: fr ? 'Archives photo' : 'Photo archive',
+  audio: 'Audio',
+  link: fr ? 'Liens' : 'Links',
+};
+
+const groups = typeOrder.map(type => ({
+  type,
+  items: allMedia
+    .filter(m => m.data.type === type)
+    .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()),
+})).filter(g => g.items.length > 0);
+
+// Logo files in public/downloads/logo/: the first one is also the preview.
+const white = fr ? 'PNG fond blanc' : 'PNG white bg';
+const clear = 'PNG transparent';
+const logos: { name: string; background?: string; files: [file: string, format: string][] }[] = [
+  { name: fr ? 'Logo couleur' : 'Colour logo', files: [['TOPLAP-logo-couleur.svg', 'SVG'], ['TOPLAP-logo-couleur-fond-transparent.png', clear], ['TOPLAP-logo-couleur-fond-blanc.png', white]] },
+  { name: fr ? 'Logo noir et blanc' : 'Black & white logo', files: [['TOPLAP-logo-noir-et-blanc.svg', 'SVG'], ['TOPLAP-logo-noir-et-blanc-fond-blanc.png', white]] },
+  { name: fr ? 'Logo noir ajouré' : 'Black cut-out logo', files: [['TOPLAP-logo-noir-ajoure.svg', 'SVG'], ['TOPLAP-logo-noir-fond-transparent.png', clear]] },
+  { name: fr ? 'Logo blanc ajouré' : 'White cut-out logo', background: '#111111', files: [['TOPLAP-logo-blanc.svg', 'SVG'], ['TOPLAP-logo-blanc-fond-transparent.png', clear]] },
+  { name: fr ? 'Carré couleur' : 'Square, colour', files: [['TOPLAP-carre-couleur-fond-blanc.png', white], ['TOPLAP-carre-couleur-fond-transparent.png', clear]] },
+  { name: fr ? 'Carré noir et blanc' : 'Square, black & white', files: [['TOPLAP-carre-noir-et-blanc.png', 'PNG']] },
+  { name: fr ? 'Carré blanc sur noir' : 'Square, white on black', background: '#000000', files: [['TOPLAP-carre-blanc-sur-noir.png', 'PNG']] },
+];
+---
+<Base title={t('media.title')}>
+  <div class="page-header">
+    <h1>{t('media.title')}</h1>
+    <nav class="page-jump" aria-label={fr ? 'Sur cette page' : 'On this page'}>
+      <a href="#events">{fr ? 'Soirées & ateliers' : 'Nights & workshops'}</a>
+      <a href="#archive">{typeLabel.image}</a>
+      <a href="#instagram">Instagram</a>
+      <a href="#logo">Logo</a>
+    </nav>
+  </div>
+
+  <ChaosPhotos lang={lang} />
+
+  {groups.map(({ type, items }) => (
+    <>
+      <FriseHeading label={typeLabel[type]} id={type === 'image' ? 'archive' : type} />
+      <div class={type === 'image' ? 'media-thumbs' : undefined}>
+      {items.map(item => {
+        const title = !fr && item.data.title_en ? item.data.title_en : item.data.title;
+        const desc = !fr && item.data.description_en ? item.data.description_en : item.data.description;
+        const dateStr = new Date(item.data.date).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', {
+          month: 'long', year: 'numeric'
+        });
+        return (
+          <div class="media-embed">
+            <div class="media-embed__title">{title} <span class="card__meta">— {dateStr}</span></div>
+            {item.data.type === 'video' && item.data.url ? (
+              <div class="video-wrapper">
+                <iframe src={item.data.url} title={title} allowfullscreen loading="lazy"></iframe>
+              </div>
+            ) : item.data.type === 'image' && item.data.url ? (
+              <a href={item.data.url} target="_blank" rel="noopener noreferrer" class="media-thumb">
+                <img {...thumbImg(item.data.url, '(max-width: 600px) 45vw, 200px')} alt={title} loading="lazy" />
+              </a>
+            ) : (
+              item.data.url && (
+                <p><a href={item.data.url} target="_blank" rel="noopener noreferrer">{item.data.url}</a></p>
+              )
+            )}
+            <p style="font-size:0.85rem;color:var(--muted);margin-top:0.4rem">{desc}</p>
+          </div>
+        );
+      })}
+      </div>
+    </>
+  ))}
+  <InstagramFeed lang={lang} />
+  <FriseHeading label="Logo" id="logo" />
+  <p class="logo-downloads__credit">{fr ? 'Logo dessiné par' : 'Logo designed by'} <strong><a href="https://sebastien-poilvert.com/" target="_blank" rel="noopener noreferrer">Sébastien Poilvert</a></strong> (520STill). {fr
+    ? "Libre d'utilisation pour parler de TOPLAP Strasbourg et de ses évènements. Cliquez sur un format pour le télécharger."
+    : 'Free to use when talking about TOPLAP Strasbourg and its events. Click a format to download it.'}</p>
+  <div class="logo-downloads">
+    {logos.map(({ name, background = '#ffffff', files }) => (
+      <div class="logo-downloads__tile">
+        <div class="logo-downloads__preview" style={`background:${background}`}><img src={`/downloads/logo/${files[0][0]}`} alt={name} loading="lazy" /></div>
+        <div class="logo-downloads__name">{name}</div>
+        <div class="logo-downloads__links">{files.map(([file, format]) => <a href={`/downloads/logo/${file}`} download>{format}</a>)}</div>
+      </div>
+    ))}
+  </div>
+  <p style="font-size:0.85rem"><a href="/downloads/toplap-strasbourg-logo.zip" download>{fr ? '↓ Tout télécharger (.zip)' : '↓ Download all (.zip)'}</a></p>
+</Base>

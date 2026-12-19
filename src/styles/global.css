@@ -106,12 +106,10 @@ html {
   .card__meta { font-size: 0.88rem; }
   .card__subtitle { font-size: 0.9rem; }
   .tag { font-size: 0.82rem; }
-  .tool-card__lang,
   .tool-card__desc,
   .artist-card__bio,
   .event-link,
   .lang-switch { font-size: 0.85rem; }
-  .ascii-deco { font-size: 0.6rem; }
 }
 
 @media (min-width: 900px) {
@@ -354,16 +352,6 @@ a.tag--link:hover {
   color: var(--accent);
 }
 
-/* ── ASCII deco ── */
-.ascii-deco {
-  color: var(--muted);
-  font-size: 0.75rem;
-  white-space: pre;
-  line-height: 1.2;
-  margin-bottom: 1.2rem;
-  user-select: none;
-}
-
 .home-logo {
   display: block;
   max-width: 320px;
@@ -450,11 +438,6 @@ a.tag--link:hover {
 
 .tool-card__name a:hover { color: var(--accent); }
 
-.tool-card__lang {
-  font-size: 0.72rem;
-  color: var(--muted);
-}
-
 .tool-card__desc {
   font-size: 0.78rem;
   color: var(--muted);
@@ -462,17 +445,6 @@ a.tag--link:hover {
   flex: 1;
   line-height: 1.35;
   overflow-wrap: anywhere;
-}
-
-/* community badge */
-.badge-community {
-  display: inline-block;
-  font-size: 0.7rem;
-  background: var(--accent);
-  color: var(--bg);
-  padding: 0 0.35rem;
-  margin-left: 0.4rem;
-  vertical-align: middle;
 }
 
 /* ── Artist grid ── */
@@ -1072,10 +1044,12 @@ a.tag--link:hover {
 
 .frise-heading__label {
   font-size: 0.72rem;
+  font-weight: normal;
+  line-height: inherit;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--accent2);
-  margin-bottom: 0.3rem;
+  margin: 0 0 0.3rem;
 }
 
 .frise-heading__brace {
@@ -1086,103 +1060,6 @@ a.tag--link:hover {
   border-bottom: 1px solid var(--accent2);
   border-radius: 0 0 3px 3px;
   opacity: 0.6;
-}
-
-/* ── Frise (strip of dark tiles with a thin colored rule) ── */
-.frise {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin: 0.4rem 0 1.6rem;
-}
-
-.frise__segment {
-  position: relative;
-  flex: 1 1 150px;
-  min-width: 130px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 0 0.6rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--neon);
-  color: var(--fg);
-  text-decoration: none;
-  font-weight: normal;
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  outline: none;
-}
-
-.frise__label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 100%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .frise__segment {
-    transition: background-color 0.12s ease, color 0.12s ease;
-  }
-  .frise__panel {
-    transition: opacity 0.12s ease, transform 0.12s ease;
-  }
-}
-
-.frise__segment:hover,
-.frise__segment:focus-visible {
-  background: color-mix(in srgb, var(--neon) 12%, var(--surface));
-  color: color-mix(in srgb, var(--neon) 65%, var(--fg));
-  z-index: 2;
-}
-
-.frise__panel {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translate(-50%, -4px);
-  width: 230px;
-  max-width: 70vw;
-  background: var(--bg);
-  border: 1px solid var(--neon);
-  padding: 0.7rem 0.8rem;
-  text-transform: none;
-  letter-spacing: normal;
-  text-align: left;
-  font-size: 0.78rem;
-  line-height: 1.45;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.frise__segment:hover .frise__panel,
-.frise__segment:focus-visible .frise__panel {
-  opacity: 1;
-  transform: translate(-50%, 0);
-  pointer-events: auto;
-}
-
-.frise__panel-name {
-  color: color-mix(in srgb, var(--neon) 65%, var(--fg));
-  font-weight: bold;
-  margin-bottom: 0.3rem;
-}
-
-.frise__panel-tag {
-  color: var(--muted);
-  font-size: 0.7rem;
-  margin-bottom: 0.3rem;
-}
-
-.frise__panel-desc {
-  color: var(--muted);
 }
 
 /* ── Media page photo thumbnails ── */
@@ -1589,13 +1466,6 @@ a.tag--link {
 }
 a.tag--link:hover { color: #000; border-color: #000; transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--shadow-ink); }
 
-.badge-community {
-  background: var(--pop-2);
-  color: #000;
-  border: 1px solid #000;
-  font-weight: bold;
-}
-
 /* Buttons: yellow blocks, black outline, pop shadow; they "press" on hover. */
 .home-hero__cta a,
 .event-link {
@@ -1657,19 +1527,6 @@ a.tag--link:hover { color: #000; border-color: #000; transform: translate(-1px, 
   .home-hero__cta a, .event-link, a.tag--link {
     transition: transform 0.1s steps(2), box-shadow 0.1s steps(2), background-color 0.12s ease;
   }
-}
-
-/* Resources strip: outlined tiles with a shadow in their own colour. */
-.frise { gap: 8px; }
-.frise__segment {
-  border: 2px solid var(--line);
-  border-top: var(--px) solid var(--neon);
-  box-shadow: 3px 3px 0 var(--neon);
-}
-.frise__segment:hover,
-.frise__segment:focus-visible {
-  background: var(--neon);
-  color: var(--neon-fg);
 }
 
 /* Next event on the homepage: square teaser beside the text, not a full-width band. */
@@ -1873,7 +1730,6 @@ html { scroll-behavior: smooth; }
 .project-card p { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.3rem; line-height: 1.4; }
 
 /* ── Project page ── */
-.project-page__band { margin-bottom: 1.2rem; border: 2px solid var(--line); box-shadow: var(--px) var(--px) 0 var(--pop-3); max-height: 90px; overflow: hidden; }
 .project-page__desc { line-height: 1.7; max-width: 75ch; }
 .project-page__rules { max-width: 75ch; }
 .project-page__people { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -1945,16 +1801,7 @@ html { scroll-behavior: smooth; }
 }
 
 /* Long single words (event titles like "Noise_Server_Crash") wrap instead of widening the page. */
-h1, h2, h3, .event-title { overflow-wrap: break-word; }
-
-/* Phones: the resources strip's info panel spans the strip instead of hanging off the screen edge. */
-@media (max-width: 600px) {
-  .frise { position: relative; }
-  .frise__segment { position: static; }
-  .frise__panel { left: 0; right: 0; width: auto; max-width: none; transform: translateY(-4px); }
-  .frise__segment:hover .frise__panel,
-  .frise__segment:focus-visible .frise__panel { transform: none; }
-}
+h1, h2, h3 { overflow-wrap: break-word; }
 
 /* Phones: one artist per row (two columns made bios a thin strip), with a flatter picture. */
 @media (max-width: 480px) {

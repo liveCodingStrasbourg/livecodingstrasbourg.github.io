@@ -76,8 +76,12 @@ links:
     url: "/downloads/presse/chaos-lab-14-press-kit-en.pdf"
 credits: "[Timo Merc](https://www.instagram.com/timo.merc)"
 tools:
+  - shadokmapping
+  - Strudel
+  - FoxDot
+  - SuperCollider
   - Hydra
-  - p5.js
+  - P5LIVE
 tags:
   - chaos lab 14
   - concert

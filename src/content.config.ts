@@ -29,6 +29,9 @@ const agenda = defineCollection({
     // Longer text shown only on the event's own page; blank lines split paragraphs.
     details: z.string().optional(),
     details_en: z.string().optional(),
+    // A thank-you note once the event is over, at the top of its page; same format as `details`.
+    thanks: z.string().optional(),
+    thanks_en: z.string().optional(),
     participants: z.array(z.string()).default([]),
     tools: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),

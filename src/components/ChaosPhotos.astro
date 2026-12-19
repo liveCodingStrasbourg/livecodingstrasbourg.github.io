@@ -1,6 +1,6 @@
 ---
 // Media page: photos (and clips) of the Chaos Lab nights and the workshops, taken from the agenda events themselves
-// (Chaos Labs: type "chaos-lab", or "Chaos" in the title; workshops: type "atelier"), newest first, as a list of
+// (Chaos Labs: type "chaos-lab", or "Chaos" in the title or a tag; workshops: type "atelier"), newest first, as a list of
 // collapsible rows: the newest is open, the others open with a click. Each row holds one even grid of up to
 // `perEvent` tiles, photos and clips together, with near-duplicates left out (lib/similar: many photos are stills
 // from the clips); the event's page has them all. A click on a tile opens it full screen (PhotoGrid).
@@ -15,8 +15,8 @@ interface Props { lang: 'fr' | 'en'; perEvent?: number; kind?: 'all' | 'chaos' |
 const { lang, perEvent = 8, kind = 'all', open = 1 } = Astro.props;
 const fr = lang === 'fr';
 
-const isChaos = (e: { data: { type: string; title: string } }) => e.data.type === 'chaos-lab' || /chaos/i.test(e.data.title);
-const isAtelier = (e: { data: { type: string; title: string } }) => e.data.type === 'atelier' && !isChaos(e);
+const isChaos = (e: { data: { type: string; title: string; tags: string[] } }) => e.data.type === 'chaos-lab' || /chaos/i.test([e.data.title, ...e.data.tags].join(' '));
+const isAtelier = (e: { data: { type: string; title: string; tags: string[] } }) => e.data.type === 'atelier' && !isChaos(e);
 const wanted = kind === 'chaos' ? isChaos : kind === 'atelier' ? isAtelier : (e: any) => isChaos(e) || isAtelier(e);
 const events = (await getCollection('agenda'))
   .filter(e => (e.data.photos.length > 0 || (e.data.clips?.length ?? 0) > 0) && wanted(e))

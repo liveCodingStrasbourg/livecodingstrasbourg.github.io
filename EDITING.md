@@ -203,7 +203,9 @@ Details:
 - **`clips`** is a list of short videos shown in a grid on the event page, playing
   muted while on screen. Put `name.mp4` (about 8 s, 720 px) and a poster `name.webp`
   in `public/videos/clips/`, and list just the name: `  - cl8-1`.
-- **`credits`** shows "Images : …" at the bottom of the event page.
+- **`credits`** shows "Images : …" at the bottom of the event page; it can hold links: `[Name](https://…)`.
+- **`thanks`** / **`thanks_en`**: a thank-you note once the event is over, in a box at the top of its page
+  (same format as `details`).
 - **No `cover_image`?** A random pattern is generated from the title. That's fine.
 - **`video_url`** must be the **embed** form of a YouTube link:
   `https://www.youtube.com/watch?v=Ercyh2hE0HE` → `https://www.youtube.com/embed/Ercyh2hE0HE`.

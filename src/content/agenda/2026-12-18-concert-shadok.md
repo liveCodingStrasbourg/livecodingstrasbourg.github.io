@@ -18,6 +18,10 @@ after:
   sub_en: "Once our concert is over, the night goes on at our friends' party, until 5 am."
 description: "Une soirée de concerts au Shadok autour des arts visuels, de la musique d'oscilloscope et du live coding : du code projeté, des sons et des images fabriqués en direct, devant vous."
 description_en: "A night of concerts at Le Shadok around visual art, oscilloscope music and live coding: projected code, sound and images made live, right in front of you."
+thanks: |
+  Merci à tous pour cette soirée inoubliable, avec ce pari de scénographie originale, que les artistes visuels ont su mettre en valeur. Merci aux photographes, aux bénévoles, à l'équipe TOPLAP bien sûr. Je ferai un « report » plus détaillé après avoir récupéré quelques heures de sommeil.
+thanks_en: |
+  Thank you all for this unforgettable night, and for the bet of an unusual scenography, which the visual artists brought out so well. Thanks to the photographers, to the volunteers, and to the TOPLAP team of course. I'll write a more detailed report once I've caught up on a few hours of sleep.
 details: |
   Une scène, des écrans et des oscilloscopes : la musique et les visuels s'écrivent en direct, ligne de code après ligne de code. Du live coding audio de Crash Server aux pixels psychédéliques de 520STill, des oscilloscopes de Pierre Danger aux paysages sonores de RABA-REDA, des tableaux microscopiques de Renée aux signaux détruits de Dataoverload, la soirée navigue entre noise, ambient, électronique et arts visuels, dans une scénographie d'Aurélie Verdun.
 details_en: |
@@ -33,10 +37,44 @@ participants:
   - Aurélie Verdun (scénographie)
 teaser: "/videos/2026-12-18-teaser-concert.mp4"
 cover_image: "/images/events/2026-12-18-concert-flyer.webp"
+photos:
+  - "/images/chaos-labs/cl14-timo-merc-01.webp"
+  - "/images/chaos-labs/cl14-timo-merc-02.webp"
+  - "/images/chaos-labs/cl14-timo-merc-03.webp"
+  - "/images/chaos-labs/cl14-timo-merc-04.webp"
+  - "/images/chaos-labs/cl14-timo-merc-05.webp"
+  - "/images/chaos-labs/cl14-timo-merc-06.webp"
+  - "/images/chaos-labs/cl14-timo-merc-07.webp"
+  - "/images/chaos-labs/cl14-timo-merc-08.webp"
+  - "/images/chaos-labs/cl14-timo-merc-09.webp"
+  - "/images/chaos-labs/cl14-timo-merc-10.webp"
+  - "/images/chaos-labs/cl14-timo-merc-11.webp"
+  - "/images/chaos-labs/cl14-timo-merc-12.webp"
+  - "/images/chaos-labs/cl14-timo-merc-13.webp"
+  - "/images/chaos-labs/cl14-timo-merc-14.webp"
+  - "/images/chaos-labs/cl14-timo-merc-15.webp"
+  - "/images/chaos-labs/cl14-timo-merc-16.webp"
+  - "/images/chaos-labs/cl14-timo-merc-17.webp"
+  - "/images/chaos-labs/cl14-timo-merc-18.webp"
+  - "/images/chaos-labs/cl14-timo-merc-19.webp"
+  - "/images/chaos-labs/cl14-timo-merc-20.webp"
+  - "/images/chaos-labs/cl14-timo-merc-21.webp"
+  - "/images/chaos-labs/cl14-timo-merc-22.webp"
+  - "/images/chaos-labs/cl14-timo-merc-23.webp"
+  - "/images/chaos-labs/cl14-timo-merc-24.webp"
+  - "/images/chaos-labs/cl14-timo-merc-25.webp"
+  - "/images/chaos-labs/cl14-timo-merc-26.webp"
+  - "/images/chaos-labs/cl14-timo-merc-27.webp"
+  - "/images/chaos-labs/cl14-timo-merc-28.webp"
+  - "/images/chaos-labs/cl14-timo-merc-29.webp"
+  - "/images/chaos-labs/cl14-timo-merc-30.webp"
+  - "/images/chaos-labs/cl14-timo-merc-31.webp"
+credits: "[Timo Merc](https://www.instagram.com/timo.merc)"
 tools:
   - Hydra
   - p5.js
 tags:
+  - chaos lab 14
   - concert
   - oscilloscope
   - live coding

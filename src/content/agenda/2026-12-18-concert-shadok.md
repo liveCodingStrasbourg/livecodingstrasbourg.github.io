@@ -69,12 +69,27 @@ photos:
   - "/images/chaos-labs/cl14-timo-merc-29.webp"
   - "/images/chaos-labs/cl14-timo-merc-30.webp"
   - "/images/chaos-labs/cl14-timo-merc-31.webp"
+  - "/images/chaos-labs/cl14-aurelie-verdun-01.webp"
+  - "/images/chaos-labs/cl14-aurelie-verdun-02.webp"
+  - "/images/chaos-labs/cl14-aurelie-verdun-03.webp"
+  - "/images/chaos-labs/cl14-aurelie-verdun-04.webp"
+  - "/images/chaos-labs/cl14-aurelie-verdun-05.webp"
+  - "/images/chaos-labs/cl14-aurelie-verdun-06.webp"
+  - "/images/chaos-labs/cl14-aurelie-verdun-07.webp"
+  - "/images/chaos-labs/cl14-aurelie-verdun-08.webp"
+  - "/images/chaos-labs/cl14-aurelie-verdun-09.webp"
+  - "/images/chaos-labs/cl14-aurelie-verdun-10.webp"
+  - "/images/chaos-labs/cl14-aurelie-verdun-11.webp"
 links:
   - label: "Dossier de presse (PDF)"
     url: "/downloads/presse/chaos-lab-14-dossier-de-presse.pdf"
   - label: "Press kit in English (PDF)"
     url: "/downloads/presse/chaos-lab-14-press-kit-en.pdf"
-credits: "[Timo Merc](https://www.instagram.com/timo.merc)"
+photo_authors:
+  - by: "[Timo Merc](https://www.instagram.com/timo.merc)"
+    match: "timo-merc"
+  - by: "Aurélie Verdun / [TOPLAP Strasbourg](https://www.instagram.com/toplapstrasbourg/)"
+    match: "aurelie-verdun"
 tools:
   - shadokmapping
   - Strudel

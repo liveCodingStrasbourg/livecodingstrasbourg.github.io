@@ -38,6 +38,8 @@ const agenda = defineCollection({
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
     cover_image: z.string().optional(),
     photos: z.array(z.string()).default([]),
+    // groups the photos by author on the event page: `match` is a piece of the file names, `by` may hold a [link](url)
+    photo_authors: z.array(z.object({ by: z.string(), match: z.string() })).default([]),
     video_url: z.string().optional(),
     teaser: z.string().optional(),
     clips: z.array(z.string()).default([]),

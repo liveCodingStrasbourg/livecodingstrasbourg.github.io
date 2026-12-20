@@ -35,6 +35,11 @@ const short = await shortLinkFor(event.id);
 const upcoming = isUpcoming(data.date);
 const label = (fr_: string, en: string) => (fr ? fr_ : en);
 
+// Photos by author (photo_authors), one titled grid each; photos matching nobody come last, without a name.
+const authorOf = (src: string) => data.photo_authors.findIndex(a => src.includes(a.match));
+const photoGroups = [...data.photo_authors.map((a, i) => ({ by: a.by, photos: data.photos.filter(p => authorOf(p) === i) })),
+  { by: '', photos: data.photos.filter(p => authorOf(p) === -1) }].filter(g => g.photos.length > 0);
+
 // Shared-link preview: this event's own text and picture.
 const shareDesc = desc.length > 160 ? desc.slice(0, 157).replace(/\s+\S*$/, '') + '…' : desc;
 const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/videos/clips/${data.clips[0]}.webp` : undefined);
@@ -175,8 +180,14 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
   {data.photos.length > 0 && (
     <>
       <hr />
-      <div id="photos" class="event-meta__label" style="margin-bottom:0.6rem">Photos</div>
-      <PhotoGrid photos={data.photos} title={title} lang={lang} />
+      <div id="photos" class="event-meta__label" style="margin-bottom:0.6rem">{data.photo_authors.length > 0 ? '' : 'Photos'}</div>
+      {photoGroups.map(group => (
+        <section class="photo-group">
+          {group.by && <h2 class="photo-group__by">{label('Photos :', 'Photos:')} {detailParagraphs(group.by).flat().map(part => part.url
+            ? <a href={part.url} target="_blank" rel="noopener noreferrer">{part.text}</a> : part.text)}</h2>}
+          <PhotoGrid photos={group.photos} title={title} lang={lang} />
+        </section>
+      ))}
     </>
   )}
   {data.credits && (
@@ -186,6 +197,8 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
 </Base>
 
 <style>
+  .photo-group + .photo-group { margin-top: 2.4rem; }
+  .photo-group__by { font-size: 1.1rem; margin: 0 0 0.8rem; }
   .event-head { margin-bottom: 1.2rem; }
   .event-explore {
     display: flex; gap: 0.9rem; align-items: center; max-width: 72ch; margin: -0.6rem 0 1.6rem; padding: 0.8rem 1rem;

@@ -203,6 +203,8 @@ Details:
 - **`clips`** is a list of short videos shown in a grid on the event page, playing
   muted while on screen. Put `name.mp4` (about 8 s, 720 px) and a poster `name.webp`
   in `public/videos/clips/`, and list just the name: `  - cl8-1`.
+- **`photo_authors`** groups an event's `photos` by author, each with a title: a list of `by:` (the name, can hold
+  a link) and `match:` (a piece of that author's file names, e.g. `timo-merc`).
 - **`credits`** shows "Images : …" at the bottom of the event page; it can hold links: `[Name](https://…)`.
 - **`thanks`** / **`thanks_en`**: a thank-you note once the event is over, in a box at the top of its page
   (same format as `details`).

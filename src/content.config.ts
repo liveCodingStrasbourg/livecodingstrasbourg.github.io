@@ -120,12 +120,12 @@ const projects = defineCollection({
   }),
 });
 
-// The journal: posts from the community (a project, an event report, news), in /journal. The text is the
+// Posts from the community (a project, an event report, news), shown in the Flux (/flux) among the events. The text is the
 // Markdown below the front matter, in the post's own language (`lang`). `authors`, `event` and `projects` are file
 // names (without .md) from artists/, agenda/ and projects/: the build fails on a typo, and each of those pages
-// links back to the post. A post with `coming: true` is announced but not written yet: no date, no text.
-const journal = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/journal' }),
+// links back to the post. A post written as .mdx can show photos with <Galerie … /> (components/Galerie.astro). A post with `coming: true` is announced but not written yet: no date, no text.
+const posts = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/posts' }),
   schema: z.object({
     title: z.string(),
     title_en: z.string().optional(),
@@ -146,7 +146,7 @@ const journal = defineCollection({
 });
 
 export const collections = {
-  journal,
+  posts,
   agenda,
   artists,
   tools,

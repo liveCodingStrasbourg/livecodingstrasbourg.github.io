@@ -1,11 +1,11 @@
-// The journal (src/content/journal, see content.config.ts): addresses, labels and the links between posts and
+// Posts (src/content/posts, see content.config.ts), shown in the Flux: addresses, labels and the links between
 // the rest of the site (artists, events, projects).
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { hasArtistPage, artistPagePath } from './artists';
 
-export type Post = CollectionEntry<'journal'>;
+export type Post = CollectionEntry<'posts'>;
 
-export const postPath = (id: string, lang: string) => `${lang === 'en' ? '/en' : ''}/journal/${id}/`;
+export const postPath = (id: string, lang: string) => `${lang === 'en' ? '/en' : ''}/flux/${id}/`;
 export const postTitle = (p: Post, lang: string) => (lang === 'en' && p.data.title_en) ? p.data.title_en : p.data.title;
 export const postSummary = (p: Post, lang: string) => (lang === 'en' && p.data.summary_en) ? p.data.summary_en : p.data.summary;
 
@@ -33,9 +33,12 @@ export const postAuthors = async (p: Post, lang: string) => {
   });
 };
 
+// Events whose photos a post shows with <Galerie event="…" />.
+export const galleryEvents = (p: Post) => [...(p.body ?? '').matchAll(/<Galerie\b[^>]*\bevent=["']([^"']+)["']/g)].map(m => m[1]);
+
 // Posts that point at a given artist, event or project.
 export const postsAbout = async (what: { artist?: string; event?: string; project?: string }) =>
-  (await getCollection('journal')).filter(p =>
+  (await getCollection('posts')).filter(p =>
     (what.artist && p.data.authors.some(a => a.id === what.artist)) ||
-    (what.event && p.data.event?.id === what.event) ||
+    (what.event && (p.data.event?.id === what.event || galleryEvents(p).includes(what.event))) ||
     (what.project && p.data.projects.some(x => x.id === what.project))).sort(byNewest);

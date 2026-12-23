@@ -517,11 +517,16 @@ how to undo a change are in **[update.md](update.md)**.
 
 ---
 
-## Journal (community posts)
+## Flux and community posts
 
-Posts by the community live in `src/content/journal/`, one `.md` file each, and
-appear on `/journal` (menu "Journal"), newest first. The file name is the
-address: `2027-01-15-mon-projet.md` → `/journal/2027-01-15-mon-projet/`.
+The Flux (`/flux`, menu "Flux") is one stream of everything, newest first:
+community posts, agenda events (with a strip of their photos and clips) and the
+Media page's archive items, with filters (Tout, Billets, Évènements, Photos &
+vidéos). Events and media need nothing more: they come from their own files.
+
+Posts by the community live in `src/content/posts/`, one `.md` (or `.mdx`) file
+each. The file name is the address: `2027-01-15-mon-projet.md` →
+`/flux/2027-01-15-mon-projet/`.
 
 ```yaml
 ---
@@ -534,24 +539,39 @@ authors: [crash-server]                 # file names from src/content/artists/, 
 event: 2026-12-18-concert-shadok        # optional – file name from src/content/agenda/
 projects: [webfoxdot-en-ligne]          # optional – file names from src/content/projects/
 tools: [Strudel, Hydra]                 # optional – same as for events
-summary: "One or two sentences."        # optional – shown in the list and as the lead
+summary: "One or two sentences."        # optional – shown in the Flux, and when the link is shared
 summary_en: "…"                         # optional
-cover_image: "/images/journal/x.webp"   # optional
+cover_image: "/images/posts/x.webp"   # optional
 photos: []                              # optional – same as for events, with photo_authors
 ---
 The text, in Markdown: paragraphs, ## subtitles, [links](https://…), `code`,
-![pictures](/images/journal/x.webp)…
+![pictures](/images/posts/x.webp)…
 ```
 
 - **One text, one language**: the English site shows the same text, with a note
   when it's in French. No need to translate a post.
 - **Links both ways**: the post links to its authors, event and projects, and
-  their pages list it under "Dans le journal". An artist who writes a post gets
+  their pages list it under "Dans le flux". An artist who writes a post gets
   an artist page. A wrong file name in `authors`, `event` or `projects` stops the
   build, with the name in the error.
 - **Announced, not written yet**: `coming: true` instead of `date`, and no text.
   It shows "à venir" until you remove `coming` and add the date and the text.
-- Put pictures in `public/images/journal/`.
+- Put pictures in `public/images/posts/`.
+- **Photos in the text**: name the file `.mdx` instead of `.md`, then put a
+  `<Galerie … />` line where the photos should go (alone, with a blank line
+  before and after). Click a photo: full screen, as on event pages.
+
+  ```
+  <Galerie event="2026-12-18-concert-shadok" />                       all of an event's photos
+  <Galerie event="2026-12-18-concert-shadok" by="aurelie-verdun" />   one photographer (a `match` of its photo_authors)
+  <Galerie event="2026-12-18-concert-shadok" max={6} />               only the first 6
+  <Galerie photos={["/images/posts/a.webp", "/images/posts/b.webp"]} caption="…" />   any pictures
+  ```
+
+  Under an event's photos: a link to the event and the photographers' names.
+  Photos hidden on the event stay hidden. The event's page lists the post under
+  "Dans le flux". A wrong event name stops the build. In `.mdx`, `{`, `}` and
+  `<` in the text need a backslash: `\{`.
 
 ## Media page: Chaos Lab photos & Instagram
 

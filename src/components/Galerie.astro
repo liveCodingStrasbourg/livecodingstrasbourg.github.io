@@ -1,0 +1,46 @@
+---
+// Photos inside a post (posts written as .mdx; no import needed):
+//   <Galerie event="2026-12-18-concert-shadok" />                     all of an event's photos
+//   <Galerie event="2026-12-18-concert-shadok" by="aurelie-verdun" />  only those of one author (a `match` of its photo_authors)
+//   <Galerie event="…" max={6} />                                     the first 6
+//   <Galerie photos={["/images/posts/a.webp", "/images/posts/b.webp"]} caption="…" />   any pictures
+// Under the photos: the caption, or a link to the event and its photographers. Photos hidden on the event are not shown.
+// A wrong event name stops the build. Click a photo: full screen, as on event pages.
+import { getEntry } from 'astro:content';
+import PhotoGrid from './PhotoGrid.astro';
+import { detailParagraphs } from '../lib/events';
+import { getLangFromUrl } from '../i18n';
+
+interface Props { event?: string; by?: string; max?: number; photos?: string[]; caption?: string }
+const { event: eventId, by, max, caption } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const fr = lang === 'fr';
+
+const event = eventId ? await getEntry('agenda', eventId) : undefined;
+if (eventId && !event) throw new Error(`<Galerie event="${eventId}">: no such event in src/content/agenda/`);
+let photos = Astro.props.photos ?? event?.data.photos ?? [];
+if (by) photos = photos.filter(p => p.includes(by));
+if (max) photos = photos.slice(0, max);
+if (eventId && photos.length === 0) throw new Error(`<Galerie event="${eventId}"${by ? ` by="${by}"` : ''}>: no photos`);
+
+const title = event ? (fr || !event.data.title_en ? event.data.title : event.data.title_en) : (caption ?? 'Photos');
+// Who took the shown photos: their photo_authors entries, else the event's credits.
+const credits = event
+  ? (event.data.photo_authors.filter(a => photos.some(p => p.includes(a.match))).map(a => a.by).join(' · ') || event.data.credits)
+  : undefined;
+const parts = (text: string) => detailParagraphs(text).flat();
+---
+<figure class="galerie">
+  <PhotoGrid photos={photos} title={title} lang={lang} />
+  <figcaption>
+    {caption && <span>{caption}</span>}
+    {event && <span>{caption ? ' · ' : ''}<a href={`${fr ? '' : '/en'}/agenda/${event.id}/`}>{title}</a></span>}
+    {credits && <span>{' · '}{fr ? 'Photos : ' : 'Photos: '}{parts(credits).map(p => p.url
+      ? <a href={p.url} target="_blank" rel="noopener noreferrer">{p.text}</a> : p.text)}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .galerie { margin: 1.6rem 0; max-width: none; }
+  .galerie figcaption { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; font-family: var(--font-text); }
+</style>

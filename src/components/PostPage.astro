@@ -1,11 +1,12 @@
 ---
-// One journal post (FR /journal/<id>/, EN /en/journal/<id>/). Same text in both: the post's own language.
+// One post (FR /flux/<id>/, EN /en/flux/<id>/). Same text in both: the post's own language.
 import Base from '../layouts/Base.astro';
 import PhotoGrid from './PhotoGrid.astro';
+import Galerie from './Galerie.astro';
 import { getCollection, getEntry, render } from 'astro:content';
 import { detailParagraphs } from '../lib/events';
 import { projectPath, projectTitle } from '../lib/projects';
-import { postAuthors, postDate, postSummary, postTitle, postType, type Post } from '../lib/journal';
+import { postAuthors, postDate, postSummary, postTitle, postType, type Post } from '../lib/posts';
 
 interface Props { post: Post; lang: 'fr' | 'en' }
 const { post, lang } = Astro.props;
@@ -25,32 +26,31 @@ const photoGroups = [...data.photo_authors.map((a, i) => ({ by: a.by, photos: da
   { by: '', photos: data.photos.filter(p => authorOf(p) === -1) }].filter(g => g.photos.length > 0);
 ---
 <Base title={title} description={summary ?? title} image={data.cover_image ?? data.photos[0]}>
-  <p style="font-size:0.82rem;margin-bottom:1.2rem"><a href={`${base}/journal/`}>← Journal</a></p>
+  <p style="font-size:0.82rem;margin-bottom:1.2rem"><a href={`${base}/flux/`}>← Flux</a></p>
 
   {data.cover_image && <img src={data.cover_image} alt={title} class="event-cover" />}
 
-  <div class="page-header journal-head">
-    <span class="journal-head__type">{postType(post, lang)} · {postDate(post, lang)}</span>
+  <div class="page-header post-head">
+    <span class="post-head__type">{postType(post, lang)} · {postDate(post, lang)}</span>
     <h1>{title}</h1>
     {authors.length > 0 && (
-      <p class="journal-head__by">{fr ? 'par' : 'by'} {authors.map((a, i) => <>{i > 0 && ', '}<a href={a.href}>{a.name}</a></>)}</p>
+      <p class="post-head__by">{fr ? 'par' : 'by'} {authors.map((a, i) => <>{i > 0 && ', '}<a href={a.href}>{a.name}</a></>)}</p>
     )}
   </div>
 
   {(event || projects.length > 0) && (
-    <p class="journal-about">
+    <p class="post-about">
       {event && <a href={`${base}/agenda/${event.id}/`}>{fr ? 'L’évènement : ' : 'The event: '}{fr || !event.data.title_en ? event.data.title : event.data.title_en}</a>}
       {projects.map(p => <a href={projectPath(p.id, lang)}>{fr ? 'Le projet : ' : 'The project: '}{projectTitle(p, lang)}</a>)}
     </p>
   )}
 
   {data.coming
-    ? <p class="journal-coming">{fr ? 'Ce texte est en cours d’écriture. Il arrive bientôt.' : 'This post is being written. It is coming soon.'}</p>
+    ? <p class="post-coming">{fr ? 'Ce texte est en cours d’écriture. Il arrive bientôt.' : 'This post is being written. It is coming soon.'}</p>
     : <>
-        {!fr && data.lang === 'fr' && <p class="journal-lang">This post is in French.</p>}
-        {fr && data.lang === 'en' && <p class="journal-lang">Ce texte est en anglais.</p>}
-        {summary && <p class="event-lead">{summary}</p>}
-        <div class="journal-body" lang={data.lang}><Content /></div>
+        {!fr && data.lang === 'fr' && <p class="post-lang">This post is in French.</p>}
+        {fr && data.lang === 'en' && <p class="post-lang">Ce texte est en anglais.</p>}
+        <div class="post-body" lang={data.lang}><Content components={{ Galerie }} /></div>
       </>}
 
   {data.tools.length > 0 && (
@@ -66,7 +66,7 @@ const photoGroups = [...data.photo_authors.map((a, i) => ({ by: a.by, photos: da
   )}
 
   {photoGroups.map(group => (
-    <section class="journal-photos">
+    <section class="post-photos">
       <div class="section-label">{group.by ? <>{fr ? 'Photos :' : 'Photos:'} {detailParagraphs(group.by).flat().map(part => part.url
         ? <a href={part.url} target="_blank" rel="noopener noreferrer">{part.text}</a> : part.text)}</> : 'Photos'}</div>
       <PhotoGrid photos={group.photos} title={title} lang={lang} />
@@ -75,19 +75,19 @@ const photoGroups = [...data.photo_authors.map((a, i) => ({ by: a.by, photos: da
 </Base>
 
 <style>
-  .journal-head__type {
+  .post-head__type {
     display: inline-block; margin-bottom: 0.6rem; padding: 0.05rem 0.5rem;
     font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: bold;
     background: var(--toplap-yellow); color: #000; border: 2px solid #000; box-shadow: 3px 3px 0 var(--pop-2);
   }
-  .journal-head__by { color: var(--accent2); margin: 0.3rem 0 0; }
-  .journal-about { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.9rem; margin: 0 0 1.4rem; }
-  .journal-coming, .journal-lang { max-width: 72ch; padding: 0.7rem 1rem; border: 2px dashed var(--line); font-family: var(--font-text); }
-  .journal-lang { font-size: 0.85rem; padding: 0.4rem 0.8rem; }
-  .journal-body { max-width: 72ch; font-family: var(--font-text); line-height: 1.7; }
-  .journal-body :global(img) { max-width: 100%; height: auto; }
-  .journal-body :global(h2) { font-size: 1.25rem; margin: 2rem 0 0.6rem; }
-  .journal-body :global(h3) { font-size: 1.05rem; margin: 1.6rem 0 0.5rem; }
-  .journal-body :global(pre) { overflow-x: auto; padding: 0.8rem; border: 2px solid var(--line); }
-  .journal-photos { margin-top: 2rem; }
+  .post-head__by { color: var(--accent2); margin: 0.3rem 0 0; }
+  .post-about { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.9rem; margin: 0 0 1.4rem; }
+  .post-coming, .post-lang { max-width: 72ch; padding: 0.7rem 1rem; border: 2px dashed var(--line); font-family: var(--font-text); }
+  .post-lang { font-size: 0.85rem; padding: 0.4rem 0.8rem; }
+  .post-body { max-width: 72ch; font-family: var(--font-text); line-height: 1.7; }
+  .post-body :global(img) { max-width: 100%; height: auto; }
+  .post-body :global(h2) { font-size: 1.25rem; margin: 2rem 0 0.6rem; }
+  .post-body :global(h3) { font-size: 1.05rem; margin: 1.6rem 0 0.5rem; }
+  .post-body :global(pre) { overflow-x: auto; padding: 0.8rem; border: 2px solid var(--line); }
+  .post-photos { margin-top: 2rem; }
 </style>

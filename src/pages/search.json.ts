@@ -49,9 +49,9 @@ export async function GET() {
     entries.push({ k: 'tool', t: t.data.name, d: short([t.data.language, t.data.description].filter(Boolean).join(' · ')), de: t.data.description_en ? short([t.data.language, t.data.description_en].filter(Boolean).join(' · ')) : undefined, u: t.data.url });
   }
 
-  for (const p of await getCollection('journal')) {
+  for (const p of await getCollection('posts')) {
     const d = p.data;
-    entries.push({ k: 'post', y: d.date?.toISOString().slice(0, 10), t: d.title, te: d.title_en, d: short(d.summary ?? ''), de: d.summary_en ? short(d.summary_en) : undefined, u: `/journal/${p.id}/`, ue: `/en/journal/${p.id}/` });
+    entries.push({ k: 'post', y: d.date?.toISOString().slice(0, 10), t: d.title, te: d.title_en, d: short(d.summary ?? ''), de: d.summary_en ? short(d.summary_en) : undefined, u: `/flux/${p.id}/`, ue: `/en/flux/${p.id}/` });
   }
 
   for (const p of projects) {

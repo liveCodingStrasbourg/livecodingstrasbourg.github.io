@@ -1,0 +1,205 @@
+---
+// The Flux (FR /flux, EN /en/flux): everything that happens in one stream, newest first. Posts (src/content/posts),
+// events (src/content/agenda) with a strip of their photos, and the Media page's archive items (src/content/media).
+// Upcoming events come first, above a "now" line; posts still to come sit just below it. Filter buttons
+// (kept in the URL: /flux#billets) show one kind of item; without JavaScript, everything is shown.
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { isUpcoming, splitLocation, typeLabel } from '../lib/events';
+import { thumbImg } from '../lib/thumbs';
+import { byNewest, postAuthors, postPath, postSummary, postTitle, postType } from '../lib/posts';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const base = fr ? '' : '/en';
+const pick = <T,>(frValue: T, enValue: T | undefined) => (!fr && enValue ? enValue : frValue);
+
+type Item = {
+  kind: 'post' | 'event' | 'media'; filters: string[]; date?: Date; upcoming?: boolean; coming?: boolean;
+  label: string; title: string; href: string; by?: string; text?: string; place?: string; thumbs: string[]; more?: number;
+};
+
+const posts = (await getCollection('posts')).sort(byNewest);
+const postItems: Item[] = await Promise.all(posts.map(async p => ({
+  kind: 'post' as const, filters: ['billets'], date: p.data.date, coming: p.data.coming,
+  label: postType(p, lang), title: postTitle(p, lang), href: postPath(p.id, lang),
+  by: (await postAuthors(p, lang)).map(a => a.name).join(', ') || undefined,
+  text: postSummary(p, lang), thumbs: [...(p.data.cover_image ? [p.data.cover_image] : []), ...p.data.photos].slice(0, 5),
+})));
+
+const eventItems: Item[] = (await getCollection('agenda')).map(e => {
+  const d = e.data;
+  const pics = [...d.photos, ...(d.clips ?? []).map(c => `/videos/clips/${c}.webp`)];
+  const thumbs = pics.length > 0 ? pics.slice(0, 5) : d.cover_image ? [d.cover_image] : [];
+  return {
+    kind: 'event', filters: pics.length > 0 ? ['evenements', 'medias'] : ['evenements'], date: d.date, upcoming: isUpcoming(d.date),
+    label: typeLabel(d.type, lang), title: pick(d.title, d.title_en), href: `${base}/agenda/${e.id}/${pics.length > 0 && !isUpcoming(d.date) && d.photos.length > 0 ? '#photos' : ''}`,
+    place: splitLocation(d.location)?.venue, by: d.participants.length > 0 ? d.participants.map(p => p.replace(/\s*\(.*?\)\s*$/, '')).join(', ') : undefined,
+    thumbs, more: pics.length > 5 ? pics.length - 5 : undefined,
+  };
+});
+
+const mediaLabels: Record<string, [string, string]> = { video: ['Vidéo', 'Video'], audio: ['Audio', 'Audio'], image: ['Photo', 'Photo'], link: ['Lien', 'Link'] };
+const mediaItems: Item[] = (await getCollection('media')).map(m => ({
+  kind: 'media', filters: ['medias'], date: m.data.date,
+  label: (mediaLabels[m.data.type] ?? ['Média', 'Media'])[fr ? 0 : 1], title: pick(m.data.title, m.data.title_en),
+  href: m.data.url ?? `${base}/media/`, text: pick(m.data.description, m.data.description_en),
+  thumbs: m.data.type === 'image' && m.data.url?.startsWith('/images/') ? [m.data.url] : [],
+}));
+
+const dated = [...postItems, ...eventItems, ...mediaItems].filter(i => i.date && !i.coming);
+const upcoming = dated.filter(i => i.upcoming).sort((a, b) => +b.date! - +a.date!);
+const past = dated.filter(i => !i.upcoming).sort((a, b) => +b.date! - +a.date!);
+const coming = postItems.filter(i => i.coming);
+
+const day = (d: Date) => d.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+// The stream, with a year line each time the year changes.
+const rows: ({ year: number } | { item: Item })[] = [];
+let year = 0;
+for (const item of past) {
+  const y = item.date!.getUTCFullYear();
+  if (y !== year) { rows.push({ year: y }); year = y; }
+  rows.push({ item });
+}
+
+const filters = [
+  ['all', fr ? 'Tout' : 'All'],
+  ['billets', fr ? 'Billets' : 'Posts'],
+  ['evenements', fr ? 'Évènements' : 'Events'],
+  ['medias', fr ? 'Photos & vidéos' : 'Photos & videos'],
+];
+---
+<Base title="Flux" description={fr ? 'Tout ce qui se passe à TOPLAP Strasbourg : billets de la communauté, évènements, photos et vidéos.' : 'Everything happening at TOPLAP Strasbourg: community posts, events, photos and videos.'}>
+  <div class="page-header">
+    <h1>Flux</h1>
+    <p>{fr ? 'Billets de la communauté, évènements, photos et vidéos : tout, au fil du temps.' : 'Community posts, events, photos and videos: everything, as it happens.'}</p>
+  </div>
+
+  <div class="flux-filters" role="group" aria-label={fr ? 'Filtrer' : 'Filter'}>
+    {filters.map(([key, label], i) => <button type="button" data-filter={key} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+  </div>
+
+  {(() => {
+    const entry = (item: Item) => (
+      <li class:list={['flux-item', `flux-item--${item.kind}`, { 'flux-item--soon': item.upcoming || item.coming }]} data-filters={item.filters.join(' ')}>
+        <span class="flux-item__date">{item.coming || !item.date ? (fr ? 'à venir' : 'soon') : day(item.date)}</span>
+        <span class="flux-item__dot" aria-hidden="true"></span>
+        <a href={item.href} class="flux-item__card">
+          <span class="flux-item__meta">{item.label}{item.place ? ` · ${item.place}` : ''}{item.upcoming ? (fr ? ' · à venir' : ' · upcoming') : ''}</span>
+          <span class="flux-item__title">{item.title}</span>
+          {item.by && <span class="flux-item__by">{item.kind === 'post' ? (fr ? 'par ' : 'by ') : ''}{item.by}</span>}
+          {item.text && <span class="flux-item__text">{item.text}</span>}
+          {item.thumbs.length > 0 && (
+            <span class="flux-item__thumbs">
+              {item.thumbs.map(src => <img {...thumbImg(src, '120px')} alt="" loading="lazy" />)}
+              {item.more && <span class="flux-item__more">+{item.more}</span>}
+            </span>
+          )}
+        </a>
+      </li>
+    );
+    return (
+      <ol class="flux">
+        {upcoming.map(entry)}
+        <li class="flux-now" data-marker><span>{fr ? 'Maintenant' : 'Now'}</span></li>
+        {coming.map(entry)}
+        {rows.map(r => 'year' in r ? <li class="flux-year" data-marker><span>{r.year}</span></li> : entry(r.item))}
+      </ol>
+    );
+  })()}
+  <p class="flux-none" hidden>{fr ? 'Rien de ce type pour le moment.' : 'Nothing of this kind yet.'}</p>
+
+  <p class="flux-write">{fr
+    ? <>Vous faites partie de la communauté et voulez présenter un projet ? <a href="/contact">Écrivez-nous</a>.</>
+    : <>Part of the community and want to present a project? <a href="/en/contact">Write to us</a>.</>}</p>
+</Base>
+
+<script is:inline>
+  // Filter: shows one kind of item, and hides the year lines left with nothing under them. Kept in the URL (#billets).
+  (() => {
+    const buttons = [...document.querySelectorAll('.flux-filters button')];
+    const rows = [...document.querySelectorAll('.flux > li')];
+    const apply = key => {
+      if (!buttons.some(b => b.dataset.filter === key)) key = 'all';
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
+      rows.forEach(li => { if (!li.hasAttribute('data-marker')) li.hidden = key !== 'all' && !li.dataset.filters.split(' ').includes(key); });
+      // a year line stays when an item follows it before the next line
+      rows.forEach((li, i) => {
+        if (!li.classList.contains('flux-year')) return;
+        let n = i + 1, any = false;
+        while (n < rows.length && !rows[n].hasAttribute('data-marker')) { if (!rows[n].hidden) { any = true; break; } n++; }
+        li.hidden = !any;
+      });
+      document.querySelector('.flux-none').hidden = rows.some(li => !li.hasAttribute('data-marker') && !li.hidden);
+    };
+    buttons.forEach(b => b.addEventListener('click', () => {
+      history.replaceState(null, '', b.dataset.filter === 'all' ? location.pathname : '#' + b.dataset.filter);
+      apply(b.dataset.filter);
+    }));
+    apply(location.hash.slice(1) || 'all');
+  })();
+</script>
+
+<style>
+  .flux-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.4rem; }
+  .flux-filters button {
+    font: inherit; font-size: 0.82rem; cursor: pointer; padding: 0.2rem 0.6rem;
+    color: var(--fg); background: var(--bg); border: 2px solid var(--line);
+  }
+  .flux-filters button:hover { border-color: var(--accent); }
+  .flux-filters button[aria-pressed="true"] { color: #000; background: var(--toplap-yellow); border-color: #000; box-shadow: 3px 3px 0 var(--pop-2); }
+
+  /* The stream: a date column, a line with a dot per item, the card. */
+  .flux { list-style: none; margin: 0; padding: 0; max-width: 78ch; position: relative; }
+  .flux::before { content: ''; position: absolute; top: 0; bottom: 0; left: 5.6rem; width: 2px; background: var(--line); }
+  .flux > li[hidden] { display: none; }
+  .flux-item { display: grid; grid-template-columns: 4.8rem 1.6rem 1fr; align-items: start; margin: 0 0 1rem; }
+  .flux-item__date { font-size: 0.78rem; color: var(--muted); text-align: right; padding-top: 0.75rem; white-space: nowrap; }
+  .flux-item__dot {
+    justify-self: center; margin: 0.85rem 0 0 0.8rem; width: 0.8rem; height: 0.8rem; position: relative; z-index: 1;
+    background: var(--pop-1); border: 2px solid #000;
+  }
+  .flux-item--post .flux-item__dot { background: var(--toplap-yellow); }
+  .flux-item--media .flux-item__dot { background: var(--pop-3); }
+  .flux-item__card {
+    min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; margin-left: 0.6rem; padding: 0.6rem 0.8rem;
+    color: var(--fg); text-decoration: none; background: var(--bg); border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--pop, var(--pop-1));
+  }
+  .flux-item__card:hover { border-color: var(--fg); transform: translate(-1px, -1px); }
+  .flux-item--post .flux-item__card { box-shadow: 4px 4px 0 var(--toplap-yellow); border-color: var(--fg); }
+  .flux-item--soon .flux-item__card { border-style: dashed; }
+  .flux-item__meta { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .flux-item__title { font-weight: bold; }
+  .flux-item--post .flux-item__title { font-size: 1.1rem; }
+  .flux-item__by { font-size: 0.85rem; color: var(--accent2); }
+  .flux-item--event .flux-item__by { color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
+  .flux-item__text {
+    font-family: var(--font-text); font-size: 0.9rem; line-height: 1.55;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+  }
+  .flux-item__thumbs { display: flex; gap: 0.3rem; margin-top: 0.3rem; align-items: stretch; }
+  .flux-item__thumbs img { flex: 1 1 0; min-width: 0; max-width: calc((100% - 1.2rem) / 5); aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 1px solid var(--line); }
+  .flux-item__more { display: grid; place-items: center; flex: none; padding: 0 0.2rem; font-size: 0.8rem; color: var(--muted); }
+
+  .flux-year, .flux-now { display: grid; grid-template-columns: 4.8rem 1fr; margin: 1.4rem 0 1rem; }
+  .flux-year span, .flux-now span {
+    grid-column: 1; justify-self: end; position: relative; z-index: 1; padding: 0.1rem 0.5rem; font-weight: bold;
+    background: #000; color: var(--toplap-yellow); border: 2px solid #000;
+  }
+  .flux-now span { background: var(--toplap-yellow); color: #000; box-shadow: 3px 3px 0 var(--pop-2); }
+  .flux-now { margin-top: 0.4rem; }
+  .flux > .flux-now:first-child { margin-top: 0; }
+
+  .flux-write { margin-top: 2rem; font-size: 0.88rem; }
+
+  @media (max-width: 560px) {
+    .flux::before { left: 0.4rem; }
+    .flux-item { grid-template-columns: 1rem 1fr; }
+    .flux-item__dot { grid-column: 1; grid-row: 1 / span 2; margin: 0.85rem 0 0; width: 0.7rem; height: 0.7rem; }
+    .flux-item__date { grid-column: 2; grid-row: 1; text-align: left; padding: 0 0 0.2rem 0.6rem; }
+    .flux-item__card { grid-column: 2; grid-row: 2; }
+    .flux-year, .flux-now { grid-template-columns: 1fr; }
+    .flux-year span, .flux-now span { justify-self: start; }
+  }
+</style>

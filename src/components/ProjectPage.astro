@@ -2,7 +2,7 @@
 // One project's own page (FR and EN).
 import Base from '../layouts/Base.astro';
 import ArtistName from './ArtistName.astro';
-import JournalLinks from './JournalLinks.astro';
+import PostLinks from './PostLinks.astro';
 import { getCollection } from 'astro:content';
 import { detailParagraphs } from '../lib/events';
 import { SERIES, bySeriesOrder, isOpenCall, projectPath, projectTitle, youtubeEmbed } from '../lib/projects';
@@ -101,5 +101,5 @@ const shareDesc = desc.length > 160 ? desc.slice(0, 157).replace(/\s+\S*$/, '') 
     </>
   )}
 
-  <JournalLinks lang={lang} project={project.id} />
+  <PostLinks lang={lang} project={project.id} />
 </Base>

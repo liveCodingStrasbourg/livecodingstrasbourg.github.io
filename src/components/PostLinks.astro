@@ -1,0 +1,27 @@
+---
+// "Dans le flux": the posts about an artist, an event or a project, at the bottom of its page.
+import { postsAbout, postPath, postTitle, postType, postDate } from '../lib/posts';
+interface Props { lang: 'fr' | 'en'; artist?: string; event?: string; project?: string }
+const { lang, ...what } = Astro.props;
+const posts = await postsAbout(what);
+---
+{posts.length > 0 && (
+  <>
+    <hr />
+    <div class="section-label">{lang === 'en' ? 'In the Flux' : 'Dans le flux'}</div>
+    <ul class="post-links">
+      {posts.map(p => (
+        <li>
+          <span class="post-links__meta">{postType(p, lang)} · {postDate(p, lang)}</span>
+          <a href={postPath(p.id, lang)}>{postTitle(p, lang)}</a>
+        </li>
+      ))}
+    </ul>
+  </>
+)}
+
+<style>
+  .post-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .post-links li { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; align-items: baseline; }
+  .post-links__meta { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; min-width: 12rem; }
+</style>

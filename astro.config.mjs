@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import mdx from '@astrojs/mdx';
 
 export default defineConfig({
   site: 'https://livecodingstrasbourg.github.io',
@@ -9,11 +10,16 @@ export default defineConfig({
   compressHTML: true,
   // Browsers the CSS is built for: keeps the -webkit- prefixes older Safari versions need.
   vite: { build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] } },
-  integrations: [sitemap({ filter: (page) => !/\/lab\/(live|scene)\/?$/.test(page) })],
+  integrations: [mdx(), sitemap({ filter: (page) => !/\/lab\/(live|scene)\/?$/.test(page) })],
   build: {
     format: 'directory',
   },
   redirects: {
+    // the Journal became the Flux (December 2026)
+    '/journal': '/flux',
+    '/en/journal': '/en/flux',
+    '/journal/2026-12-18-chaos-lab-14-report': '/flux/2026-12-18-chaos-lab-14-report',
+    '/en/journal/2026-12-18-chaos-lab-14-report': '/en/flux/2026-12-18-chaos-lab-14-report',
     // Chaos Lab VII archive pages from the previous site
     '/chaoslab': '/agenda/2025-05-chaos-lab-7',
     '/chaoslab_backup': '/agenda/2025-05-chaos-lab-7',

@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import GeneratedCover from './GeneratedCover.astro';
 import ToolTags from './ToolTags.astro';
-import JournalLinks from './JournalLinks.astro';
+import PostLinks from './PostLinks.astro';
 import { getCollection } from 'astro:content';
 import { artistKey } from '../lib/artists';
 
@@ -72,5 +72,5 @@ const fmt = (date: Date) => date.toLocaleDateString(en ? 'en-GB' : 'fr-FR', { da
     </>
   )}
 
-  <JournalLinks lang={lang} artist={artist.id} />
+  <PostLinks lang={lang} artist={artist.id} />
 </Base>

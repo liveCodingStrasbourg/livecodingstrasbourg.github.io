@@ -1,10 +1,10 @@
 import { getCollection } from 'astro:content';
 
 // Artists get their own page only when there's something more to show than the
-// card: videos, or posts they wrote in the journal. Without it, the card stays a plain, non-clickable card.
-const journalAuthors = new Set((await getCollection('journal')).flatMap(p => p.data.authors.map(a => a.id)));
+// card: videos, or posts they wrote (the Flux). Without it, the card stays a plain, non-clickable card.
+const postAuthorIds = new Set((await getCollection('posts')).flatMap(p => p.data.authors.map(a => a.id)));
 export const hasArtistPage = (artist: { id: string; data: { videos?: string[] } }) =>
-  (artist.data.videos?.length ?? 0) > 0 || journalAuthors.has(artist.id);
+  (artist.data.videos?.length ?? 0) > 0 || postAuthorIds.has(artist.id);
 
 export const artistPagePath = (id: string, lang: string) => `${lang === 'en' ? '/en' : ''}/artists/${id}/`;
 

@@ -6,6 +6,8 @@ import ToolTags from './ToolTags.astro';
 import PostLinks from './PostLinks.astro';
 import { getCollection } from 'astro:content';
 import { artistKey } from '../lib/artists';
+import { thumbImg } from '../lib/thumbs';
+import youtube from '../data/youtube.json';
 
 interface Props { artist: any; lang: 'fr' | 'en' }
 const { artist, lang } = Astro.props;
@@ -18,6 +20,7 @@ const base = en ? '/en' : '';
 const events = (await getCollection('agenda'))
   .filter(e => e.data.participants?.some((p: string) => artistKey(p) === artistKey(d.name)))
   .sort((a, b) => +b.data.date - +a.data.date);
+const ytVideos = (youtube as { id: string; artist?: string; title: string; date: string; thumb: string }[]).filter(v => v.artist === artist.id);
 const fmt = (date: Date) => date.toLocaleDateString(en ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 <Base title={d.name} description={bio || d.name} image={d.image ?? (d.videos?.[0] ? `/videos/artists/${d.videos[0]}.webp` : undefined)}>
@@ -57,6 +60,24 @@ const fmt = (date: Date) => date.toLocaleDateString(en ? 'en-GB' : 'fr-FR', { da
     </>
   )}
 
+  {ytVideos.length > 0 && (
+    <>
+      <hr />
+      <div class="section-label">{en ? 'On YouTube' : 'Sur YouTube'}</div>
+      <ul class="artist-yt">
+        {ytVideos.map(v => (
+          <li>
+            <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer">
+              <img {...thumbImg(v.thumb, '220px')} alt="" loading="lazy" />
+              <span>{v.title}</span>
+            </a>
+            <span class="artist-yt__date">{fmt(new Date(v.date))}</span>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
   {events.length > 0 && (
     <>
       <hr />
@@ -74,3 +95,10 @@ const fmt = (date: Date) => date.toLocaleDateString(en ? 'en-GB' : 'fr-FR', { da
 
   <PostLinks lang={lang} artist={artist.id} />
 </Base>
+
+<style>
+  .artist-yt { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.9rem; }
+  .artist-yt a { display: flex; flex-direction: column; gap: 0.3rem; text-decoration: none; color: var(--fg); font-size: 0.88rem; }
+  .artist-yt img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 2px solid var(--line); }
+  .artist-yt__date { font-size: 0.75rem; color: var(--muted); }
+</style>

@@ -544,7 +544,9 @@ page or app: no post needed, its text stays in one place.
 (an artist's file name, or a name; the channel's feed, and/or single `videos` by id;
 videos to leave out), then
 run `npm run youtube` and publish. It saves the latest videos to
-`src/data/youtube.json` and their thumbnails to `public/images/youtube/`. Run it
+`src/data/youtube.json` (title, date, the first paragraph of the description)
+and their thumbnails to `public/images/youtube/`. An artist with videos there gets
+an artist page listing them, and their name links to it in the Flux. Run it
 again from time to time to bring in new videos: the build never goes to YouTube.
 
 Posts by the community live in `src/content/posts/`, one `.md` (or `.mdx`) file

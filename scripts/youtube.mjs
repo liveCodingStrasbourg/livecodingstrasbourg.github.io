@@ -21,18 +21,25 @@ const saveThumb = async id => {
   return thumb;
 };
 const key = ch => ch.feed ?? ch.artist ?? ch.name;
+// A video's description, made short: its first paragraph, without links or hashtags, at most ~200 characters.
+const shorten = text => {
+  const para = (text ?? '').split(/\n\s*\n/).map(p => p.replace(/https?:\/\/\S+/g, '').replace(/#\S+/g, '').replace(/\s+/g, ' ').trim()).find(p => p.length > 0) ?? '';
+  return para.length > 200 ? para.slice(0, 199).replace(/\s+\S*$/, '') + '…' : para;
+};
 
 for (const ch of channels) {
   // single videos: title from YouTube's oEmbed, date from the video page
   for (const id of ch.videos ?? []) {
-    if (byId.has(id)) continue;
+    if (byId.get(id)?.text !== undefined) continue;
     const meta = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${id}&format=json`);
     if (!meta.ok) { console.error(`youtube: video ${id}: ${meta.status}, skipped`); continue; }
     const { title } = await meta.json();
     const page = await (await fetch(`https://www.youtube.com/watch?v=${id}`, { headers: { 'Accept-Language': 'en' } })).text();
     const date = page.match(/"(?:uploadDate|publishDate)":"(\d{4}-\d\d-\d\d)/)?.[1];
     if (!date) { console.error(`youtube: video ${id}: no date found, skipped`); continue; }
-    byId.set(id, { id, channel: key(ch), ...(ch.artist ? { artist: ch.artist } : { name: ch.name }), title, date, thumb: await saveThumb(id) });
+    let desc = '';
+    try { desc = JSON.parse(`"${page.match(/"shortDescription":"((?:[^"\\]|\\.)*)"/)?.[1] ?? ''}"`); } catch {}
+    byId.set(id, { id, channel: key(ch), ...(ch.artist ? { artist: ch.artist } : { name: ch.name }), title, date, text: shorten(desc), thumb: await saveThumb(id) });
   }
   if (!ch.feed) continue;
   const res = await fetch(`https://www.youtube.com/feeds/videos.xml?${ch.feed}`);
@@ -43,8 +50,9 @@ for (const ch of channels) {
     if (!id || ch.exclude?.includes(id)) continue;
     const title = decode(entry.match(/<title>([^<]*)/)?.[1] ?? '');
     const date = entry.match(/<published>([^<]+)/)?.[1]?.slice(0, 10);
+    const text = shorten(decode(entry.match(/<media:description>([^<]*)/)?.[1] ?? ''));
     const thumb = await saveThumb(id);
-    byId.set(id, { id, channel: key(ch), ...(ch.artist ? { artist: ch.artist } : { name: ch.name }), title, date, thumb });
+    byId.set(id, { id, channel: key(ch), ...(ch.artist ? { artist: ch.artist } : { name: ch.name }), title, date, text, thumb });
   }
 }
 const excluded = new Set(channels.flatMap(c => c.exclude ?? []));

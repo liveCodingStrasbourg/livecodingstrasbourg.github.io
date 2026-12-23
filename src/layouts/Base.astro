@@ -37,13 +37,16 @@ if (alternate !== undefined) {
 // Both versions of the page, each with its full address (search engines ignore relative ones).
 const versions = altPath ? { [lang]: canonicalURL, [otherLang]: new URL(altPath, Astro.site ?? Astro.url).toString() } : {};
 
+// Each menu item also stands for the pages under it (an event, an artist, a project…), so the current section is always marked.
 const navLinks = [
-  { href: getLocalePath(lang, '/agenda'), label: t('nav.agenda') },
-  { href: getLocalePath(lang, '/artists'), label: t('nav.artists') },
-  { href: getLocalePath(lang, '/lab'), label: 'Lab' },
-  { href: getLocalePath(lang, '/flux'), label: 'Flux' },
-  { href: getLocalePath(lang, '/contact'), label: t('nav.contact') },
+  { href: getLocalePath(lang, '/agenda'), label: t('nav.agenda'), section: ['/agenda'] },
+  { href: getLocalePath(lang, '/artists'), label: t('nav.artists'), section: ['/artists'] },
+  { href: getLocalePath(lang, '/lab'), label: 'Lab', section: ['/lab', '/projects', '/ressources'] },
+  { href: getLocalePath(lang, '/flux'), label: 'Flux', section: ['/flux'] },
+  { href: getLocalePath(lang, '/contact'), label: t('nav.contact'), section: ['/contact', '/book-us', '/media'] },
 ];
+const here = Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+const inSection = (section: string[]) => section.some(s => here === s || here.startsWith(s + '/'));
 ---
 <!doctype html>
 <html lang={lang}>
@@ -101,8 +104,8 @@ const navLinks = [
       </div>
     </div>
     <nav class="site-nav" aria-label="Navigation principale">
-      {navLinks.map(({ href, label }) => (
-        <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+      {navLinks.map(({ href, label, section }) => (
+        <a href={href} aria-current={inSection(section) ? 'page' : undefined}>
           {label}
         </a>
       ))}

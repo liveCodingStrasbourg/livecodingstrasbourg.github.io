@@ -1,0 +1,4 @@
+{
+  "_comment": "Ways to give money, shown under « Soutenir » on the Contact & soutien page (/contact). Each entry: name, url (a link: PayPal, Liberapay, HelloAsso…) and/or address (shown with a copy button: a crypto wallet, an IBAN…), desc and desc_en (one short sentence). While the list is empty, the « Faire un don » block is not shown.",
+  "donate": []
+}

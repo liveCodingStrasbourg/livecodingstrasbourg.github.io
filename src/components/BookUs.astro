@@ -64,6 +64,23 @@ const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${en
     ))}
   </ul>
 
+  {/* Two ways to book: the whole thing at once (clé en main), or one artist of the collective. */}
+  <div class="book-ways">
+    <section class="book-way" style="--pop: var(--pop-2)">
+      <h2>{fr ? 'Formule clé en main' : 'Turnkey package'}</h2>
+      <p>{fr
+        ? 'Nous pouvons prendre en charge tout un évènement : scénographie, visuels, ateliers et concerts, avec les artistes de la communauté.'
+        : 'We can take care of a whole event: scenography, visuals, workshops and concerts, with artists from the community.'}</p>
+    </section>
+    <section class="book-way" style="--pop: var(--pop-4)">
+      <h2>{fr ? 'Les artistes du collectif' : 'The collective’s artists'}</h2>
+      <p>{fr
+        ? 'Chaque artiste du collectif peut aussi être invité·e pour un évènement : un set, des visuels, un atelier.'
+        : 'Each artist of the collective can also be booked for an event: a set, visuals, a workshop.'}</p>
+      <a href={`${p}/artists/#collectif`}>{fr ? 'Découvrir les artistes →' : 'Meet the artists →'}</a>
+    </section>
+  </div>
+
   <div class="book-cols">
     <section>
       <FriseHeading label={fr ? 'Pour qui' : 'For whom'} />
@@ -88,7 +105,7 @@ const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${en
         : 'Write to us with the date, the place, the audience and what you have in mind: we come back to you with a proposal and a quote that fits (we are a non-profit).'}</p>
     </div>
     <a class="book-cta__btn" href={mailto}>{fr ? 'Écrire un email →' : 'Send an email →'}</a>
-    <p class="book-cta__alt">{email} · <a href={`${p}/contact`}>{fr ? 'autres contacts' : 'other contacts'}</a></p>
+    <p class="book-cta__alt">{email} · <a href={`${p}/contact`}>{fr ? 'autres contacts' : 'other contacts'}</a> · <a href={`${p}/contact#soutien`}>{fr ? 'nous soutenir autrement : dons, bénévolat' : 'other ways to support us: donations, volunteering'}</a></p>
   </div>
 </Base>
 
@@ -101,6 +118,10 @@ const mailto = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${en
   }
   .book-offers h2 { font-size: 1.05rem; margin: 0 0 0.35rem; }
   .book-offers p { margin: 0; font-size: 0.88rem; line-height: 1.6; color: var(--muted); }
+  .book-ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 14px; margin: 0 0 2rem; }
+  .book-way { padding: 0.9rem 1rem 1rem; border: 2px solid var(--fg); box-shadow: calc(var(--px) * 2) calc(var(--px) * 2) 0 var(--pop); background: var(--bg); }
+  .book-way h2 { font-size: 1.1rem; margin: 0 0 0.35rem; }
+  .book-way p { margin: 0 0 0.5rem; font-size: 0.9rem; line-height: 1.6; }
   .book-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 0 2rem; }
   .book-list { margin: 0.4rem 0 0.8rem; padding-left: 1.2rem; line-height: 1.8; }
   .book-list li::marker { content: '▸ '; color: var(--pop-2); }

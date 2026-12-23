@@ -1,0 +1,118 @@
+---
+// Contact & soutien page (FR /contact, EN /en/contact): how to reach us, then how to support us:
+// donations (src/data/support.json, hidden while empty), volunteering, and booking us (/book-us).
+import Base from '../layouts/Base.astro';
+import FriseHeading from './FriseHeading.astro';
+import support from '../data/support.json';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const p = fr ? '' : '/en';
+const email = 'livecodingstrasbourg@gmail.com';
+
+const links = [
+  { label: 'Email', value: email, url: `mailto:${email}` },
+  { label: 'Discord', value: 'discord.gg/gQbSPPgZTc', url: 'https://discord.gg/gQbSPPgZTc' },
+  { label: 'Signal', value: fr ? 'Groupe public TOPLAP' : 'TOPLAP public group', url: 'https://signal.group/#CjQKIEm5VuZh8h3m-g_PoG1mlPUuJLfSuwX5-1kF_-JFvTneEhDzD-OyxV9-2R5GR_4awCOo' },
+  { label: 'Mobilizon', value: '@toplapstrasbourg', url: 'https://mobilizon.fr/@toplapstrasbourg' },
+  { label: 'Instagram', value: '@toplapstrasbourg', url: 'https://www.instagram.com/toplapstrasbourg/' },
+  { label: 'YouTube', value: '@livecodingstrasbourg8206', url: 'https://www.youtube.com/@livecodingstrasbourg8206' },
+];
+
+type Gift = { name: string; url?: string; address?: string; desc?: string; desc_en?: string };
+const donate = (support.donate as Gift[]).filter(g => g.name && (g.url || g.address));
+
+const volunteerMail = `mailto:${email}?subject=${encodeURIComponent(fr ? 'Bénévolat TOPLAP Strasbourg' : 'Volunteering TOPLAP Strasbourg')}`;
+---
+<Base
+  title={fr ? 'Contact & soutien' : 'Contact & support'}
+  description={fr
+    ? 'Contacter TOPLAP Strasbourg (email, Discord, réseaux sociaux) et soutenir l’association : dons, bénévolat, nous inviter.'
+    : 'Get in touch with TOPLAP Strasbourg (email, Discord, social media) and support the association: donations, volunteering, booking us.'}
+>
+  <div class="page-header">
+    <h1>{fr ? 'Contact & soutien' : 'Contact & support'}</h1>
+    <p style="color:var(--muted)">{fr
+      ? 'Une question, une envie de rejoindre un atelier, une proposition ? Écrivez-nous.'
+      : 'A question, want to join a workshop, a proposal? Get in touch.'}</p>
+  </div>
+
+  <FriseHeading label="Contact" id="contact" />
+  <div class="tool-grid">
+    {links.map(l => (
+      <div class="tool-card">
+        <div class="tool-card__name">
+          <a href={l.url} target={l.url.startsWith('mailto:') ? undefined : '_blank'} rel={l.url.startsWith('mailto:') ? undefined : 'noopener noreferrer'}>{l.label}</a>
+        </div>
+        <p class="tool-card__desc">{l.value}</p>
+      </div>
+    ))}
+  </div>
+  <p class="contact-note">{fr
+    ? 'Le plus sûr pour être tenu·e au courant des prochains ateliers et Chaos Labs : rejoindre le Discord. C’est aussi là que se discutent la plupart des questions pratiques et des idées de collaboration.'
+    : 'The most reliable way to stay in the loop about upcoming workshops and Chaos Labs: join the Discord. It’s also where most practical questions and collaboration ideas get discussed.'}</p>
+
+  <FriseHeading label={fr ? 'Soutenir' : 'Support us'} id="soutien" />
+  <div class="support">
+    {donate.length > 0 && (
+      <section class="support-box" id="dons">
+        <h2>{fr ? 'Faire un don' : 'Donate'}</h2>
+        <ul class="support-gifts">
+          {donate.map(g => (
+            <li>
+              <strong>{g.url ? <a href={g.url} target="_blank" rel="noopener noreferrer">{g.name} ↗</a> : g.name}</strong>
+              {(fr ? g.desc : g.desc_en ?? g.desc) && <span>{fr ? g.desc : g.desc_en ?? g.desc}</span>}
+              {g.address && (
+                <span class="support-addr"><code>{g.address}</code><button type="button" data-copy={g.address}>{fr ? 'copier' : 'copy'}</button></span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="support-box" id="benevoles">
+      <h2>{fr ? 'Devenir bénévole' : 'Volunteer'}</h2>
+      <p>{fr
+        ? 'Les Chaos Labs, les ateliers et les jams sont organisés par des bénévoles. Envie de donner un coup de main ? Écrivez-nous ou passez sur le Discord.'
+        : 'Chaos Labs, workshops and jams are run by volunteers. Want to lend a hand? Write to us or come by the Discord.'}</p>
+      <a class="support-btn" href={volunteerMail}>{fr ? 'Proposer son aide →' : 'Offer to help →'}</a>
+    </section>
+
+    <section class="support-box" id="inviter">
+      <h2>{fr ? 'Nous inviter' : 'Book us'}</h2>
+      <p>{fr
+        ? 'Un atelier, un concert ou une installation chez vous : c’est aussi une façon de soutenir l’association.'
+        : 'A workshop, a concert or an installation at your place: it’s also a way to support the association.'}</p>
+      <a class="support-btn" href={`${p}/book-us`}>{fr ? 'Tout est expliqué ici →' : 'Everything is explained here →'}</a>
+    </section>
+  </div>
+</Base>
+
+<script is:inline>
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+    navigator.clipboard?.writeText(b.dataset.copy).then(() => { const t = b.textContent; b.textContent = '✓'; setTimeout(() => (b.textContent = t), 1500); });
+  }));
+</script>
+
+<style>
+  .contact-note { font-size: 0.85rem; color: var(--muted); line-height: 1.6; max-width: 72ch; }
+  .support { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+  .support-box { padding: 0.9rem 1rem 1rem; border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--pop-3); background: var(--bg); display: flex; flex-direction: column; align-items: flex-start; }
+  .support-box:nth-child(2) { box-shadow: 3px 3px 0 var(--pop-2); }
+  .support-box:nth-child(3) { box-shadow: 3px 3px 0 var(--pop-1); }
+  .support-box h2 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+  .support-box p { margin: 0 0 0.8rem; font-size: 0.9rem; line-height: 1.6; flex: 1; }
+  .support-btn {
+    display: inline-block; padding: 0.4rem 0.8rem; font-weight: bold; text-decoration: none; font-size: 0.85rem;
+    background: var(--toplap-yellow); color: #000; border: 2px solid #000; box-shadow: 3px 3px 0 var(--pop-2);
+  }
+  .support-btn:hover { transform: translate(-1px, -1px); }
+  .support-gifts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; width: 100%; }
+  .support-gifts li { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.9rem; }
+  .support-gifts span { color: var(--muted); font-size: 0.85rem; }
+  .support-addr { display: flex; gap: 0.4rem; align-items: center; min-width: 0; }
+  .support-addr code { overflow-wrap: anywhere; font-size: 0.78rem; }
+  .support-addr button { font: inherit; font-size: 0.75rem; padding: 0.1rem 0.4rem; cursor: pointer; background: var(--bg); color: var(--fg); border: 1px solid var(--line); }
+</style>

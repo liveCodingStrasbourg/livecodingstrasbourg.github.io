@@ -51,7 +51,7 @@ npm run build
 | Photos / videos / audio on the Media page | `src/content/media/*.md` |
 | Projects on the Lab page | `src/content/projects/*.md` |
 | Images | `public/images/…` |
-| Contact page (email, Discord, socials) | `src/pages/contact.astro` and `src/pages/en/contact.astro` |
+| Contact & soutien page (email, Discord, socials; donations, volunteering) | `src/components/ContactPage.astro`; donation links in `src/data/support.json` |
 | Lab page: "Apprendre" row and "Live coding worldwide"; "Le réseau ami" on the Collectif & ami·es page (FR and EN) | `src/lib/resources.ts` |
 | Lab page layout and section order | `src/components/LabIndex.astro` |
 | Charter | `src/pages/charte.astro` and `src/pages/en/charter.astro` |
@@ -430,9 +430,13 @@ Adding a new value to a fixed category is a code change: add it in
 - **In content files**: links are always a `label` + `url` pair inside `links:`
   (see examples above). Change the `url` to fix a link, the `label` to change the
   button text.
-- **Contact page**: the list at the top of `src/pages/contact.astro` **and**
-  `src/pages/en/contact.astro` (email, Discord, YouTube, Facebook). Each line has
-  a `label`, the displayed `value`, and the `url`.
+- **Contact & soutien page** (`/contact`, FR and EN in one file,
+  `src/components/ContactPage.astro`): the contact list at the top (`label`,
+  displayed `value`, `url`), then « Soutenir »: donations, volunteering, booking us.
+- **Donations**: `src/data/support.json`, one entry per way to give:
+  `{ "name": "PayPal", "url": "https://…", "desc": "…", "desc_en": "…" }`, or with
+  `"address": "…"` instead of (or with) `url` for a crypto wallet or an IBAN (shown
+  with a copy button). While the list is empty, the « Faire un don » block is hidden.
 - **Lab page links** (`/lab`, which replaced the Projects and Ressources pages):
   everything is in `src/lib/resources.ts`, a French and an English list each:
   `docItems` (the "Apprendre" row: course, charter), `world` (live coding
@@ -459,7 +463,7 @@ or between `{ }` as it is.
 | Page | French | English |
 |---|---|---|
 | Homepage (hero buttons, intro text) | `src/components/HomePage.astro` (`fr:`) | same file (`en:`) |
-| Contact | `src/pages/contact.astro` | `src/pages/en/contact.astro` |
+| Contact & soutien | `src/components/ContactPage.astro` (both languages) | |
 | Book us (both languages in one file) | `src/components/BookUs.astro` | same file |
 | Charter | `src/pages/charte.astro` | `src/pages/en/charter.astro` |
 | Course (FR only) | `src/pages/ressources/cours-live-coding.astro` | — |

@@ -1,0 +1,24 @@
+{
+  "_comment": "Presse & logos page (/media). text / text_en: the presentation to copy (plain text). photos: the selection, each with src (an image of the site), event (file name in src/content/agenda/, for the caption) and credit (the photographer; empty = no credit shown). videos: YouTube ids, with a credit.",
+  "text": "TOPLAP Strasbourg est une association qui fait vivre à Strasbourg le live coding (écrire du code en direct, projeté à l'écran, pour créer sons et images devant le public) et l'art numérique sous toutes ses formes. Concerts, Chaos Labs et ateliers ouverts à tous les niveaux : on y partage outils, codes et savoir-faire.",
+  "text_en": "TOPLAP Strasbourg is an association that brings live coding (writing code live, projected on screen, to make sound and images in front of an audience) and digital art in all its forms to Strasbourg. Concerts, Chaos Labs and workshops open to all levels: we share tools, code and know-how.",
+  "photos": [
+    { "src": "/images/chaos-labs/cl14-aurelie-verdun-07.webp", "event": "2026-12-18-concert-shadok", "credit": "Aurélie Verdun" },
+    { "src": "/images/chaos-labs/cl14-aurelie-verdun-10.webp", "event": "2026-12-18-concert-shadok", "credit": "Aurélie Verdun" },
+    { "src": "/images/chaos-labs/cl11-05.webp", "event": "2026-06-chaos-lab-11", "credit": "" },
+    { "src": "/images/chaos-labs/cl11-01.webp", "event": "2026-06-chaos-lab-11", "credit": "" },
+    { "src": "/images/chaos-labs/afterwork-04.webp", "event": "2026-07-28-chaos-afterwork", "credit": "" },
+    { "src": "/images/chaos-labs/cl7-01.webp", "event": "2025-05-chaos-lab-7", "credit": "" },
+    { "src": "/images/chaos-labs/cl7-11.webp", "event": "2025-05-chaos-lab-7", "credit": "" },
+    { "src": "/images/chaos-labs/cl7-12.webp", "event": "2025-05-chaos-lab-7", "credit": "" },
+    { "src": "/images/chaos-labs/cl65-03.webp", "event": "2024-12-chaos-lab-6-5", "credit": "" },
+    { "src": "/images/chaos-labs/cl2-05.webp", "event": "2022-10-chaos-lab-2", "credit": "" },
+    { "src": "/images/chaos-labs/cl2-10.webp", "event": "2022-10-chaos-lab-2", "credit": "" },
+    { "src": "/images/chaos-labs/cl2-14.webp", "event": "2022-10-chaos-lab-2", "credit": "" }
+  ],
+  "videos": [
+    { "id": "9geH-_CRX2k", "credit": "nuance" },
+    { "id": "o2A-gha15o4", "credit": "nuance" },
+    { "id": "_jDPxvsaIls", "credit": "nuance" }
+  ]
+}

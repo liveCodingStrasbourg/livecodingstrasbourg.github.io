@@ -14,6 +14,7 @@ tools:
   - Sonic Pi
 photos:
   - "/images/events/2017-05-elastic-ateliers-affiche.webp"
+  - "/images/media/atelier-jam.webp"
 tags:
   - atelier
   - sonic pi

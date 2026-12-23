@@ -11,4 +11,7 @@ participants: []
 tags:
   - atelier
   - interaction
+photos:
+  - "/images/media/atelier-2025-a.webp"
+  - "/images/media/atelier-2025-b.webp"
 ---

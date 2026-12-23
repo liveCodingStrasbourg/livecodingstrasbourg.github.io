@@ -42,7 +42,6 @@ const navLinks = [
   { href: getLocalePath(lang, '/artists'), label: t('nav.artists') },
   { href: getLocalePath(lang, '/lab'), label: 'Lab' },
   { href: getLocalePath(lang, '/flux'), label: 'Flux' },
-  { href: getLocalePath(lang, '/media'), label: t('nav.media') },
   { href: getLocalePath(lang, '/contact'), label: t('nav.contact') },
 ];
 ---
@@ -130,6 +129,7 @@ const navLinks = [
     <p>
       LiveCoding Strasbourg &mdash; {new Date().getFullYear()}
       &nbsp;·&nbsp; <a href={lang === 'fr' ? '/charte' : '/en/charter'}>{lang === 'fr' ? 'Charte' : 'Charter'}</a>
+      &nbsp;·&nbsp; <a href={lang === 'fr' ? '/media' : '/en/media'}>{lang === 'fr' ? 'Presse & logos' : 'Press & logos'}</a>
       &nbsp;·&nbsp; <a href="/rss.xml">RSS</a>
     </p>
     <RetroTV lang={lang} />

@@ -48,7 +48,8 @@ npm run build
 | Events, workshops, Chaos Labs | `src/content/agenda/*.md` |
 | Artists ("Collectif & ami·es" page, `/artists`, + pop-ups on events) | `src/content/artists/*.md` |
 | Software on the Lab page (ours and external) | `src/content/tools/*.md` |
-| Photos / videos / audio on the Media page | `src/content/media/*.md` |
+| Presse & logos page (`/media`): presentation text, photo and video selection | `src/data/press.json` |
+| Archive items with no event (shown in the Flux) | `src/content/media/*.md` |
 | Projects on the Lab page | `src/content/projects/*.md` |
 | Images | `public/images/…` |
 | Contact & soutien page (email, Discord, socials; donations, volunteering) | `src/components/ContactPage.astro`; donation links in `src/data/support.json` |
@@ -290,8 +291,9 @@ guide_en: "/en/resources/ibniz"                # optional – the same guide in 
 
 ## Media
 
-One file per item in `src/content/media/`. The Media page groups them by type
-(videos, photos, audio, links), newest first.
+One file per item in `src/content/media/`: photos, videos, audio or links that
+belong to **no agenda event**. They are shown in the Flux (« Photos & vidéos »).
+A photo of an event goes in that event's `photos` instead.
 
 ```yaml
 ---
@@ -360,7 +362,7 @@ button (its first link). Three apps live in the site itself:
 
 1. Put the file in `public/images/`, in the matching folder:
    - `public/images/chaos-labs/` – event posters & photos
-   - `public/images/media/` – Media page
+   - `public/images/media/` – archive items with no event (src/content/media)
    - `public/images/artists/` – artist pictures (create it if needed)
 2. Refer to it **starting from `/images/`** — without `public`:
    `cover_image: "/images/chaos-labs/cl12-poster.webp"`.
@@ -538,7 +540,7 @@ how to undo a change are in **[update.md](update.md)**.
 
 The Flux (`/flux`, menu "Flux") is one stream of everything, newest first:
 community posts, agenda events (with a strip of their photos and clips) and the
-Media page's archive items, plus the Lab's works and tools that have a `date`,
+archive items with no event (src/content/media), plus the Lab's works and tools that have a `date`,
 with filters (Tout, Billets, Évènements, Lab, Photos & vidéos). Events and media
 need nothing more: they come from their own files. A Lab work or tool shows up
 on its `date` (add `date_precision: month` when only the month is known), with
@@ -611,21 +613,19 @@ The text, in Markdown: paragraphs, ## subtitles, [links](https://…), `code`,
   "Dans le flux". A wrong event name stops the build. In `.mdx`, `{`, `}` and
   `<` in the text need a backslash: `\{`.
 
-## Media page: Chaos Lab photos & Instagram
+## Presse & logos page (`/media`)
 
-- **Chaos Lab and workshop photos** appear automatically: every agenda event of
-  type `chaos-lab` (or with "Chaos" in its title), and every `atelier`, that has
-  `photos` or `clips` is shown at the top of the Media page, in one list, newest
-  first. Each event is a row that opens with a click (the newest is open): one
-  even grid of up to 8 tiles, photos and clips together (clips have a ▶ and
-  play full screen), and a link to the event page, which shows everything. Add
-  photos to the event, not to the Media page. The `src/content/media/` items
-  come below it, as the photo archive.
-- **Near-duplicates are left out** of that grid when the site is built
-  (`src/lib/similar.ts`): a photo that is a still from one of the event's clips,
-  or a second shot of the same scene, is skipped, and the clip is kept. If a
-  photo you want is skipped, it is still on the event page; to make the media
-  page stricter or looser, change `threshold` there (higher skips more).
+A press kit, linked from the footer, Nous inviter and Contact & soutien (not in
+the menu). Event photos and videos are on the event pages and in the Flux.
+
+- **Text, photos, videos**: `src/data/press.json`.
+  - `text` / `text_en`: the presentation to copy.
+  - `photos`: `{ "src": "/images/…", "event": "<agenda file name>", "credit": "Name" }`;
+    an empty `credit` shows none.
+  - `videos`: `{ "id": "<YouTube id>", "credit": "nuance" }`; the video must be in
+    `src/data/youtube.json` (see YouTube channels in the Flux).
+- **Logos**: the `logos` list at the top of `src/components/MediaPage.astro`,
+  files in `public/downloads/logo/`.
 - **Instagram posts**: paste post links into `src/data/instagram.json`, newest
   first. Each one is shown with Instagram's own embed:
 

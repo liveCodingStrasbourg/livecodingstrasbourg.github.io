@@ -136,11 +136,13 @@ Create `src/content/tools/tool-name.md` (copy `ibniz.md`). `category` must be
 `audio`, `visual` or `other`; `url` must start with `https://` or `http://`.
 Add `community: true` for tools made by the community.
 
-### Add a photo or video to the Media page
+### Add a photo or video
 
-Create a file in `src/content/media/` (copy `atelier-jam.md`); `type` is
-`video`, `image`, `audio` or `link`. For an image, put the file in
-`public/images/media/` and set `url: "/images/media/your-file.webp"`.
+- **Of an event**: add it to the event's `photos` (or `clips`) in `src/content/agenda/`.
+- **With no event**: create a file in `src/content/media/` (copy `atelier-2019.md`);
+  `type` is `video`, `image`, `audio` or `link`. For an image, put the file in
+  `public/images/media/` and set `url: "/images/media/your-file.webp"`. It shows in the Flux.
+- **In the press kit** (Presse & logos page): list it in `src/data/press.json`.
 
 ### Change a contact link (email, Discord, socials)
 

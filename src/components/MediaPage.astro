@@ -1,34 +1,30 @@
 ---
-// The Media page (FR /media, EN /en/media): photos and clips of our events, the photo archive, Instagram, the logo.
+// Presse & logos page (FR /media, EN /en/media): a press kit for people who talk about us or invite us:
+// a presentation text to copy, a selection of photos and videos (src/data/press.json), the logos, Instagram.
+// Browsing everything (events, photos, videos) is the Flux's job.
 import { thumbImg } from '../lib/thumbs';
 import Base from '../layouts/Base.astro';
 import FriseHeading from './FriseHeading.astro';
-import ChaosPhotos from './ChaosPhotos.astro';
 import InstagramFeed from './InstagramFeed.astro';
-import { useTranslations } from '../i18n';
 import { getCollection } from 'astro:content';
+import press from '../data/press.json';
+import youtube from '../data/youtube.json';
 
 interface Props { lang: 'fr' | 'en' }
 const { lang } = Astro.props;
 const fr = lang === 'fr';
-const t = useTranslations(lang);
+const p = fr ? '' : '/en';
+const email = 'livecodingstrasbourg@gmail.com';
 
-const allMedia = await getCollection('media');
-
-const typeOrder = ['video', 'image', 'audio', 'link'] as const;
-const typeLabel: Record<(typeof typeOrder)[number], string> = {
-  video: fr ? 'Vidéos' : 'Videos',
-  image: fr ? 'Archives photo' : 'Photo archive',
-  audio: 'Audio',
-  link: fr ? 'Liens' : 'Links',
-};
-
-const groups = typeOrder.map(type => ({
-  type,
-  items: allMedia
-    .filter(m => m.data.type === type)
-    .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()),
-})).filter(g => g.items.length > 0);
+const events = new Map((await getCollection('agenda')).map(e => [e.id, e]));
+const photos = press.photos.map(ph => {
+  const ev = events.get(ph.event);
+  if (ph.event && !ev) throw new Error(`press.json: unknown event "${ph.event}"`);
+  return { ...ph, ev, title: ev ? (!fr && ev.data.title_en ? ev.data.title_en : ev.data.title) : '', year: ev?.data.date.getUTCFullYear() };
+});
+const yt = new Map((youtube as { id: string; title: string; thumb: string }[]).map(v => [v.id, v]));
+const videos = press.videos.map(v => ({ ...v, ...yt.get(v.id) })).filter(v => v.title);
+const text = fr ? press.text : press.text_en || press.text;
 
 // Logo files in public/downloads/logo/: the first one is also the preview.
 const white = fr ? 'PNG fond blanc' : 'PNG white bg';
@@ -43,53 +39,63 @@ const logos: { name: string; background?: string; files: [file: string, format: 
   { name: fr ? 'Carré blanc sur noir' : 'Square, white on black', background: '#000000', files: [['TOPLAP-carre-blanc-sur-noir.png', 'PNG']] },
 ];
 ---
-<Base title={t('media.title')}>
+<Base
+  title={fr ? 'Presse & logos' : 'Press & logos'}
+  description={fr
+    ? 'Kit presse de TOPLAP Strasbourg : texte de présentation, photos, vidéos et logos à télécharger.'
+    : 'TOPLAP Strasbourg press kit: presentation text, photos, videos and logos to download.'}
+>
   <div class="page-header">
-    <h1>{t('media.title')}</h1>
+    <h1>{fr ? 'Presse & logos' : 'Press & logos'}</h1>
+    <p style="color:var(--muted)">{fr
+      ? <>Pour parler de TOPLAP Strasbourg ou annoncer un évènement : un texte, des photos, des vidéos et les logos. Une demande particulière ? <a href={`mailto:${email}`}>{email}</a></>
+      : <>To write about TOPLAP Strasbourg or announce an event: a text, photos, videos and the logos. Anything else? <a href={`mailto:${email}`}>{email}</a></>}</p>
     <nav class="page-jump" aria-label={fr ? 'Sur cette page' : 'On this page'}>
-      <a href="#events">{fr ? 'Soirées & ateliers' : 'Nights & workshops'}</a>
-      <a href="#archive">{typeLabel.image}</a>
-      <a href="#instagram">Instagram</a>
+      <a href="#texte">{fr ? 'Présentation' : 'About'}</a>
+      <a href="#photos">Photos</a>
+      {videos.length > 0 && <a href="#videos">{fr ? 'Vidéos' : 'Videos'}</a>}
       <a href="#logo">Logo</a>
+      <a href="#instagram">Instagram</a>
     </nav>
   </div>
 
-  <ChaosPhotos lang={lang} />
+  <FriseHeading label={fr ? 'Présentation' : 'About us'} id="texte" />
+  <div class="press-text">
+    <p id="press-text">{text}</p>
+    <button type="button" class="press-copy" data-copy-from="press-text">{fr ? 'Copier le texte' : 'Copy the text'}</button>
+  </div>
 
-  {groups.map(({ type, items }) => (
+  <FriseHeading label="Photos" id="photos" />
+  <p class="press-note">{fr
+    ? 'Cliquez sur une photo pour l’ouvrir en grand et l’enregistrer. Merci de créditer le ou la photographe quand il ou elle est indiqué·e.'
+    : 'Click a photo to open it full size and save it. Please credit the photographer when one is given.'}</p>
+  <ul class="press-photos">
+    {photos.map(ph => (
+      <li>
+        <a href={ph.src} target="_blank" rel="noopener"><img {...thumbImg(ph.src, '(max-width: 600px) 50vw, 300px')} alt={ph.title} loading="lazy" /></a>
+        <span>
+          {ph.ev ? <a href={`${p}/agenda/${ph.ev.id}`}>{ph.title}</a> : null}{ph.year ? `, ${ph.year}` : ''}
+          {ph.credit && <> · © {ph.credit}</>}
+        </span>
+      </li>
+    ))}
+  </ul>
+
+  {videos.length > 0 && (
     <>
-      <FriseHeading label={typeLabel[type]} id={type === 'image' ? 'archive' : type} />
-      <div class={type === 'image' ? 'media-thumbs' : undefined}>
-      {items.map(item => {
-        const title = !fr && item.data.title_en ? item.data.title_en : item.data.title;
-        const desc = !fr && item.data.description_en ? item.data.description_en : item.data.description;
-        const dateStr = new Date(item.data.date).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', {
-          month: 'long', year: 'numeric'
-        });
-        return (
-          <div class="media-embed">
-            <div class="media-embed__title">{title} <span class="card__meta">— {dateStr}</span></div>
-            {item.data.type === 'video' && item.data.url ? (
-              <div class="video-wrapper">
-                <iframe src={item.data.url} title={title} allowfullscreen loading="lazy"></iframe>
-              </div>
-            ) : item.data.type === 'image' && item.data.url ? (
-              <a href={item.data.url} target="_blank" rel="noopener noreferrer" class="media-thumb">
-                <img {...thumbImg(item.data.url, '(max-width: 600px) 45vw, 200px')} alt={title} loading="lazy" />
-              </a>
-            ) : (
-              item.data.url && (
-                <p><a href={item.data.url} target="_blank" rel="noopener noreferrer">{item.data.url}</a></p>
-              )
-            )}
-            <p style="font-size:0.85rem;color:var(--muted);margin-top:0.4rem">{desc}</p>
-          </div>
-        );
-      })}
-      </div>
+      <FriseHeading label={fr ? 'Vidéos' : 'Videos'} id="videos" />
+      <ul class="press-photos press-videos">
+        {videos.map(v => (
+          <li>
+            <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer"><img {...thumbImg(v.thumb!, '(max-width: 600px) 50vw, 300px')} alt="" loading="lazy" /></a>
+            <span>{v.title}{v.credit && <> · {fr ? 'vidéo' : 'video'} {v.credit}</>}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="press-note"><a href={`${p}/flux/#medias`}>{fr ? 'Toutes les photos et vidéos, dans le Flux →' : 'All photos and videos, in the Flux →'}</a></p>
     </>
-  ))}
-  <InstagramFeed lang={lang} />
+  )}
+
   <FriseHeading label="Logo" id="logo" />
   <p class="logo-downloads__credit">{fr ? 'Logo dessiné par' : 'Logo designed by'} <strong><a href="https://sebastien-poilvert.com/" target="_blank" rel="noopener noreferrer">Sébastien Poilvert</a></strong> (520STill). {fr
     ? "Libre d'utilisation pour parler de TOPLAP Strasbourg et de ses évènements. Cliquez sur un format pour le télécharger."
@@ -104,4 +110,26 @@ const logos: { name: string; background?: string; files: [file: string, format: 
     ))}
   </div>
   <p style="font-size:0.85rem"><a href="/downloads/toplap-strasbourg-logo.zip" download>{fr ? '↓ Tout télécharger (.zip)' : '↓ Download all (.zip)'}</a></p>
+
+  <InstagramFeed lang={lang} />
 </Base>
+
+<script is:inline>
+  document.querySelectorAll('[data-copy-from]').forEach(b => b.addEventListener('click', () => {
+    const t = document.getElementById(b.dataset.copyFrom)?.textContent ?? '';
+    navigator.clipboard?.writeText(t.trim()).then(() => { const l = b.textContent; b.textContent = '✓'; setTimeout(() => (b.textContent = l), 1500); });
+  }));
+</script>
+
+<style>
+  .press-text { max-width: 72ch; padding: 0.9rem 1rem; border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--pop-3); background: var(--bg); }
+  .press-text p { margin: 0 0 0.7rem; font-family: var(--font-text); line-height: 1.65; }
+  .press-copy { font: inherit; font-size: 0.8rem; font-weight: bold; padding: 0.3rem 0.7rem; cursor: pointer; background: var(--toplap-yellow); color: #000; border: 2px solid #000; }
+  .press-note { font-size: 0.85rem; color: var(--muted); }
+  .press-photos { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 45%), 1fr)); gap: 0.8rem; }
+  .press-photos li { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+  .press-photos img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border: 2px solid var(--line); }
+  .press-videos img { aspect-ratio: 16 / 9; }
+  .press-photos a:hover img { border-color: var(--fg); }
+  .press-photos span { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+</style>

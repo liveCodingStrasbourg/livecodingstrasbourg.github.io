@@ -1,9 +1,12 @@
 ---
 // Contact & soutien page (FR /contact, EN /en/contact): how to reach us, then how to support us:
-// donations (src/data/support.json, hidden while empty), volunteering, and booking us (/book-us).
+// donations (src/data/support.json, hidden while empty), volunteering, and booking us (/book-us); then the press kit
+// (Presse & logos, components/PressKit.astro) and Instagram.
 import Base from '../layouts/Base.astro';
 import FriseHeading from './FriseHeading.astro';
 import support from '../data/support.json';
+import PressKit from './PressKit.astro';
+import InstagramFeed from './InstagramFeed.astro';
 
 interface Props { lang: 'fr' | 'en' }
 const { lang } = Astro.props;
@@ -28,14 +31,20 @@ const volunteerMail = `mailto:${email}?subject=${encodeURIComponent(fr ? 'Béné
 <Base
   title={fr ? 'Contact & soutien' : 'Contact & support'}
   description={fr
-    ? 'Contacter TOPLAP Strasbourg (email, Discord, réseaux sociaux) et soutenir l’association : dons, bénévolat, nous inviter.'
-    : 'Get in touch with TOPLAP Strasbourg (email, Discord, social media) and support the association: donations, volunteering, booking us.'}
+    ? 'Contacter TOPLAP Strasbourg (email, Discord, réseaux sociaux), soutenir l’association (dons, bénévolat, nous inviter), kit presse et logos.'
+    : 'Get in touch with TOPLAP Strasbourg (email, Discord, social media), support the association (donations, volunteering, booking us), press kit and logos.'}
 >
   <div class="page-header">
     <h1>{fr ? 'Contact & soutien' : 'Contact & support'}</h1>
     <p style="color:var(--muted)">{fr
       ? 'Une question, une envie de rejoindre un atelier, une proposition ? Écrivez-nous.'
       : 'A question, want to join a workshop, a proposal? Get in touch.'}</p>
+    <nav class="page-jump" aria-label={fr ? 'Sur cette page' : 'On this page'}>
+      <a href="#contact">Contact</a>
+      <a href="#soutien">{fr ? 'Soutenir' : 'Support us'}</a>
+      <a href="#presse">{fr ? 'Presse & logos' : 'Press & logos'}</a>
+      <a href="#instagram">Instagram</a>
+    </nav>
   </div>
 
   <FriseHeading label="Contact" id="contact" />
@@ -49,7 +58,6 @@ const volunteerMail = `mailto:${email}?subject=${encodeURIComponent(fr ? 'Béné
       </div>
     ))}
   </div>
-  <p class="contact-note">{fr ? <>Journalistes et organisateur·ices : textes, photos et logos sur la page <a href="/media">Presse & logos</a>.</> : <>Press and organisers: texts, photos and logos on the <a href="/en/media">Press & logos</a> page.</>}</p>
   <p class="contact-note">{fr
     ? 'Le plus sûr pour être tenu·e au courant des prochains ateliers et Chaos Labs : rejoindre le Discord. C’est aussi là que se discutent la plupart des questions pratiques et des idées de collaboration.'
     : 'The most reliable way to stay in the loop about upcoming workshops and Chaos Labs: join the Discord. It’s also where most practical questions and collaboration ideas get discussed.'}</p>
@@ -89,6 +97,9 @@ const volunteerMail = `mailto:${email}?subject=${encodeURIComponent(fr ? 'Béné
       <a class="support-btn" href={`${p}/book-us`}>{fr ? 'Tout est expliqué ici →' : 'Everything is explained here →'}</a>
     </section>
   </div>
+
+  <PressKit lang={lang} />
+  <InstagramFeed lang={lang} />
 </Base>
 
 <script is:inline>

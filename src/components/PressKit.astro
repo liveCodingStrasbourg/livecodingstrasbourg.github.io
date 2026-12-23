@@ -1,11 +1,9 @@
 ---
-// Presse & logos page (FR /media, EN /en/media): a press kit for people who talk about us or invite us:
-// a presentation text to copy, a selection of photos and videos (src/data/press.json), the logos, Instagram.
+// Presse & logos, a section of the Contact & soutien page (/contact#presse): a press kit for people who talk
+// about us or invite us: a presentation text to copy, a selection of photos and videos (src/data/press.json), the logos.
 // Browsing everything (events, photos, videos) is the Flux's job.
 import { thumbImg } from '../lib/thumbs';
-import Base from '../layouts/Base.astro';
 import FriseHeading from './FriseHeading.astro';
-import InstagramFeed from './InstagramFeed.astro';
 import { getCollection } from 'astro:content';
 import press from '../data/press.json';
 import youtube from '../data/youtube.json';
@@ -39,33 +37,18 @@ const logos: { name: string; background?: string; files: [file: string, format: 
   { name: fr ? 'Carré blanc sur noir' : 'Square, white on black', background: '#000000', files: [['TOPLAP-carre-blanc-sur-noir.png', 'PNG']] },
 ];
 ---
-<Base
-  title={fr ? 'Presse & logos' : 'Press & logos'}
-  description={fr
-    ? 'Kit presse de TOPLAP Strasbourg : texte de présentation, photos, vidéos et logos à télécharger.'
-    : 'TOPLAP Strasbourg press kit: presentation text, photos, videos and logos to download.'}
->
-  <div class="page-header">
-    <h1>{fr ? 'Presse & logos' : 'Press & logos'}</h1>
-    <p style="color:var(--muted)">{fr
-      ? <>Pour parler de TOPLAP Strasbourg ou annoncer un évènement : un texte, des photos, des vidéos et les logos. Une demande particulière ? <a href={`mailto:${email}`}>{email}</a></>
-      : <>To write about TOPLAP Strasbourg or announce an event: a text, photos, videos and the logos. Anything else? <a href={`mailto:${email}`}>{email}</a></>}</p>
-    <nav class="page-jump" aria-label={fr ? 'Sur cette page' : 'On this page'}>
-      <a href="#texte">{fr ? 'Présentation' : 'About'}</a>
-      <a href="#photos">Photos</a>
-      {videos.length > 0 && <a href="#videos">{fr ? 'Vidéos' : 'Videos'}</a>}
-      <a href="#logo">Logo</a>
-      <a href="#instagram">Instagram</a>
-    </nav>
-  </div>
+<FriseHeading label={fr ? 'Presse & logos' : 'Press & logos'} id="presse" />
+<p class="press-note">{fr
+  ? <>Pour parler de TOPLAP Strasbourg ou annoncer un évènement : un texte, des photos, des vidéos et les logos. Une demande particulière ? <a href={`mailto:${email}`}>{email}</a></>
+  : <>To write about TOPLAP Strasbourg or announce an event: a text, photos, videos and the logos. Anything else? <a href={`mailto:${email}`}>{email}</a></>}</p>
 
-  <FriseHeading label={fr ? 'Présentation' : 'About us'} id="texte" />
+  <h3 class="press-head" id="texte">{fr ? 'Présentation' : 'About us'}</h3>
   <div class="press-text">
     <p id="press-text">{text}</p>
     <button type="button" class="press-copy" data-copy-from="press-text">{fr ? 'Copier le texte' : 'Copy the text'}</button>
   </div>
 
-  <FriseHeading label="Photos" id="photos" />
+  <h3 class="press-head" id="photos">Photos</h3>
   <p class="press-note">{fr
     ? 'Cliquez sur une photo pour l’ouvrir en grand et l’enregistrer. Merci de créditer le ou la photographe quand il ou elle est indiqué·e.'
     : 'Click a photo to open it full size and save it. Please credit the photographer when one is given.'}</p>
@@ -83,7 +66,7 @@ const logos: { name: string; background?: string; files: [file: string, format: 
 
   {videos.length > 0 && (
     <>
-      <FriseHeading label={fr ? 'Vidéos' : 'Videos'} id="videos" />
+      <h3 class="press-head" id="videos">{fr ? 'Vidéos' : 'Videos'}</h3>
       <ul class="press-photos press-videos">
         {videos.map(v => (
           <li>
@@ -96,7 +79,7 @@ const logos: { name: string; background?: string; files: [file: string, format: 
     </>
   )}
 
-  <FriseHeading label="Logo" id="logo" />
+  <h3 class="press-head" id="logo">Logo</h3>
   <p class="logo-downloads__credit">{fr ? 'Logo dessiné par' : 'Logo designed by'} <strong><a href="https://sebastien-poilvert.com/" target="_blank" rel="noopener noreferrer">Sébastien Poilvert</a></strong> (520STill). {fr
     ? "Libre d'utilisation pour parler de TOPLAP Strasbourg et de ses évènements. Cliquez sur un format pour le télécharger."
     : 'Free to use when talking about TOPLAP Strasbourg and its events. Click a format to download it.'}</p>
@@ -111,8 +94,6 @@ const logos: { name: string; background?: string; files: [file: string, format: 
   </div>
   <p style="font-size:0.85rem"><a href="/downloads/toplap-strasbourg-logo.zip" download>{fr ? '↓ Tout télécharger (.zip)' : '↓ Download all (.zip)'}</a></p>
 
-  <InstagramFeed lang={lang} />
-</Base>
 
 <script is:inline>
   document.querySelectorAll('[data-copy-from]').forEach(b => b.addEventListener('click', () => {
@@ -122,6 +103,7 @@ const logos: { name: string; background?: string; files: [file: string, format: 
 </script>
 
 <style>
+  .press-head { color: var(--accent2); margin: 1.4rem 0 0.5rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
   .press-text { max-width: 72ch; padding: 0.9rem 1rem; border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--pop-3); background: var(--bg); }
   .press-text p { margin: 0 0 0.7rem; font-family: var(--font-text); line-height: 1.65; }
   .press-copy { font: inherit; font-size: 0.8rem; font-weight: bold; padding: 0.3rem 0.7rem; cursor: pointer; background: var(--toplap-yellow); color: #000; border: 2px solid #000; }

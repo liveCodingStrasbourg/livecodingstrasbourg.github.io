@@ -15,6 +15,9 @@ export default defineConfig({
     format: 'directory',
   },
   redirects: {
+    // the Presse & logos page became a section of Contact & soutien (December 2026)
+    '/media': '/contact#presse',
+    '/en/media': '/en/contact#presse',
     // the Journal became the Flux (December 2026)
     '/journal': '/flux',
     '/en/journal': '/en/flux',

@@ -142,7 +142,7 @@ Add `community: true` for tools made by the community.
 - **With no event**: create a file in `src/content/media/` (copy `atelier-2019.md`);
   `type` is `video`, `image`, `audio` or `link`. For an image, put the file in
   `public/images/media/` and set `url: "/images/media/your-file.webp"`. It shows in the Flux.
-- **In the press kit** (Presse & logos page): list it in `src/data/press.json`.
+- **In the press kit** (Presse & logos, on the Contact & soutien page): list it in `src/data/press.json`.
 
 ### Change a contact link (email, Discord, socials)
 

@@ -366,7 +366,7 @@ a.tag--link:hover {
 .toplap-logo__outline { fill: #000000; }
 .toplap-logo__ink { fill: var(--logo-ink); }
 
-/* ── Media page: logo downloads ── */
+/* ── Presse & logos (Contact page): logo downloads ── */
 .logo-downloads {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -1062,7 +1062,7 @@ a.tag--link:hover {
   opacity: 0.6;
 }
 
-/* ── Media page photo thumbnails ── */
+/* ── Photo thumbnails ── */
 .media-thumbs {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(150px, 45%), 1fr));
@@ -1553,7 +1553,7 @@ a.tag--link:hover { color: #000; border-color: #000; transform: translate(-1px, 
   background: #000;
 }
 
-/* ── Media page: Chaos Lab photos, grouped by night ── */
+/* ── Chaos Lab photos, grouped by night ── */
 .chaos-photos { display: grid; gap: 1.6rem; margin-bottom: 2rem; }
 .chaos-photos__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; margin-bottom: 0.6rem; }
 .chaos-photos__title { font-weight: bold; color: var(--fg); }
@@ -1564,7 +1564,7 @@ a.tag--link:hover { color: #000; border-color: #000; transform: translate(-1px, 
 .chaos-photos__event:nth-child(6n+5) { --pop: var(--pop-5); }
 .chaos-photos__event:nth-child(6n)   { --pop: var(--pop-6); }
 
-/* ── Media page: jump links to its sections ── */
+/* ── Jump links to a page's sections ── */
 .page-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
 .page-jump a {
   font-size: 0.8rem; padding: 0.3rem 0.7rem; color: var(--fg); text-decoration: none;
@@ -1579,7 +1579,7 @@ a.tag--link:hover { color: #000; border-color: #000; transform: translate(-1px, 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* ── Media page: Instagram ── */
+/* ── Instagram (Contact page) ── */
 .insta-follow {
   display: flex;
   flex-wrap: wrap;

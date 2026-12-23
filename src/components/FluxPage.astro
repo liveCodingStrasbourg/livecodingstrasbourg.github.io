@@ -86,7 +86,7 @@ const mediaLabels: Record<string, [string, string]> = { video: ['Vidéo', 'Video
 const mediaItems: Item[] = (await getCollection('media')).map(m => ({
   kind: 'media', filters: ['medias'], date: m.data.date,
   label: (mediaLabels[m.data.type] ?? ['Média', 'Media'])[fr ? 0 : 1], title: pick(m.data.title, m.data.title_en),
-  href: m.data.url ?? `${base}/media/`, text: pick(m.data.description, m.data.description_en),
+  href: m.data.url ?? `${base}/flux/`, text: pick(m.data.description, m.data.description_en),
   thumbs: m.data.type === 'image' && m.data.url?.startsWith('/images/') ? [m.data.url] : [],
 }));
 

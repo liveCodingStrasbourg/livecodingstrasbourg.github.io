@@ -43,7 +43,7 @@ const navLinks = [
   { href: getLocalePath(lang, '/artists'), label: t('nav.artists'), section: ['/artists'] },
   { href: getLocalePath(lang, '/lab'), label: 'Lab', section: ['/lab', '/projects', '/ressources'] },
   { href: getLocalePath(lang, '/flux'), label: 'Flux', section: ['/flux'] },
-  { href: getLocalePath(lang, '/contact'), label: t('nav.contact'), section: ['/contact', '/book-us', '/media'] },
+  { href: getLocalePath(lang, '/contact'), label: t('nav.contact'), section: ['/contact', '/book-us'] },
 ];
 const here = Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
 const inSection = (section: string[]) => section.some(s => here === s || here.startsWith(s + '/'));
@@ -132,7 +132,7 @@ const inSection = (section: string[]) => section.some(s => here === s || here.st
     <p>
       LiveCoding Strasbourg &mdash; {new Date().getFullYear()}
       &nbsp;·&nbsp; <a href={lang === 'fr' ? '/charte' : '/en/charter'}>{lang === 'fr' ? 'Charte' : 'Charter'}</a>
-      &nbsp;·&nbsp; <a href={lang === 'fr' ? '/media' : '/en/media'}>{lang === 'fr' ? 'Presse & logos' : 'Press & logos'}</a>
+      &nbsp;·&nbsp; <a href={lang === 'fr' ? '/contact#presse' : '/en/contact#presse'}>{lang === 'fr' ? 'Presse & logos' : 'Press & logos'}</a>
       &nbsp;·&nbsp; <a href="/rss.xml">RSS</a>
     </p>
     <RetroTV lang={lang} />

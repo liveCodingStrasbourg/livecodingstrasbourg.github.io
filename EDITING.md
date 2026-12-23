@@ -48,7 +48,7 @@ npm run build
 | Events, workshops, Chaos Labs | `src/content/agenda/*.md` |
 | Artists ("Collectif & ami·es" page, `/artists`, + pop-ups on events) | `src/content/artists/*.md` |
 | Software on the Lab page (ours and external) | `src/content/tools/*.md` |
-| Presse & logos page (`/media`): presentation text, photo and video selection | `src/data/press.json` |
+| Presse & logos (section of Contact & soutien, `/contact#presse`): presentation text, photo and video selection | `src/data/press.json` |
 | Archive items with no event (shown in the Flux) | `src/content/media/*.md` |
 | Projects on the Lab page | `src/content/projects/*.md` |
 | Images | `public/images/…` |
@@ -613,10 +613,11 @@ The text, in Markdown: paragraphs, ## subtitles, [links](https://…), `code`,
   "Dans le flux". A wrong event name stops the build. In `.mdx`, `{`, `}` and
   `<` in the text need a backslash: `\{`.
 
-## Presse & logos page (`/media`)
+## Presse & logos (Contact & soutien page, `/contact#presse`)
 
-A press kit, linked from the footer, Nous inviter and Contact & soutien (not in
-the menu). Event photos and videos are on the event pages and in the Flux.
+A press kit, a section of the Contact & soutien page (`src/components/PressKit.astro`),
+linked from the footer and Nous inviter; the old `/media` address leads there. Event
+photos and videos are on the event pages and in the Flux.
 
 - **Text, photos, videos**: `src/data/press.json`.
   - `text` / `text_en`: the presentation to copy.
@@ -624,7 +625,7 @@ the menu). Event photos and videos are on the event pages and in the Flux.
     an empty `credit` shows none.
   - `videos`: `{ "id": "<YouTube id>", "credit": "nuance" }`; the video must be in
     `src/data/youtube.json` (see YouTube channels in the Flux).
-- **Logos**: the `logos` list at the top of `src/components/MediaPage.astro`,
+- **Logos**: the `logos` list at the top of `src/components/PressKit.astro`,
   files in `public/downloads/logo/`.
 - **Instagram posts**: paste post links into `src/data/instagram.json`, newest
   first. Each one is shown with Instagram's own embed:

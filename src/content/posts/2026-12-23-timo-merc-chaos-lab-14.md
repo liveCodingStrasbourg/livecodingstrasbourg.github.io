@@ -1,14 +1,14 @@
 ---
-title: "CHAOS LAB 14 vu par Plouf"
-title_en: "CHAOS LAB 14 through Plouf's lens"
+title: "CHAOS LAB 14 vu par timo.merc"
+title_en: "CHAOS LAB 14 through timo.merc's lens"
 type: galerie
 date: 2026-12-23
-authors: [plouf]
+authors: [timo-merc]
 event: 2026-12-18-concert-shadok
 summary: "Une vision singulière de la soirée, à travers un appareil photo modifié : un rendu lofi, entre la lomo et les premiers appareils numériques."
 summary_en: "A singular view of the night, through a modified camera: a lo-fi look, between lomo and the first digital cameras."
 photo_authors:
-  - by: "[Plouf](https://www.instagram.com/timo.merc)"
+  - by: "[timo.merc](https://www.instagram.com/timo.merc)"
     match: "timo-merc"
 photos:
   - "/images/chaos-labs/cl14-timo-merc-01.webp"
@@ -43,4 +43,4 @@ photos:
   - "/images/chaos-labs/cl14-timo-merc-30.webp"
   - "/images/chaos-labs/cl14-timo-merc-31.webp"
 ---
-Plouf propose une vision singulière de la soirée du 18 décembre au Shadok, à travers une modification de son appareil photo pour arriver à un rendu très particulier : lofi, entre la lomo et le rendu des premiers appareils numériques, et/ou des effets 2D, threshold, etc.
+timo.merc propose une vision singulière de la soirée du 18 décembre au Shadok, à travers une modification de son appareil photo pour arriver à un rendu très particulier : lofi, entre la lomo et le rendu des premiers appareils numériques, et/ou des effets 2D, threshold, etc.

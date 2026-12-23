@@ -1,13 +1,16 @@
 ---
 // The Flux (FR /flux, EN /en/flux): everything that happens in one stream, newest first. Posts (src/content/posts),
 // events (src/content/agenda) with a strip of their photos, Lab works and tools that have a `date` (src/content/projects,
-// src/content/tools; they link to their own page or app), and the Media page's archive items (src/content/media).
+// src/content/tools; they link to their own page or app), the Media page's archive items (src/content/media) and the
+// videos of the YouTube channels in src/data/youtube-channels.json (fetched by npm run youtube).
 // Upcoming events come first, above a "now" line; posts still to come sit just below it. Filter buttons
-// (kept in the URL: /flux#billets) show one kind of item; without JavaScript, everything is shown.
+// (kept in the URL: /flux#billets) show one kind of item; a keyword box (and chips for the most common keywords:
+// tags, tools, places) narrows it down, kept as /flux?q=… . Without JavaScript, everything is shown.
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { isUpcoming, splitLocation, typeLabel } from '../lib/events';
 import { thumbImg } from '../lib/thumbs';
+import youtube from '../data/youtube.json';   // npm run youtube (scripts/youtube.mjs)
 import { projectPath, projectTitle } from '../lib/projects';
 import { byNewest, postAuthors, postPath, postSummary, postTitle, postType } from '../lib/posts';
 
@@ -18,8 +21,10 @@ const base = fr ? '' : '/en';
 const pick = <T,>(frValue: T, enValue: T | undefined) => (!fr && enValue ? enValue : frValue);
 
 type Item = {
-  kind: 'post' | 'event' | 'media' | 'lab'; filters: string[]; date?: Date; monthOnly?: boolean; upcoming?: boolean; coming?: boolean;
+  kind: 'post' | 'event' | 'media' | 'lab' | 'video'; filters: string[]; date?: Date; monthOnly?: boolean; upcoming?: boolean; coming?: boolean;
   label: string; title: string; href: string; by?: string; text?: string; place?: string; thumbs: string[]; more?: number;
+  tags?: string[];   // keywords: searched, and counted for the chips
+  search?: string;   // more words to search, not shown as chips
 };
 
 const posts = (await getCollection('posts')).sort(byNewest);
@@ -28,6 +33,7 @@ const postItems: Item[] = await Promise.all(posts.map(async p => ({
   label: postType(p, lang), title: postTitle(p, lang), href: postPath(p.id, lang),
   by: (await postAuthors(p, lang)).map(a => a.name).join(', ') || undefined,
   text: postSummary(p, lang), thumbs: [...(p.data.cover_image ? [p.data.cover_image] : []), ...p.data.photos].slice(0, 5),
+  tags: p.data.tools,
 })));
 
 const eventItems: Item[] = (await getCollection('agenda')).map(e => {
@@ -39,6 +45,7 @@ const eventItems: Item[] = (await getCollection('agenda')).map(e => {
     label: typeLabel(d.type, lang), title: pick(d.title, d.title_en), href: `${base}/agenda/${e.id}/${pics.length > 0 && !isUpcoming(d.date) && d.photos.length > 0 ? '#photos' : ''}`,
     place: splitLocation(d.location)?.venue, by: d.participants.length > 0 ? d.participants.map(p => p.replace(/\s*\(.*?\)\s*$/, '')).join(', ') : undefined,
     thumbs, more: pics.length > 5 ? pics.length - 5 : undefined,
+    tags: [...d.tags, ...d.tools],
   };
 });
 
@@ -55,6 +62,7 @@ const labItems: Item[] = [
     kind: 'lab' as const, filters: ['lab'], date: t.data.date, monthOnly: t.data.date_precision === 'month',
     label: fr ? 'Lab · outil' : 'Lab · tool', title: t.data.name, href: t.data.url.startsWith(SITE) ? t.data.url.slice(SITE.length) : t.data.url,
     text: firstSentence(pick(t.data.description, t.data.description_en)), thumbs: t.data.image ? [t.data.image] : [],
+    tags: t.data.language ? [t.data.language] : [],
   })),
 ];
 
@@ -66,7 +74,16 @@ const mediaItems: Item[] = (await getCollection('media')).map(m => ({
   thumbs: m.data.type === 'image' && m.data.url?.startsWith('/images/') ? [m.data.url] : [],
 }));
 
-const dated = [...postItems, ...eventItems, ...labItems, ...mediaItems].filter(i => i.date && !i.coming);
+const artistNames = new Map((await getCollection('artists')).map(a => [a.id, a.data.name]));
+const videoItems: Item[] = (youtube as { id: string; artist?: string; name?: string; title: string; date: string; thumb: string }[]).map(v => {
+  const by = (v.artist && artistNames.get(v.artist)) || v.name;
+  return {
+    kind: 'video', filters: ['medias'], date: new Date(v.date), label: fr ? 'Vidéo · YouTube' : 'Video · YouTube',
+    title: v.title, by, href: `https://www.youtube.com/watch?v=${v.id}`, thumbs: [v.thumb], search: 'YouTube',
+  };
+});
+
+const dated = [...postItems, ...eventItems, ...labItems, ...mediaItems, ...videoItems].filter(i => i.date && !i.coming);
 const upcoming = dated.filter(i => i.upcoming).sort((a, b) => +b.date! - +a.date!);
 const past = dated.filter(i => !i.upcoming).sort((a, b) => +b.date! - +a.date!);
 const coming = postItems.filter(i => i.coming);
@@ -80,6 +97,25 @@ for (const item of past) {
   if (y !== year) { rows.push({ year: y }); year = y; }
   rows.push({ item });
 }
+
+// Keywords: what the box searches in (accents and case ignored), and the most common ones as chips.
+const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const keysOf = (i: Item) => norm([i.title, i.label, i.place, i.by, i.text, ...(i.tags ?? []), i.search, i.date?.getUTCFullYear()].filter(Boolean).join(' '));
+// Words the type buttons already cover, or that match almost everything.
+const NOT_CHIPS = new Set(['atelier', 'concert', 'jam', 'chaos lab', 'workshop', 'strasbourg', 'live coding', 'livecoding']);
+const counts = new Map<string, { label: string; n: number }>();
+for (const i of [...dated, ...coming]) {
+  for (const raw of new Set([...(i.tags ?? []), ...(i.place ? [i.place] : [])])) {
+    // "Le Shadok" = "shadok", "live-coding" = "live coding"; the chip shows the shortest spelling
+    const label = raw.trim().replace(/^(le|la|les|l['’])\s*/i, '');
+    const k = norm(label).replace(/-/g, ' ');
+    if (k.length < 3 || NOT_CHIPS.has(k)) continue;
+    const c = counts.get(k) ?? { label, n: 0 };
+    c.n++; if (label.length < c.label.length || (label.length === c.label.length && label < c.label)) c.label = label;
+    counts.set(k, c);
+  }
+}
+const chips = [...counts.values()].filter(c => c.n >= 2).sort((a, b) => b.n - a.n || a.label.localeCompare(b.label)).slice(0, 16);
 
 const filters = [
   ['all', fr ? 'Tout' : 'All'],
@@ -98,13 +134,22 @@ const filters = [
   <div class="flux-filters" role="group" aria-label={fr ? 'Filtrer' : 'Filter'}>
     {filters.map(([key, label], i) => <button type="button" data-filter={key} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
   </div>
+  <div class="flux-search">
+    <label>
+      <span class="flux-search__label">{fr ? 'Mots-clés' : 'Keywords'}</span>
+      <input type="search" class="flux-q" placeholder={fr ? 'Mots-clés : oscilloscope, Shadok, Strudel, 2025…' : 'Keywords: oscilloscope, Shadok, Strudel, 2025…'} autocomplete="off" />
+    </label>
+    <div class="flux-chips">
+      {chips.map(c => <button type="button" data-q={c.label}>{c.label}</button>)}
+    </div>
+  </div>
 
   {(() => {
     const entry = (item: Item) => (
-      <li class:list={['flux-item', `flux-item--${item.kind}`, { 'flux-item--soon': item.upcoming || item.coming }]} data-filters={item.filters.join(' ')}>
+      <li class:list={['flux-item', `flux-item--${item.kind}`, { 'flux-item--soon': item.upcoming || item.coming }]} data-filters={item.filters.join(' ')} data-k={keysOf(item)}>
         <span class="flux-item__date">{item.coming || !item.date ? (fr ? 'à venir' : 'soon') : day(item.date, item.monthOnly)}</span>
         <span class="flux-item__dot" aria-hidden="true"></span>
-        <a href={item.href} class="flux-item__card">
+        <a href={item.href} class="flux-item__card" {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
           <span class="flux-item__meta">{item.label}{item.place ? ` · ${item.place}` : ''}{item.upcoming ? (fr ? ' · à venir' : ' · upcoming') : ''}</span>
           <span class="flux-item__title">{item.title}</span>
           {item.by && <span class="flux-item__by">{item.kind === 'post' ? (fr ? 'par ' : 'by ') : ''}{item.by}</span>}
@@ -139,10 +184,23 @@ const filters = [
   (() => {
     const buttons = [...document.querySelectorAll('.flux-filters button')];
     const rows = [...document.querySelectorAll('.flux > li')];
-    const apply = key => {
-      if (!buttons.some(b => b.dataset.filter === key)) key = 'all';
+    const input = document.querySelector('.flux-q');
+    const chips = [...document.querySelectorAll('.flux-chips button')];
+    const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    let key = 'all';
+    const save = () => {
+      const q = input.value.trim();
+      history.replaceState(null, '', location.pathname + (q ? '?q=' + encodeURIComponent(q) : '') + (key === 'all' ? '' : '#' + key));
+    };
+    const apply = k => {
+      key = buttons.some(b => b.dataset.filter === k) ? k : 'all';
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
-      rows.forEach(li => { if (!li.hasAttribute('data-marker')) li.hidden = key !== 'all' && !li.dataset.filters.split(' ').includes(key); });
+      const words = norm(input.value).split(/\s+/).filter(Boolean);   // every word must match
+      chips.forEach(c => c.setAttribute('aria-pressed', String(norm(c.dataset.q) === norm(input.value.trim()))));
+      rows.forEach(li => {
+        if (li.hasAttribute('data-marker')) return;
+        li.hidden = (key !== 'all' && !li.dataset.filters.split(' ').includes(key)) || !words.every(w => li.dataset.k.includes(w));
+      });
       // a year line stays when an item follows it before the next line
       rows.forEach((li, i) => {
         if (!li.classList.contains('flux-year')) return;
@@ -152,16 +210,31 @@ const filters = [
       });
       document.querySelector('.flux-none').hidden = rows.some(li => !li.hasAttribute('data-marker') && !li.hidden);
     };
-    buttons.forEach(b => b.addEventListener('click', () => {
-      history.replaceState(null, '', b.dataset.filter === 'all' ? location.pathname : '#' + b.dataset.filter);
-      apply(b.dataset.filter);
+    buttons.forEach(b => b.addEventListener('click', () => { apply(b.dataset.filter); save(); }));
+    input.addEventListener('input', () => { apply(key); save(); });
+    chips.forEach(c => c.addEventListener('click', () => {
+      input.value = norm(input.value.trim()) === norm(c.dataset.q) ? '' : c.dataset.q;   // a second click clears it
+      apply(key); save();
     }));
+    input.value = new URLSearchParams(location.search).get('q') ?? '';
     apply(location.hash.slice(1) || 'all');
   })();
 </script>
 
 <style>
-  .flux-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.4rem; }
+  .flux-filters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.7rem; }
+  .flux-search { margin: 0 0 1.4rem; max-width: 78ch; }
+  .flux-search__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .flux-q { width: 100%; max-width: 30rem; font: inherit; font-size: 0.9rem; padding: 0.35rem 0.6rem; color: var(--fg); background: var(--bg); border: 2px solid var(--line); }
+  .flux-q:focus { outline: none; border-color: #000; box-shadow: 3px 3px 0 var(--toplap-yellow); }
+  .flux-chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.5rem; }
+  .flux-chips button {
+    font: inherit; font-size: 0.74rem; cursor: pointer; padding: 0.05rem 0.45rem;
+    color: var(--muted); background: transparent; border: 1px dashed var(--line);
+  }
+  .flux-chips button:hover { color: var(--fg); border-style: solid; }
+  .flux-chips button[aria-pressed="true"] { color: #000; background: var(--toplap-yellow); border: 1px solid #000; }
+  @media (max-width: 560px) { .flux-chips button:nth-child(n+9):not([aria-pressed="true"]) { display: none; } }
   .flux-filters button {
     font: inherit; font-size: 0.82rem; cursor: pointer; padding: 0.2rem 0.6rem;
     color: var(--fg); background: var(--bg); border: 2px solid var(--line);
@@ -181,6 +254,7 @@ const filters = [
   }
   .flux-item--post .flux-item__dot { background: var(--toplap-yellow); }
   .flux-item--media .flux-item__dot { background: var(--pop-3); }
+  .flux-item--video .flux-item__dot { background: #ff4040; }
   .flux-item--lab .flux-item__dot { background: var(--pop-4, var(--pop-2)); border-radius: 50%; }
   .flux-item__card {
     min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; margin-left: 0.6rem; padding: 0.6rem 0.8rem;
@@ -199,6 +273,7 @@ const filters = [
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
   }
   .flux-item__thumbs { display: flex; gap: 0.3rem; margin-top: 0.3rem; align-items: stretch; }
+  .flux-item--video .flux-item__thumbs img { aspect-ratio: 16 / 9; }
   .flux-item__thumbs img { flex: 1 1 0; min-width: 0; max-width: calc((100% - 1.2rem) / 5); aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 1px solid var(--line); }
   .flux-item__more { display: grid; place-items: center; flex: none; padding: 0 0.2rem; font-size: 0.8rem; color: var(--muted); }
 

@@ -25,6 +25,11 @@ export default defineConfig({
     '/en/flux/2026-12-23-outils-sur-le-site': '/en/flux#lab',
     '/flux/2026-12-23-webfoxdot': '/projects/webfoxdot-en-ligne',
     '/en/flux/2026-12-23-webfoxdot': '/en/projects/webfoxdot-en-ligne',
+    // Plouf is credited by their Instagram name, timo.merc
+    '/flux/2026-12-23-plouf-chaos-lab-14': '/flux/2026-12-23-timo-merc-chaos-lab-14',
+    '/en/flux/2026-12-23-plouf-chaos-lab-14': '/en/flux/2026-12-23-timo-merc-chaos-lab-14',
+    '/artists/plouf': '/artists/timo-merc',
+    '/en/artists/plouf': '/en/artists/timo-merc',
     // Chaos Lab VII archive pages from the previous site
     '/chaoslab': '/agenda/2025-05-chaos-lab-7',
     '/chaoslab_backup': '/agenda/2025-05-chaos-lab-7',

@@ -10,7 +10,8 @@
     "prebuild": "node scripts/thumbs.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "youtube": "node scripts/youtube.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.2.1",

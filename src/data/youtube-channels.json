@@ -1,0 +1,130 @@
+{
+  "_comment": "YouTube channels shown in the Flux (/flux). After a change, or to fetch new videos: npm run youtube, then publish. artist = file name in src/content/artists/ (or name = shown as is); feed = 'user=NAME' or 'channel_id=UC…' (optional); videos = single video ids (optional); exclude = video ids to leave out; max = how many of the channel's latest videos (default 15).",
+  "channels": [
+    {
+      "artist": "pierre-danger",
+      "feed": "user=himbiki",
+      "exclude": []
+    },
+    {
+      "name": "LiveCoding Strasbourg",
+      "feed": "channel_id=UCMYacbjaLCrfEmhWwWpdQDA",
+      "exclude": []
+    },
+    {
+      "artist": "space-meal",
+      "feed": "channel_id=UCKweM_MXUJi5CCd3872Ptdg",
+      "exclude": [],
+      "max": 5
+    },
+    {
+      "artist": "ralt144mi",
+      "videos": [
+        "-zMJYI4XizU",
+        "6UipLFlHuGk"
+      ]
+    },
+    {
+      "artist": "kittyclock",
+      "videos": [
+        "_jDPxvsaIls",
+        "4v1jR4CsCi8"
+      ]
+    },
+    {
+      "artist": "blaz-pavlica",
+      "videos": [
+        "hsqgx73heW8",
+        "H2kTSZE27Os"
+      ]
+    },
+    {
+      "artist": "noisk8",
+      "feed": "channel_id=UCymxCcnQzazSrHNw4fco6Cg",
+      "max": 5
+    },
+    {
+      "name": "Azertype",
+      "feed": "channel_id=UClWNLe7LUY4ahplBFFEcaIQ",
+      "max": 5
+    },
+    {
+      "name": "Jules Cipher",
+      "feed": "channel_id=UCj6ibwtjqVqoPCWQ56ndUWw",
+      "max": 5
+    },
+    {
+      "name": "Comtesse du Ghetto",
+      "feed": "channel_id=UCBkyjR5IMoTVLeFcWRwuOaA",
+      "max": 5
+    },
+    {
+      "artist": "ivalmok",
+      "feed": "channel_id=UCKdZj1F3ZD-N_S5ghHLaVXQ",
+      "max": 5
+    },
+    {
+      "name": "Léon Denise",
+      "feed": "channel_id=UC9cIOpUQIjFBXsWoeHy0RZQ",
+      "max": 5
+    },
+    {
+      "artist": "france-travail",
+      "videos": [
+        "GrcI57N4k_M"
+      ]
+    },
+    {
+      "artist": "letherique",
+      "videos": [
+        "2VsyS1b3QGI"
+      ]
+    },
+    {
+      "artist": "jia-liu",
+      "videos": [
+        "38FUIsF726U",
+        "lqWuAozmuYA",
+        "fGpJZfxx7tQ"
+      ]
+    },
+    {
+      "artist": "dkyuh",
+      "videos": [
+        "zPk7-IqW74E"
+      ]
+    },
+    {
+      "artist": "michele-samarotto",
+      "videos": [
+        "O9OJUcvucX0",
+        "4CEgkRCwyL0"
+      ]
+    },
+    {
+      "name": "John Boucle is Boucled",
+      "videos": [
+        "SR9ddDULi_Y",
+        "7Me1DAltMyE"
+      ]
+    },
+    {
+      "artist": "acier-diamant",
+      "videos": [
+        "mjXhmJnMsIU"
+      ]
+    },
+    {
+      "artist": "otto-von-rhino",
+      "videos": [
+        "RGNwzCMg_lo"
+      ]
+    },
+    {
+      "artist": "william-stone",
+      "videos": [
+        "myBH3ArK95A"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 ---
+import { friends, world } from '../lib/resources';
 // One post (FR /flux/<id>/, EN /en/flux/<id>/). Same text in both: the post's own language.
 import Base from '../layouts/Base.astro';
 import PhotoGrid from './PhotoGrid.astro';
@@ -17,6 +18,9 @@ const base = fr ? '' : '/en';
 const title = postTitle(post, lang);
 const summary = postSummary(post, lang);
 const authors = await postAuthors(post, lang);
+// friends named on the post ("avec …"), linked like in the Flux
+const friendLinks = new Map([...friends(lang), ...world(lang)].flatMap(g => g.items).filter(x => x.url).map(x => [x.name.toLowerCase(), x.url!]));
+const withNames = data.with.map(name => ({ name, href: friendLinks.get(name.toLowerCase()) }));
 const event = data.event ? await getEntry(data.event) : undefined;
 const projects = (await getCollection('projects')).filter(p => data.projects.some(x => x.id === p.id));
 const toolUrls = new Map((await getCollection('tools')).map(t => [t.data.name.toLowerCase().replace(/[^a-z0-9]/g, ''), t.data.url]));
@@ -35,7 +39,7 @@ const photoGroups = [...data.photo_authors.map((a, i) => ({ by: a.by, photos: da
     <span class="post-head__type">{postType(post, lang)} · {postDate(post, lang)}</span>
     <h1>{title}</h1>
     {authors.length > 0 && (
-      <p class="post-head__by">{fr ? 'par' : 'by'} {authors.map((a, i) => <>{i > 0 && ', '}<a href={a.href}>{a.name}</a></>)}</p>
+      <p class="post-head__by">{fr ? 'par' : 'by'} {authors.map((a, i) => <>{i > 0 && ', '}<a href={a.href}>{a.name}</a></>)}{withNames.length > 0 && <> · {fr ? 'avec' : 'with'} {withNames.map((w, i) => <>{i > 0 && ', '}{w.href ? <a href={w.href} target="_blank" rel="noopener noreferrer">{w.name}</a> : w.name}</>)}</>}</p>
     )}
   </div>
 

@@ -157,6 +157,8 @@ const posts = defineCollection({
     event: reference('agenda').optional(),
     projects: z.array(reference('projects')).default([]),
     tools: z.array(z.string()).default([]),
+    // friends named on the entry ("avec …"): a name from the friend or worldwide links (src/lib/resources.ts) gets their link
+    with: z.array(z.string()).default([]),
     summary: z.string().optional(),
     summary_en: z.string().optional(),
     cover_image: z.string().optional(),

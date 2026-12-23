@@ -11,6 +11,8 @@ import { getCollection } from 'astro:content';
 import { isUpcoming, splitLocation, typeLabel } from '../lib/events';
 import { thumbImg } from '../lib/thumbs';
 import { artistHref, artistKey } from '../lib/artists';
+import { friends, world } from '../lib/resources';
+import channels from '../data/youtube-channels.json';
 import youtube from '../data/youtube.json';   // npm run youtube (scripts/youtube.mjs)
 import { projectPath, projectTitle } from '../lib/projects';
 import { byNewest, postAuthors, postPath, postSummary, postTitle, postType } from '../lib/posts';
@@ -25,16 +27,20 @@ const pick = <T,>(frValue: T, enValue: T | undefined) => (!fr && enValue ? enVal
 type Person = { name: string; href?: string };
 type Item = {
   kind: 'post' | 'event' | 'media' | 'lab' | 'video'; filters: string[]; date?: Date; monthOnly?: boolean; upcoming?: boolean; coming?: boolean;
-  label: string; title: string; href: string; people?: Person[]; text?: string; place?: string; thumbs: string[]; more?: number;
+  label: string; title: string; href: string; people?: Person[]; with?: Person[]; text?: string; place?: string; thumbs: string[]; more?: number;
   tags?: string[];   // keywords: searched, and counted for the chips
   search?: string;   // more words to search, not shown as chips
 };
 
 const posts = (await getCollection('posts')).sort(byNewest);
+// "with" names: linked to the site of the friend or worldwide link card that has that name.
+const friendLinks = new Map([...friends(lang), ...world(lang)].flatMap(g => g.items).filter(x => x.url).map(x => [x.name.toLowerCase(), x.url!]));
+const friend = (name: string): Person => ({ name, href: friendLinks.get(name.toLowerCase()) });
 const postItems: Item[] = await Promise.all(posts.map(async p => ({
   kind: 'post' as const, filters: p.data.photos.length > 0 ? ['billets', 'medias'] : ['billets'], date: p.data.date, monthOnly: p.data.date_precision === 'month', coming: p.data.coming,
   label: postType(p, lang), title: postTitle(p, lang), href: postPath(p.id, lang),
   people: await postAuthors(p, lang),
+  with: p.data.with.map(friend),
   text: postSummary(p, lang), thumbs: [...(p.data.cover_image ? [p.data.cover_image] : []), ...p.data.photos].slice(0, 5),
   tags: p.data.tools,
 })));
@@ -84,6 +90,10 @@ const mediaItems: Item[] = (await getCollection('media')).map(m => ({
   thumbs: m.data.type === 'image' && m.data.url?.startsWith('/images/') ? [m.data.url] : [],
 }));
 
+// Friends named on a video ("with"): set in src/data/youtube-channels.json, on the entry that lists the video.
+const videoWith = new Map<string, string[]>();
+for (const ch of (channels as { channels: { videos?: string[]; with?: string[] }[] }).channels)
+  for (const id of ch.videos ?? []) if (ch.with) videoWith.set(id, ch.with);
 const videoItems: Item[] = (youtube as { id: string; artist?: string; name?: string; title: string; date: string; text?: string; thumb: string }[]).map(v => {
   const a = v.artist ? artists.find(x => x.id === v.artist) : undefined;
   // a description often starts by repeating the title
@@ -91,6 +101,7 @@ const videoItems: Item[] = (youtube as { id: string; artist?: string; name?: str
   return {
     kind: 'video', filters: ['medias'], date: new Date(v.date), label: fr ? 'Vidéo · YouTube' : 'Video · YouTube',
     title: v.title, people: [a ? { name: a.data.name, href: artistHref(a, lang) } : { name: v.name ?? '' }].filter(x => x.name),
+    with: (videoWith.get(v.id) ?? []).map(friend),
     text: text || undefined, href: `https://www.youtube.com/watch?v=${v.id}`, thumbs: [v.thumb], search: 'YouTube',
   };
 });
@@ -112,7 +123,7 @@ for (const item of past) {
 
 // Keywords: what the box searches in (accents and case ignored), and the most common ones as chips.
 const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const keysOf = (i: Item) => norm([i.title, i.label, i.place, ...(i.people ?? []).map(x => x.name), i.text, ...(i.tags ?? []), i.search, i.date?.getUTCFullYear()].filter(Boolean).join(' '));
+const keysOf = (i: Item) => norm([i.title, i.label, i.place, ...(i.people ?? []).map(x => x.name), ...(i.with ?? []).map(x => x.name), i.text, ...(i.tags ?? []), i.search, i.date?.getUTCFullYear()].filter(Boolean).join(' '));
 // Words the type buttons already cover, or that match almost everything.
 const NOT_CHIPS = new Set(['atelier', 'concert', 'jam', 'chaos lab', 'workshop', 'strasbourg', 'live coding', 'livecoding']);
 const counts = new Map<string, { label: string; n: number }>();
@@ -166,8 +177,8 @@ const filters = [
           <div class="flux-item__body">
             <span class="flux-item__meta">{item.label}{item.place ? ` · ${item.place}` : ''}{item.upcoming ? (fr ? ' · à venir' : ' · upcoming') : ''}</span>
             <a href={item.href} class="flux-item__title" {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{item.title}</a>
-            {item.people && item.people.length > 0 && (
-              <span class="flux-item__by">{item.kind === 'post' ? (fr ? 'par ' : 'by ') : ''}{item.people.map((x, n) => <>{n > 0 && ', '}{x.href ? <a href={x.href}>{x.name}</a> : x.name}</>)}</span>
+            {((item.people?.length ?? 0) > 0 || (item.with?.length ?? 0) > 0) && (
+              <span class="flux-item__by">{item.kind === 'post' ? (fr ? 'par ' : 'by ') : ''}{(item.people ?? []).map((x, n) => <>{n > 0 && ', '}{x.href ? <a href={x.href}>{x.name}</a> : x.name}</>)}{item.with && item.with.length > 0 && <> · {fr ? 'avec ' : 'with '}{item.with.map((x, n) => <>{n > 0 && ', '}{x.href ? <a href={x.href} target="_blank" rel="noopener noreferrer">{x.name}</a> : x.name}</>)}</>}</span>
             )}
             {item.text && <span class="flux-item__text">{item.text}</span>}
           </div>

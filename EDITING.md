@@ -541,6 +541,9 @@ on its `date` (add `date_precision: month` when only the month is known), with
 its `image` (a screenshot, for the Flux only) or else its `cover_image`, and links to its own
 page or app: no post needed, its text stays in one place.
 
+**Friends on a video**: add `"with": ["nuance"]` to the entry that lists its id in
+`src/data/youtube-channels.json`; it shows "avec nuance" (no need to run `npm run youtube`).
+
 **YouTube channels in the Flux**: list them in `src/data/youtube-channels.json`
 (an artist's file name, or a name; the channel's feed, and/or single `videos` by id;
 videos to leave out), then
@@ -566,6 +569,8 @@ authors: [crash-server]                 # file names from src/content/artists/, 
 event: 2026-12-18-concert-shadok        # optional – file name from src/content/agenda/
 projects: [webfoxdot-en-ligne]          # optional – file names from src/content/projects/
 tools: [Strudel, Hydra]                 # optional – same as for events
+with: [TOPLAP Karlsruhe]                # optional – friends named "avec …"; a name from the friend or
+                                        #   worldwide links (src/lib/resources.ts) links to their site
 summary: "One or two sentences."        # optional – shown in the Flux, and when the link is shared
 summary_en: "…"                         # optional
 cover_image: "/images/posts/x.webp"   # optional

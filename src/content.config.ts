@@ -129,7 +129,7 @@ const posts = defineCollection({
   schema: z.object({
     title: z.string(),
     title_en: z.string().optional(),
-    type: z.enum(['projet', 'report', 'news']).default('projet'),
+    type: z.enum(['projet', 'report', 'news', 'galerie']).default('projet'),
     lang: z.enum(['fr', 'en']).default('fr'),
     date: z.date().optional(),
     coming: z.boolean().default(false),

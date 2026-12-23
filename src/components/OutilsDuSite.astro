@@ -1,0 +1,54 @@
+---
+// In a post (.mdx, no import needed): <OutilsDuSite /> lists what runs right here on the site, from the Lab's own
+// data: the projects to play (interactive: true, with a /lab/ link) and the tools whose address is on this site.
+// Names and descriptions come from their files, so the list stays up to date by itself.
+import { getCollection } from 'astro:content';
+import { getLangFromUrl } from '../i18n';
+import { projectPath, projectTitle } from '../lib/projects';
+
+const lang = getLangFromUrl(Astro.url);
+const fr = lang === 'fr';
+const SITE = 'https://livecodingstrasbourg.github.io';
+const enLab = new Set(Object.keys(import.meta.glob('../pages/en/lab/*.astro')).map(f => f.split('/').pop()!.replace('.astro', '')));
+const labUrl = (url: string) => (!fr && enLab.has(url.split('/')[2]) ? '/en' : '') + url;
+
+const works = (await getCollection('projects'))
+  .map(p => ({ p, play: p.data.links.find(l => l.url.startsWith('/lab/'))?.url }))
+  .filter(x => x.p.data.interactive && x.play)
+  .sort((a, b) => a.p.data.title.localeCompare(b.p.data.title));
+const playPaths = new Set(works.map(w => w.play!.replace(/\/$/, '')));
+const tools = (await getCollection('tools'))
+  .filter(t => t.data.url.startsWith(SITE))
+  .map(t => ({ t, href: t.data.url.slice(SITE.length) }))
+  .filter(x => !playPaths.has(x.href.replace(/\/$/, '')))      // already listed as a work (webFoxDot)
+  .sort((a, b) => a.t.data.name.localeCompare(b.t.data.name));
+---
+<div class="outils">
+  <h2>{fr ? 'Œuvres à jouer' : 'Works to play'}</h2>
+  <ul>
+    {works.map(({ p, play }) => (
+      <li>
+        <a href={labUrl(play!)} class="outils__go">▶ {projectTitle(p, lang)}</a>
+        <p>{fr || !p.data.description_en ? p.data.description : p.data.description_en}</p>
+        <a href={projectPath(p.id, lang)} class="outils__more">{fr ? 'Le projet →' : 'The project →'}</a>
+      </li>
+    ))}
+  </ul>
+  <h2>{fr ? 'Outils' : 'Tools'}</h2>
+  <ul>
+    {tools.map(({ t, href }) => (
+      <li>
+        <a href={href} class="outils__go">▶ {t.data.name}</a>
+        <p>{fr || !t.data.description_en ? t.data.description : t.data.description_en}</p>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .outils ul { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 1rem; }
+  .outils li { padding: 0.7rem 0.9rem; border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--pop-2); }
+  .outils p { margin: 0.35rem 0; font-size: 0.92rem; }
+  .outils__go { font-weight: bold; }
+  .outils__more { font-size: 0.82rem; }
+</style>

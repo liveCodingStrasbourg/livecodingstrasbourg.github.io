@@ -532,7 +532,7 @@ each. The file name is the address: `2027-01-15-mon-projet.md` →
 ---
 title: "Mon projet"
 title_en: "My project"                  # optional – title on the English site
-type: projet                            # projet (default), report or news
+type: projet                            # projet (default), report, news or galerie
 lang: fr                                # language of the text: fr (default) or en
 date: 2027-01-15
 authors: [crash-server]                 # file names from src/content/artists/, without .md
@@ -567,6 +567,12 @@ The text, in Markdown: paragraphs, ## subtitles, [links](https://…), `code`,
   <Galerie event="2026-12-18-concert-shadok" max={6} />               only the first 6
   <Galerie photos={["/images/posts/a.webp", "/images/posts/b.webp"]} caption="…" />   any pictures
   ```
+
+  `<FicheProjet id="webfoxdot-en-ligne" />` (also in `.mdx`) presents a Lab project from its own file:
+  description, a button to launch it, and its "how it works" text.
+
+  `<OutilsDuSite />` (also in `.mdx`) lists the Lab's works and tools that run
+  on the site, with their own descriptions; it updates itself when one is added.
 
   Under an event's photos: a link to the event and the photographers' names.
   Photos hidden on the event stay hidden. The event's page lists the post under

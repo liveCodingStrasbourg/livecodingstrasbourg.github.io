@@ -1,0 +1,43 @@
+---
+// In a post (.mdx, no import needed): <FicheProjet id="webfoxdot-en-ligne" /> presents a Lab project from its own
+// file in src/content/projects/: description, a button to play it on the site, and "how it works" (its `tech`).
+// The text is the project's, so the post and the project page never disagree. A wrong id stops the build.
+import { getEntry } from 'astro:content';
+import { getLangFromUrl } from '../i18n';
+import { detailParagraphs } from '../lib/events';
+import { projectPath, projectTitle } from '../lib/projects';
+
+interface Props { id: string }
+const lang = getLangFromUrl(Astro.url);
+const fr = lang === 'fr';
+const project = await getEntry('projects', Astro.props.id);
+if (!project) throw new Error(`<FicheProjet id="${Astro.props.id}">: no such project in src/content/projects/`);
+const d = project.data;
+const desc = !fr && d.description_en ? d.description_en : d.description;
+const tech = !fr && d.tech_en ? d.tech_en : d.tech;
+const play = d.links.find(l => l.url.startsWith('/lab/'))?.url;
+const enLab = new Set(Object.keys(import.meta.glob('../pages/en/lab/*.astro')).map(f => f.split('/').pop()!.replace('.astro', '')));
+const playUrl = play && (!fr && enLab.has(play.split('/')[2]) ? '/en' : '') + play;
+const link = (url: string) => url.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' };
+---
+<div class="fiche">
+  <p class="fiche__desc">{desc}</p>
+  <p class="fiche__actions">
+    {playUrl && <a href={playUrl} class="fiche__play">▶ {fr ? 'Lancer' : 'Launch'} {projectTitle(project, lang)}</a>}
+    <a href={projectPath(project.id, lang)}>{fr ? 'Page du projet →' : 'Project page →'}</a>
+  </p>
+  {tech && detailParagraphs(tech).map(parts => {
+    if (parts.length === 1 && !parts[0].url && !parts[0].code && parts[0].text.startsWith('### ')) return <h2>{parts[0].text.slice(4)}</h2>;
+    return <p>{parts.map(part => part.url ? <a href={part.url} {...link(part.url)}>{part.text}</a> : part.code ? <code>{part.text}</code> : part.text)}</p>;
+  })}
+</div>
+
+<style>
+  .fiche__desc { font-size: 1.05rem; }
+  .fiche__actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; margin: 1rem 0 1.6rem; }
+  .fiche__play {
+    padding: 0.45rem 0.9rem; font-weight: bold; text-decoration: none; color: #000;
+    background: var(--toplap-yellow); border: 2px solid #000; box-shadow: 3px 3px 0 var(--pop-2);
+  }
+  .fiche__play:hover { box-shadow: 5px 5px 0 var(--pop-3); transform: translate(-1px, -1px); }
+</style>

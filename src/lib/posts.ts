@@ -10,8 +10,8 @@ export const postTitle = (p: Post, lang: string) => (lang === 'en' && p.data.tit
 export const postSummary = (p: Post, lang: string) => (lang === 'en' && p.data.summary_en) ? p.data.summary_en : p.data.summary;
 
 const typeLabels = {
-  fr: { projet: 'Projet', report: 'Report', news: 'Nouvelles' },
-  en: { projet: 'Project', report: 'Report', news: 'News' },
+  fr: { projet: 'Projet', report: 'Report', news: 'Nouvelles', galerie: 'Galerie' },
+  en: { projet: 'Project', report: 'Report', news: 'News', galerie: 'Gallery' },
 } as const;
 export const postType = (p: Post, lang: string) => typeLabels[lang === 'en' ? 'en' : 'fr'][p.data.type];
 

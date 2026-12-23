@@ -22,7 +22,7 @@ type Item = {
 
 const posts = (await getCollection('posts')).sort(byNewest);
 const postItems: Item[] = await Promise.all(posts.map(async p => ({
-  kind: 'post' as const, filters: ['billets'], date: p.data.date, coming: p.data.coming,
+  kind: 'post' as const, filters: p.data.photos.length > 0 ? ['billets', 'medias'] : ['billets'], date: p.data.date, coming: p.data.coming,
   label: postType(p, lang), title: postTitle(p, lang), href: postPath(p.id, lang),
   by: (await postAuthors(p, lang)).map(a => a.name).join(', ') || undefined,
   text: postSummary(p, lang), thumbs: [...(p.data.cover_image ? [p.data.cover_image] : []), ...p.data.photos].slice(0, 5),

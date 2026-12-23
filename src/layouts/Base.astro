@@ -41,6 +41,7 @@ const navLinks = [
   { href: getLocalePath(lang, '/agenda'), label: t('nav.agenda') },
   { href: getLocalePath(lang, '/artists'), label: t('nav.artists') },
   { href: getLocalePath(lang, '/lab'), label: 'Lab' },
+  { href: getLocalePath(lang, '/journal'), label: 'Journal' },
   { href: getLocalePath(lang, '/media'), label: t('nav.media') },
   { href: getLocalePath(lang, '/contact'), label: t('nav.contact') },
 ];
@@ -141,8 +142,8 @@ const navLinks = [
       if (!input || !list) return;
       const en = input.dataset.lang === 'en';
       const KIND = en
-        ? { event: 'Event', artist: 'Artist', tool: 'Tool', project: 'Project', page: 'Page' }
-        : { event: 'Agenda', artist: 'Artiste', tool: 'Outil', project: 'Projet', page: 'Page' };
+        ? { event: 'Event', artist: 'Artist', tool: 'Tool', project: 'Project', post: 'Journal', page: 'Page' }
+        : { event: 'Agenda', artist: 'Artiste', tool: 'Outil', project: 'Projet', post: 'Journal', page: 'Page' };
       const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
       let index = null, active = -1, shown = [];
       const load = () => index ??= fetch('/search.json').then(r => r.json()).then(entries => entries.map(e => {

@@ -6,6 +6,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import PhotoGrid from './PhotoGrid.astro';
 import EventFacts from './EventFacts.astro';
 import EventLineup from './EventLineup.astro';
+import JournalLinks from './JournalLinks.astro';
 import { useTranslations } from '../i18n';
 import { shortLinkFor } from '../lib/shortlinks';
 import { detailParagraphs, isUpcoming, typeLabel } from '../lib/events';
@@ -145,6 +146,8 @@ const shareImage = data.cover_image ?? data.photos?.[0] ?? (data.clips?.[0] ? `/
       ))}
     </div>
   )}
+
+  <JournalLinks lang={lang} event={event.id} />
 
   {short && (
     <div class="event-short">{label('Lien court :', 'Short link:')} <a href={`/${short}`}>livecodingstrasbourg.github.io/{short}</a></div>

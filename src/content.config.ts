@@ -1,4 +1,4 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 const agenda = defineCollection({
@@ -120,7 +120,33 @@ const projects = defineCollection({
   }),
 });
 
+// The journal: posts from the community (a project, an event report, news), in /journal. The text is the
+// Markdown below the front matter, in the post's own language (`lang`). `authors`, `event` and `projects` are file
+// names (without .md) from artists/, agenda/ and projects/: the build fails on a typo, and each of those pages
+// links back to the post. A post with `coming: true` is announced but not written yet: no date, no text.
+const journal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/journal' }),
+  schema: z.object({
+    title: z.string(),
+    title_en: z.string().optional(),
+    type: z.enum(['projet', 'report', 'news']).default('projet'),
+    lang: z.enum(['fr', 'en']).default('fr'),
+    date: z.date().optional(),
+    coming: z.boolean().default(false),
+    authors: z.array(reference('artists')).default([]),
+    event: reference('agenda').optional(),
+    projects: z.array(reference('projects')).default([]),
+    tools: z.array(z.string()).default([]),
+    summary: z.string().optional(),
+    summary_en: z.string().optional(),
+    cover_image: z.string().optional(),
+    photos: z.array(z.string()).default([]),
+    photo_authors: z.array(z.object({ by: z.string(), match: z.string() })).default([]),
+  }).refine(d => d.coming || d.date, { message: 'a post needs a `date` (or `coming: true` while it is not written yet)', path: ['date'] }),
+});
+
 export const collections = {
+  journal,
   agenda,
   artists,
   tools,

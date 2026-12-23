@@ -517,6 +517,42 @@ how to undo a change are in **[update.md](update.md)**.
 
 ---
 
+## Journal (community posts)
+
+Posts by the community live in `src/content/journal/`, one `.md` file each, and
+appear on `/journal` (menu "Journal"), newest first. The file name is the
+address: `2027-01-15-mon-projet.md` → `/journal/2027-01-15-mon-projet/`.
+
+```yaml
+---
+title: "Mon projet"
+title_en: "My project"                  # optional – title on the English site
+type: projet                            # projet (default), report or news
+lang: fr                                # language of the text: fr (default) or en
+date: 2027-01-15
+authors: [crash-server]                 # file names from src/content/artists/, without .md
+event: 2026-12-18-concert-shadok        # optional – file name from src/content/agenda/
+projects: [webfoxdot-en-ligne]          # optional – file names from src/content/projects/
+tools: [Strudel, Hydra]                 # optional – same as for events
+summary: "One or two sentences."        # optional – shown in the list and as the lead
+summary_en: "…"                         # optional
+cover_image: "/images/journal/x.webp"   # optional
+photos: []                              # optional – same as for events, with photo_authors
+---
+The text, in Markdown: paragraphs, ## subtitles, [links](https://…), `code`,
+![pictures](/images/journal/x.webp)…
+```
+
+- **One text, one language**: the English site shows the same text, with a note
+  when it's in French. No need to translate a post.
+- **Links both ways**: the post links to its authors, event and projects, and
+  their pages list it under "Dans le journal". An artist who writes a post gets
+  an artist page. A wrong file name in `authors`, `event` or `projects` stops the
+  build, with the name in the error.
+- **Announced, not written yet**: `coming: true` instead of `date`, and no text.
+  It shows "à venir" until you remove `coming` and add the date and the text.
+- Put pictures in `public/images/journal/`.
+
 ## Media page: Chaos Lab photos & Instagram
 
 - **Chaos Lab and workshop photos** appear automatically: every agenda event of

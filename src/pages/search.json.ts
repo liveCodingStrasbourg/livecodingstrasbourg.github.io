@@ -2,6 +2,7 @@
 // main pages, in both languages. Fetched by the browser the first time someone
 // focuses the search field.
 import { getCollection } from 'astro:content';
+import { hasArtistPage } from '../lib/artists';
 
 type Entry = { k: string; t: string; te?: string; d: string; de?: string; u: string; ue?: string; y?: string; s?: string };
 
@@ -33,7 +34,7 @@ export async function GET() {
     const d = a.data;
     // Community members have a card on the Artists page; guests link to their latest event.
     const latest = sorted.find(e => e.data.participants?.some((p: string) => key(p) === key(d.name)));
-    const page = (d.videos?.length ?? 0) > 0;
+    const page = hasArtistPage(a);
     const u = page ? `/artists/${a.id}/` : d.collective ? `/artists/#${a.id}` : latest && `/agenda/${latest.id}/`;
     if (!u) continue;
     entries.push({
@@ -46,6 +47,11 @@ export async function GET() {
 
   for (const t of tools) {
     entries.push({ k: 'tool', t: t.data.name, d: short([t.data.language, t.data.description].filter(Boolean).join(' · ')), de: t.data.description_en ? short([t.data.language, t.data.description_en].filter(Boolean).join(' · ')) : undefined, u: t.data.url });
+  }
+
+  for (const p of await getCollection('journal')) {
+    const d = p.data;
+    entries.push({ k: 'post', y: d.date?.toISOString().slice(0, 10), t: d.title, te: d.title_en, d: short(d.summary ?? ''), de: d.summary_en ? short(d.summary_en) : undefined, u: `/journal/${p.id}/`, ue: `/en/journal/${p.id}/` });
   }
 
   for (const p of projects) {

@@ -69,6 +69,12 @@ const tools = defineCollection({
     category: z.enum(['audio', 'visual', 'other']),
     community: z.boolean().default(false),
     url: z.string().url(),
+    // When it appeared: with a date, it shows in the Flux (/flux), linking to its page. 'month' when only the
+    // month is known (shown as "avril 2025").
+    date: z.date().optional(),
+    date_precision: z.enum(['day', 'month']).default('day'),
+    // A screenshot: its picture in the Flux.
+    image: z.string().optional(),
     language: z.string().optional(),
     description: z.string(),
     description_en: z.string().optional(),
@@ -112,7 +118,19 @@ const projects = defineCollection({
     deadline: z.date().optional(),
     rules: z.array(z.string()).default([]),
     rules_en: z.array(z.string()).default([]),
+    // When it appeared: with a date, it shows in the Flux (/flux), linking to its page. 'month' when only the
+    // month is known (shown as "avril 2025").
+    date: z.date().optional(),
+    date_precision: z.enum(['day', 'month']).default('day'),
+    // A screenshot for the Flux only (cover_image is also shown at the top of the project's page).
+    image: z.string().optional(),
     period: z.string().optional(),
+    // Optional sections of the project's page, in this order (see webfoxdot-en-ligne.md):
+    // how it works step by step, what it does, code examples to copy, and lists of names (synths, effects…).
+    pipeline: z.array(z.object({ k: z.string(), d: z.string(), d_en: z.string().optional() })).default([]),
+    features: z.array(z.object({ t: z.string(), d: z.string(), t_en: z.string().optional(), d_en: z.string().optional() })).default([]),
+    examples: z.array(z.object({ t: z.string(), d: z.string(), t_en: z.string().optional(), d_en: z.string().optional(), code: z.string() })).default([]),
+    words: z.array(z.object({ label: z.string(), label_en: z.string().optional(), list: z.array(z.string()) })).default([]),
     participants: z.array(z.string()).default([]),
     links: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
     description: z.string(),
@@ -132,6 +150,8 @@ const posts = defineCollection({
     type: z.enum(['projet', 'report', 'news', 'galerie']).default('projet'),
     lang: z.enum(['fr', 'en']).default('fr'),
     date: z.date().optional(),
+    // 'month' when only the month is known: shown as "avril 2025", without a day
+    date_precision: z.enum(['day', 'month']).default('day'),
     coming: z.boolean().default(false),
     authors: z.array(reference('artists')).default([]),
     event: reference('agenda').optional(),

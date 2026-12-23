@@ -88,4 +88,6 @@ tech_en: |
   For TOPLAP Strasbourg: nothing. Hosting is free and the relays' work is offered by others. It's a kind of commons, which can vanish if those volunteers stop. The energy used is mostly your own devices': a few dozen small messages per second, a synthesised sound and a drawing redrawn every frame. The alternative would be a small server of our own, for a few euros a month: more control, moderation possible, but a machine to maintain and data passing through us.
 
   The code is free: [fantomes.js](https://github.com/liveCodingStrasbourg/livecodingstrasbourg.github.io/blob/main/public/lab/fantomes.js), one page of JavaScript. Take it for your own rooms.
+date: 2026-11-01
+image: "/images/lab/fantomes.webp"
 ---

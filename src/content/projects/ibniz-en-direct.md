@@ -28,4 +28,6 @@ tech: |
   ### Limites
 
   Le son est approximatif : jibniz calcule une seconde de son d'un coup, à une fréquence un peu différente de celle d'IBNIZ. Les programmes très lourds (Mandelbrot) peuvent ralentir. Pour l'expérience complète, installez [IBNIZ](http://viznut.fi/ibniz/).
+date: 2026-12-12
+image: "/images/lab/ibniz.webp"
 ---

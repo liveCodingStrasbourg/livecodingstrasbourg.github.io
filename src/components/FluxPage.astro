@@ -1,12 +1,14 @@
 ---
 // The Flux (FR /flux, EN /en/flux): everything that happens in one stream, newest first. Posts (src/content/posts),
-// events (src/content/agenda) with a strip of their photos, and the Media page's archive items (src/content/media).
+// events (src/content/agenda) with a strip of their photos, Lab works and tools that have a `date` (src/content/projects,
+// src/content/tools; they link to their own page or app), and the Media page's archive items (src/content/media).
 // Upcoming events come first, above a "now" line; posts still to come sit just below it. Filter buttons
 // (kept in the URL: /flux#billets) show one kind of item; without JavaScript, everything is shown.
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { isUpcoming, splitLocation, typeLabel } from '../lib/events';
 import { thumbImg } from '../lib/thumbs';
+import { projectPath, projectTitle } from '../lib/projects';
 import { byNewest, postAuthors, postPath, postSummary, postTitle, postType } from '../lib/posts';
 
 interface Props { lang: 'fr' | 'en' }
@@ -16,13 +18,13 @@ const base = fr ? '' : '/en';
 const pick = <T,>(frValue: T, enValue: T | undefined) => (!fr && enValue ? enValue : frValue);
 
 type Item = {
-  kind: 'post' | 'event' | 'media'; filters: string[]; date?: Date; upcoming?: boolean; coming?: boolean;
+  kind: 'post' | 'event' | 'media' | 'lab'; filters: string[]; date?: Date; monthOnly?: boolean; upcoming?: boolean; coming?: boolean;
   label: string; title: string; href: string; by?: string; text?: string; place?: string; thumbs: string[]; more?: number;
 };
 
 const posts = (await getCollection('posts')).sort(byNewest);
 const postItems: Item[] = await Promise.all(posts.map(async p => ({
-  kind: 'post' as const, filters: p.data.photos.length > 0 ? ['billets', 'medias'] : ['billets'], date: p.data.date, coming: p.data.coming,
+  kind: 'post' as const, filters: p.data.photos.length > 0 ? ['billets', 'medias'] : ['billets'], date: p.data.date, monthOnly: p.data.date_precision === 'month', coming: p.data.coming,
   label: postType(p, lang), title: postTitle(p, lang), href: postPath(p.id, lang),
   by: (await postAuthors(p, lang)).map(a => a.name).join(', ') || undefined,
   text: postSummary(p, lang), thumbs: [...(p.data.cover_image ? [p.data.cover_image] : []), ...p.data.photos].slice(0, 5),
@@ -40,6 +42,22 @@ const eventItems: Item[] = (await getCollection('agenda')).map(e => {
   };
 });
 
+// Lab works and tools, on the day (or month) they appeared.
+const firstSentence = (text: string) => text.match(/^.+?[.!?…](?=\s|$)/s)?.[0] ?? text;
+const SITE = 'https://livecodingstrasbourg.github.io';
+const labItems: Item[] = [
+  ...(await getCollection('projects')).filter(p => p.data.date).map(p => ({
+    kind: 'lab' as const, filters: ['lab'], date: p.data.date, monthOnly: p.data.date_precision === 'month',
+    label: fr ? 'Lab · œuvre à jouer' : 'Lab · work to play', title: projectTitle(p, lang), href: projectPath(p.id, lang),
+    text: firstSentence(pick(p.data.description, p.data.description_en)), thumbs: (p.data.image ?? p.data.cover_image) ? [(p.data.image ?? p.data.cover_image)!] : [],
+  })),
+  ...(await getCollection('tools')).filter(t => t.data.date).map(t => ({
+    kind: 'lab' as const, filters: ['lab'], date: t.data.date, monthOnly: t.data.date_precision === 'month',
+    label: fr ? 'Lab · outil' : 'Lab · tool', title: t.data.name, href: t.data.url.startsWith(SITE) ? t.data.url.slice(SITE.length) : t.data.url,
+    text: firstSentence(pick(t.data.description, t.data.description_en)), thumbs: t.data.image ? [t.data.image] : [],
+  })),
+];
+
 const mediaLabels: Record<string, [string, string]> = { video: ['Vidéo', 'Video'], audio: ['Audio', 'Audio'], image: ['Photo', 'Photo'], link: ['Lien', 'Link'] };
 const mediaItems: Item[] = (await getCollection('media')).map(m => ({
   kind: 'media', filters: ['medias'], date: m.data.date,
@@ -48,12 +66,12 @@ const mediaItems: Item[] = (await getCollection('media')).map(m => ({
   thumbs: m.data.type === 'image' && m.data.url?.startsWith('/images/') ? [m.data.url] : [],
 }));
 
-const dated = [...postItems, ...eventItems, ...mediaItems].filter(i => i.date && !i.coming);
+const dated = [...postItems, ...eventItems, ...labItems, ...mediaItems].filter(i => i.date && !i.coming);
 const upcoming = dated.filter(i => i.upcoming).sort((a, b) => +b.date! - +a.date!);
 const past = dated.filter(i => !i.upcoming).sort((a, b) => +b.date! - +a.date!);
 const coming = postItems.filter(i => i.coming);
 
-const day = (d: Date) => d.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const day = (d: Date, monthOnly?: boolean) => d.toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { ...(monthOnly ? {} : { day: 'numeric' }), month: monthOnly ? 'long' : 'short', timeZone: 'UTC' });
 // The stream, with a year line each time the year changes.
 const rows: ({ year: number } | { item: Item })[] = [];
 let year = 0;
@@ -67,6 +85,7 @@ const filters = [
   ['all', fr ? 'Tout' : 'All'],
   ['billets', fr ? 'Billets' : 'Posts'],
   ['evenements', fr ? 'Évènements' : 'Events'],
+  ['lab', 'Lab'],
   ['medias', fr ? 'Photos & vidéos' : 'Photos & videos'],
 ];
 ---
@@ -83,7 +102,7 @@ const filters = [
   {(() => {
     const entry = (item: Item) => (
       <li class:list={['flux-item', `flux-item--${item.kind}`, { 'flux-item--soon': item.upcoming || item.coming }]} data-filters={item.filters.join(' ')}>
-        <span class="flux-item__date">{item.coming || !item.date ? (fr ? 'à venir' : 'soon') : day(item.date)}</span>
+        <span class="flux-item__date">{item.coming || !item.date ? (fr ? 'à venir' : 'soon') : day(item.date, item.monthOnly)}</span>
         <span class="flux-item__dot" aria-hidden="true"></span>
         <a href={item.href} class="flux-item__card">
           <span class="flux-item__meta">{item.label}{item.place ? ` · ${item.place}` : ''}{item.upcoming ? (fr ? ' · à venir' : ' · upcoming') : ''}</span>
@@ -162,6 +181,7 @@ const filters = [
   }
   .flux-item--post .flux-item__dot { background: var(--toplap-yellow); }
   .flux-item--media .flux-item__dot { background: var(--pop-3); }
+  .flux-item--lab .flux-item__dot { background: var(--pop-4, var(--pop-2)); border-radius: 50%; }
   .flux-item__card {
     min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; margin-left: 0.6rem; padding: 0.6rem 0.8rem;
     color: var(--fg); text-decoration: none; background: var(--bg); border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--pop, var(--pop-1));

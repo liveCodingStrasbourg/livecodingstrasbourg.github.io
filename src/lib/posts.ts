@@ -21,7 +21,7 @@ export const byNewest = (a: Post, b: Post) =>
 
 export const postDate = (p: Post, lang: string) => p.data.coming
   ? (lang === 'en' ? 'coming soon' : 'à venir')
-  : p.data.date!.toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  : p.data.date!.toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', { ...(p.data.date_precision === 'month' ? {} : { day: 'numeric' }), month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 // An author's name and where it leads: their artist page when they have one, else their card on the Artists page.
 export const postAuthors = async (p: Post, lang: string) => {

@@ -62,4 +62,6 @@ tech_en: |
   Strudel and Hydra are only loaded when you press Play, from the site itself (`/lab/vendor/`), without a CDN. Strudel's sounds come from public repositories on GitHub. "Rejouer la construction" rebuilds the piece line by line. The link's QR code is computed in the browser. Limits: 140 characters per line, 24 lines (36 cells for pixels).
 
   The code is free and readable: [the player](https://github.com/liveCodingStrasbourg/livecodingstrasbourg.github.io/blob/main/public/lab/cadavre-app.html) and [the page](https://github.com/liveCodingStrasbourg/livecodingstrasbourg.github.io/blob/main/src/components/CadavrePage.astro). Take it, change it, make another game out of it.
+date: 2026-11-01
+image: "/images/lab/cadavre.webp"
 ---

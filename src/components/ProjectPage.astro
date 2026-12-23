@@ -74,6 +74,54 @@ const shareDesc = desc.length > 160 ? desc.slice(0, 157).replace(/\s+\S*$/, '') 
     </div>
   ))}
 
+  {data.pipeline.length > 0 && (
+    <section class="project-more">
+      <h2>{fr ? 'Du code au son' : 'From code to sound'}</h2>
+      <ol class="project-pipeline">
+        {data.pipeline.map((step: any) => <li><strong>{step.k}</strong><span>{!fr && step.d_en ? step.d_en : step.d}</span></li>)}
+      </ol>
+    </section>
+  )}
+
+  {data.features.length > 0 && (
+    <section class="project-more">
+      <h2>{fr ? 'Ce que ça fait' : 'What it does'}</h2>
+      <div class="project-features">
+        {data.features.map((f: any) => (
+          <div class="project-feature">
+            <h3>{!fr && f.t_en ? f.t_en : f.t}</h3>
+            <p>{!fr && f.d_en ? f.d_en : f.d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {data.examples.length > 0 && (
+    <section class="project-more">
+      <h2>{fr ? 'Exemples à copier' : 'Examples to copy'}</h2>
+      <div class="project-examples">
+        {data.examples.map((ex: any) => (
+          <div class="project-example">
+            <h3>{!fr && ex.t_en ? ex.t_en : ex.t}</h3>
+            <p>{!fr && ex.d_en ? ex.d_en : ex.d}</p>
+            <div class="project-example__code">
+              <pre><code>{ex.code}</code></pre>
+              <button type="button" class="project-copy" data-copied={fr ? 'Copié ✓' : 'Copied ✓'}>{fr ? 'Copier' : 'Copy'}</button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {data.words.map((w: any) => (
+    <section class="project-more">
+      <h2>{!fr && w.label_en ? w.label_en : w.label}</h2>
+      <div class="project-words">{w.list.map((x: string) => <code>{x}</code>)}</div>
+    </section>
+  ))}
+
   {tech && (
     <section class="project-tech" id="technique">
       <h2>{fr ? 'Comment ça marche, techniquement' : 'How it works, technically'}</h2>
@@ -103,3 +151,35 @@ const shareDesc = desc.length > 160 ? desc.slice(0, 157).replace(/\s+\S*$/, '') 
 
   <PostLinks lang={lang} project={project.id} />
 </Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.project-copy').forEach((b) => b.addEventListener('click', async () => {
+    const code = b.previousElementSibling?.textContent ?? '';
+    try { await navigator.clipboard.writeText(code); const t = b.textContent; b.textContent = b.dataset.copied ?? '✓'; setTimeout(() => (b.textContent = t), 1500); } catch {}
+  }));
+</script>
+
+<style>
+  .project-more { margin-top: 2rem; max-width: 78ch; }
+  .project-more h2 { font-size: 1.15rem; margin: 0 0 0.8rem; }
+  .project-more h3 { font-size: 0.98rem; margin: 0 0 0.3rem; }
+  .project-more p, .project-pipeline span { margin: 0; font-family: var(--font-text); line-height: 1.55; font-size: 0.92rem; color: var(--fg); font-weight: normal; }
+  .project-pipeline { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; counter-reset: step; }
+  .project-pipeline li {
+    flex: 1 1 12rem; padding: 0.5rem 0.7rem; border: 2px solid var(--line); display: flex; flex-direction: column; gap: 0.2rem;
+    font-size: 0.85rem; font-family: var(--font-text); counter-increment: step;
+  }
+  .project-pipeline strong { font-family: var(--font-mono, monospace); }
+  .project-pipeline strong::before { content: counter(step) ' · '; color: var(--muted); }
+  .project-features { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.8rem; }
+  .project-feature { padding: 0.7rem 0.8rem; border: 2px solid var(--line); box-shadow: 3px 3px 0 var(--pop-2); }
+  .project-examples { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1rem; }
+  .project-example__code { position: relative; margin-top: 0.5rem; }
+  .project-example pre { margin: 0; padding: 0.7rem 0.8rem; overflow-x: auto; font-size: 0.8rem; background: #000; color: var(--toplap-yellow); border: 2px solid #000; }
+  .project-copy {
+    position: absolute; top: 0.35rem; right: 0.35rem; font: inherit; font-size: 0.72rem; cursor: pointer; padding: 0.1rem 0.45rem;
+    color: #000; background: var(--toplap-yellow); border: 1px solid #000;
+  }
+  .project-words { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .project-words code { padding: 0.1rem 0.4rem; border: 1px solid var(--line); font-size: 0.82rem; }
+</style>

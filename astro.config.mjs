@@ -20,6 +20,11 @@ export default defineConfig({
     '/en/journal': '/en/flux',
     '/journal/2026-12-18-chaos-lab-14-report': '/flux/2026-12-18-chaos-lab-14-report',
     '/en/journal/2026-12-18-chaos-lab-14-report': '/en/flux/2026-12-18-chaos-lab-14-report',
+    // Lab works and tools are Flux entries linking to their own pages, not posts
+    '/flux/2026-12-23-outils-sur-le-site': '/flux#lab',
+    '/en/flux/2026-12-23-outils-sur-le-site': '/en/flux#lab',
+    '/flux/2026-12-23-webfoxdot': '/projects/webfoxdot-en-ligne',
+    '/en/flux/2026-12-23-webfoxdot': '/en/projects/webfoxdot-en-ligne',
     // Chaos Lab VII archive pages from the previous site
     '/chaoslab': '/agenda/2025-05-chaos-lab-7',
     '/chaoslab_backup': '/agenda/2025-05-chaos-lab-7',

@@ -327,6 +327,18 @@ description_en: "…"                   # optional
 ---
 ```
 
+### Longer project pages
+
+A project's page can have more sections, shown in this order under the
+description (see `webfoxdot-en-ligne.md`, taken from the crashDot site):
+
+- `pipeline:` steps, each `k:` (name) and `d:` / `d_en:` → "Du code au son"
+- `features:` cards, each `t:` / `t_en:` (title) and `d:` / `d_en:` → "Ce que ça fait"
+- `examples:` each `t:`, `d:` (and `_en`) and `code: |` → "Exemples à copier", with a Copy button
+- `words:` lists of names, each `label:` / `label_en:` and `list: [a, b, c]`
+
+Then `tech:` ("Comment ça marche, techniquement") as before.
+
 ### Apps that run on the site
 
 `interactive: true` puts a project in "À essayer ici, maintenant" with a ▶ Jouer
@@ -521,8 +533,12 @@ how to undo a change are in **[update.md](update.md)**.
 
 The Flux (`/flux`, menu "Flux") is one stream of everything, newest first:
 community posts, agenda events (with a strip of their photos and clips) and the
-Media page's archive items, with filters (Tout, Billets, Évènements, Photos &
-vidéos). Events and media need nothing more: they come from their own files.
+Media page's archive items, plus the Lab's works and tools that have a `date`,
+with filters (Tout, Billets, Évènements, Lab, Photos & vidéos). Events and media
+need nothing more: they come from their own files. A Lab work or tool shows up
+on its `date` (add `date_precision: month` when only the month is known), with
+its `image` (a screenshot, for the Flux only) or else its `cover_image`, and links to its own
+page or app: no post needed, its text stays in one place.
 
 Posts by the community live in `src/content/posts/`, one `.md` (or `.mdx`) file
 each. The file name is the address: `2027-01-15-mon-projet.md` →
@@ -535,6 +551,7 @@ title_en: "My project"                  # optional – title on the English site
 type: projet                            # projet (default), report, news or galerie
 lang: fr                                # language of the text: fr (default) or en
 date: 2027-01-15
+date_precision: month                   # optional – only the month is known: shows "janvier 2027"
 authors: [crash-server]                 # file names from src/content/artists/, without .md
 event: 2026-12-18-concert-shadok        # optional – file name from src/content/agenda/
 projects: [webfoxdot-en-ligne]          # optional – file names from src/content/projects/
@@ -568,11 +585,7 @@ The text, in Markdown: paragraphs, ## subtitles, [links](https://…), `code`,
   <Galerie photos={["/images/posts/a.webp", "/images/posts/b.webp"]} caption="…" />   any pictures
   ```
 
-  `<FicheProjet id="webfoxdot-en-ligne" />` (also in `.mdx`) presents a Lab project from its own file:
-  description, a button to launch it, and its "how it works" text.
-
-  `<OutilsDuSite />` (also in `.mdx`) lists the Lab's works and tools that run
-  on the site, with their own descriptions; it updates itself when one is added.
+  `<YouTube id="qbl1J0NPpSg" />` embeds a YouTube video (the id is the end of its address).
 
   Under an event's photos: a link to the event and the photographers' names.
   Photos hidden on the event stay hidden. The event's page lists the post under

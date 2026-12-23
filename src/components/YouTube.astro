@@ -1,0 +1,11 @@
+---
+// In a post (.mdx, no import needed): <YouTube id="qbl1J0NPpSg" /> embeds a YouTube video (privacy-enhanced
+// youtube-nocookie address), with a plain link to it underneath.
+interface Props { id: string; title?: string }
+const { id, title = 'YouTube' } = Astro.props;
+---
+<div class="video-wrapper" style="margin:1.4rem 0 0.4rem">
+  <iframe src={`https://www.youtube-nocookie.com/embed/${id}`} title={title} loading="lazy"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<p style="font-size:0.82rem;margin:0 0 1.4rem"><a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer">↗ YouTube</a></p>

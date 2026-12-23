@@ -3,8 +3,7 @@
 import Base from '../layouts/Base.astro';
 import PhotoGrid from './PhotoGrid.astro';
 import Galerie from './Galerie.astro';
-import OutilsDuSite from './OutilsDuSite.astro';
-import FicheProjet from './FicheProjet.astro';
+import YouTube from './YouTube.astro';
 import { getCollection, getEntry, render } from 'astro:content';
 import { detailParagraphs } from '../lib/events';
 import { projectPath, projectTitle } from '../lib/projects';
@@ -52,7 +51,7 @@ const photoGroups = [...data.photo_authors.map((a, i) => ({ by: a.by, photos: da
     : <>
         {!fr && data.lang === 'fr' && <p class="post-lang">This post is in French.</p>}
         {fr && data.lang === 'en' && <p class="post-lang">Ce texte est en anglais.</p>}
-        <div class="post-body" lang={data.lang}><Content components={{ Galerie, OutilsDuSite, FicheProjet }} /></div>
+        <div class="post-body" lang={data.lang}><Content components={{ Galerie, YouTube }} /></div>
       </>}
 
   {data.tools.length > 0 && (

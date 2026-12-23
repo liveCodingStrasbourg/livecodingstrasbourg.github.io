@@ -6,13 +6,12 @@
 //   #learn     course and charter                                               (lib/resources.ts)
 //   #tools     external live coding environments, by category                   (tools collection)
 //   #world     live coding around the world: Algorave, TOPLAP…                  (lib/resources.ts)
-//   #links     the Strasbourg friend network                                    (lib/resources.ts)
 import Base from '../layouts/Base.astro';
 import LinkGrid from './LinkGrid.astro';
 import FriseHeading from './FriseHeading.astro';
 import ProjectsBody from './ProjectsBody.astro';
 import { getCollection } from 'astro:content';
-import { docItems, world, friends } from '../lib/resources';
+import { docItems, world } from '../lib/resources';
 import { hasArtistPage, artistPagePath } from '../lib/artists';
 
 interface Props { lang: 'fr' | 'en' }
@@ -46,8 +45,8 @@ const external = categories
   .filter(g => g.list.length > 0);
 
 const jumps = fr
-  ? [['play', 'Jouer'], ['projects', 'Projets'], ['our-tools', 'Nos outils'], ['learn', 'Apprendre'], ['tools', 'Environnements'], ['world', 'Dans le monde'], ['links', 'Linkothèque']]
-  : [['play', 'Play'], ['projects', 'Projects'], ['our-tools', 'Our tools'], ['learn', 'Learn'], ['tools', 'Environments'], ['world', 'Worldwide'], ['links', 'Link directory']];
+  ? [['play', 'Jouer'], ['projects', 'Projets'], ['our-tools', 'Nos outils'], ['learn', 'Apprendre'], ['tools', 'Environnements'], ['world', 'Dans le monde']]
+  : [['play', 'Play'], ['projects', 'Projects'], ['our-tools', 'Our tools'], ['learn', 'Learn'], ['tools', 'Environments'], ['world', 'Worldwide']];
 ---
 <Base
   title="Lab"
@@ -96,19 +95,11 @@ const jumps = fr
     </>
   ))}
 
-  <FriseHeading label={fr ? 'Linkothèque' : 'Link directory'} id="links" />
-  <p class="lab-note">{fr
-    ? 'Le réseau ami à Strasbourg : lieux, hackerspaces et collectifs proches de nos valeurs, et les scènes de musiques actuelles.'
-    : 'The friend network in Strasbourg: venues, hackerspaces and collectives close to our values, and the contemporary music scene.'}</p>
-  {friends(lang).map(({ label, items }) => (
-    <>
-      <h3 class="lab-subhead" data-filter-head>{label}</h3>
-      <LinkGrid items={items} lang={lang} />
-    </>
-  ))}
 </Base>
 
 <script is:inline>
+  // The friend network moved to the Collective & friends page: old /lab#links links go there.
+  if (location.hash === '#links') location.replace((document.documentElement.lang === 'en' ? '/en' : '') + '/artists/#links');
   // Filter box: hides the link cards that don't contain every typed word, and the subheadings left empty.
   (() => {
     const box = document.querySelector('.lab-filter');

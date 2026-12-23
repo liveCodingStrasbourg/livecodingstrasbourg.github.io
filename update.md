@@ -147,7 +147,7 @@ Create a file in `src/content/media/` (copy `atelier-jam.md`); `type` is
 Edit the `links` list at the top of **both** `src/pages/contact.astro` and
 `src/pages/en/contact.astro`.
 
-### Change the friend venues list (Linkothèque)
+### Change the friend venues list ("Le réseau ami", on the Collectif & ami·es page)
 
 Edit the `friendsFr` **and** `friendsEn` lists in `src/lib/resources.ts`
 (the worldwide links are `worldFr` / `worldEn` in the same file).

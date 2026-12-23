@@ -1,14 +1,28 @@
 {
-  "_comment": "YouTube channels shown in the Flux (/flux). After a change, or to fetch new videos: npm run youtube, then publish. artist = file name in src/content/artists/ (or name = shown as is); feed = 'user=NAME' or 'channel_id=UC…' (optional); videos = single video ids (optional); exclude = video ids to leave out; max = how many of the channel's latest videos (default 15).",
+  "_comment": "YouTube channels shown in the Flux (/flux). After a change, or to fetch new videos: npm run youtube, then publish. artist = file name in src/content/artists/ (or name = shown as is); feed = 'user=NAME', 'channel_id=UC…' or 'playlist_id=PL…' (optional); videos = single video ids (optional); exclude = video ids to leave out; max = how many of the channel's latest videos (default 15).",
   "channels": [
     {
       "artist": "pierre-danger",
       "feed": "user=himbiki",
-      "exclude": []
+      "exclude": [],
+      "videos": [
+        "o2A-gha15o4"
+      ]
     },
     {
       "name": "LiveCoding Strasbourg",
       "feed": "channel_id=UCMYacbjaLCrfEmhWwWpdQDA",
+      "exclude": []
+    },
+    {
+      "artist": "crash-server",
+      "videos": [
+        "9geH-_CRX2k"
+      ]
+    },
+    {
+      "name": "nuance",
+      "feed": "playlist_id=PL99Ey8IXnl1n8cUNRRiy_da0FkBM8rPju",
       "exclude": []
     },
     {

@@ -25,7 +25,7 @@ const fmt = (date: Date) => date.toLocaleDateString(en ? 'en-GB' : 'fr-FR', { da
 ---
 <Base title={d.name} description={bio || d.name} image={d.image ?? (d.videos?.[0] ? `/videos/artists/${d.videos[0]}.webp` : undefined)}>
   <p style="font-size:0.82rem;margin-bottom:1.2rem">
-    <a href={`${base}/artists/`}>← {en ? 'Artists' : 'Artistes'}</a>
+    <a href={`${base}/artists/`}>← {en ? 'Collective & friends' : 'Collectif & ami·es'}</a>
   </p>
 
   <div class="artist-page">

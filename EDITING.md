@@ -46,13 +46,13 @@ npm run build
 | What you want to change | Where |
 |---|---|
 | Events, workshops, Chaos Labs | `src/content/agenda/*.md` |
-| Artists (Artists page + pop-ups on events) | `src/content/artists/*.md` |
+| Artists ("Collectif & ami·es" page, `/artists`, + pop-ups on events) | `src/content/artists/*.md` |
 | Software on the Lab page (ours and external) | `src/content/tools/*.md` |
 | Photos / videos / audio on the Media page | `src/content/media/*.md` |
 | Projects on the Lab page | `src/content/projects/*.md` |
 | Images | `public/images/…` |
 | Contact page (email, Discord, socials) | `src/pages/contact.astro` and `src/pages/en/contact.astro` |
-| Lab page: "Apprendre" row, "Live coding worldwide" and "Linkothèque" (FR and EN) | `src/lib/resources.ts` |
+| Lab page: "Apprendre" row and "Live coding worldwide"; "Le réseau ami" on the Collectif & ami·es page (FR and EN) | `src/lib/resources.ts` |
 | Lab page layout and section order | `src/components/LabIndex.astro` |
 | Charter | `src/pages/charte.astro` and `src/pages/en/charter.astro` |
 | Course "Introduction au live coding" | `src/pages/ressources/cours-live-coding.astro` |
@@ -436,7 +436,8 @@ Adding a new value to a fixed category is a code change: add it in
 - **Lab page links** (`/lab`, which replaced the Projects and Ressources pages):
   everything is in `src/lib/resources.ts`, a French and an English list each:
   `docItems` (the "Apprendre" row: course, charter), `world` (live coding
-  worldwide: Algorave, TOPLAP…) and `friends` (the Strasbourg "Linkothèque").
+  worldwide: Algorave, TOPLAP…) and `friends` (the Strasbourg friend network,
+  "Le réseau ami", shown on the Collectif & ami·es page, `/artists#links`).
 - **Links between pages of the site** start with `/`: `/agenda`, `/contact`,
   `/charte`. For the English version, add `/en`: `/en/agenda`.
 - **Redirects** (when a page moved or was renamed): add a line in `redirects`

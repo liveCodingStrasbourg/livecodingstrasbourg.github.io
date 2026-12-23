@@ -51,6 +51,7 @@ for (const ch of channels) {
     const title = decode(entry.match(/<title>([^<]*)/)?.[1] ?? '');
     const date = entry.match(/<published>([^<]+)/)?.[1]?.slice(0, 10);
     const text = shorten(decode(entry.match(/<media:description>([^<]*)/)?.[1] ?? ''));
+    if (byId.get(id)?.artist && !ch.artist) continue;   // already credited to an artist: keep that
     const thumb = await saveThumb(id);
     byId.set(id, { id, channel: key(ch), ...(ch.artist ? { artist: ch.artist } : { name: ch.name }), title, date, text, thumb });
   }

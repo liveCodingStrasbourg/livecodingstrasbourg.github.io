@@ -5,6 +5,9 @@ import { getLangFromUrl, useTranslations } from '../i18n';
 import { getCollection } from 'astro:content';
 import GeneratedCover from '../components/GeneratedCover.astro';
 import GuestArtists from '../components/GuestArtists.astro';
+import FriseHeading from '../components/FriseHeading.astro';
+import LinkGrid from '../components/LinkGrid.astro';
+import { friends } from '../lib/resources';
 import ToolTags from '../components/ToolTags.astro';
 import { hasArtistPage, artistPagePath } from '../lib/artists';
 
@@ -20,6 +23,8 @@ const sorted = artists
   <div class="page-header">
     <h1>{t('artists.title')}</h1>
   </div>
+
+  <FriseHeading label={'Le collectif'} id="collectif" />
 
   <div class="artist-grid">
     {sorted.map(artist => {
@@ -60,4 +65,19 @@ const sorted = artists
   </div>
 
   <GuestArtists lang="fr" />
+
+  {/* The friend network (moved here from the Lab): venues, hackerspaces, collectives, music scenes (lib/resources.ts). */}
+  <FriseHeading label={'Le réseau ami'} id="links" />
+  <p class="friends-note">{'Lieux, hackerspaces et collectifs proches de nos valeurs à Strasbourg, et les scènes de musiques actuelles.'}</p>
+  {friends('fr').map(({ label, items }) => (
+    <>
+      <h3 class="friends-subhead">{label}</h3>
+      <LinkGrid items={items} lang="fr" />
+    </>
+  ))}
 </Base>
+
+<style>
+  .friends-note { max-width: 72ch; font-family: var(--font-text); }
+  .friends-subhead { color: var(--accent2); margin: 1rem 0 0.3rem; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
+</style>

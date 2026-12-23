@@ -80,6 +80,9 @@ const friendsFr: LinkItem[] = [
   { name: 'Alsace Réseau Neutre', url: 'https://arn-fai.net/', desc: "Fournisseur d'accès associatif et neutre, promotion d'un internet libre et décentralisé." },
   { name: 'CLI — Coopérative Libre Informatique', url: 'https://www.cli.coop/', desc: "Coopérative strasbourgeoise d'informatique libre et éthique." },
   { name: 'La Quadrature du Net', url: 'https://www.laquadrature.net/', desc: "Association de défense des libertés fondamentales dans l'environnement numérique. Pas locale à Strasbourg, mais un allié naturel sur les enjeux de vie privée et de neutralité du net." },
+  // Festivals where Crash Server played (crashserver.fr/events)
+  { name: "Merci Beaucoup Festival", url: "https://www.festivalenfrance.com/festival/merci-beaucoup-festival", desc: "Festival de musiques électroniques à Strasbourg, chaque mois de mai depuis 2016. Crash Server y a joué en 2025.", tag: "Festival" },
+  { name: "Cosmik Festival", url: "https://crashserver.fr/events/cosmik-festival-secret-place-alsace-fr-23-aug-2019", desc: "Deux jours de musique non-stop dans un lieu secret en Alsace. Crash Server y a joué en 2019, à 6h30 du matin.", tag: "Festival" },
 ];
 
 const friendsEn: LinkItem[] = [
@@ -90,6 +93,9 @@ const friendsEn: LinkItem[] = [
   { name: 'Alsace Réseau Neutre', url: 'https://arn-fai.net/', desc: "Non-profit, neutral internet service provider, promoting a free and decentralized internet." },
   { name: 'CLI — Coopérative Libre Informatique', url: 'https://www.cli.coop/', desc: "Strasbourg cooperative for free/libre and ethical IT." },
   { name: 'La Quadrature du Net', url: 'https://www.laquadrature.net/', desc: "French digital-rights advocacy group. Not Strasbourg-local, but a natural ally on privacy and net neutrality issues." },
+  // Festivals where Crash Server played (crashserver.fr/events)
+  { name: "Merci Beaucoup Festival", url: "https://www.festivalenfrance.com/festival/merci-beaucoup-festival", desc: "An electronic music festival in Strasbourg, every May since 2016. Crash Server played there in 2025.", tag: "Festival" },
+  { name: "Cosmik Festival", url: "https://crashserver.fr/events/cosmik-festival-secret-place-alsace-fr-23-aug-2019", desc: "Two days of non-stop music at a secret place in Alsace. Crash Server played there in 2019, at 6:30 in the morning.", tag: "Festival" },
 ];
 
 const chatFr: LinkItem[] = [
@@ -125,6 +131,13 @@ const musicFr: LinkItem[] = [
   { name: "Pelpass", url: "https://www.pelpass.net/", desc: "Festival de découvertes au Jardin des Deux Rives, et toute une saison de concerts et de spectacles." },
   { name: "Molodoï", url: "https://www.molodoi.net/", desc: "Centre autonome jeunes : salle culturelle et sociale autogérée, concerts et soirées." },
   { name: "FEDELIMA", url: "https://www.fedelima.org/", desc: "Fédération nationale des lieux de musiques actuelles : plus de 150 lieux en France." },
+  // Festivals where Crash Server played (crashserver.fr/events)
+  { name: "Algorave Lyon", url: "https://grrrndzero.org/index.php/2773-sam-02-05-algorave", desc: "La grande nuit du live coding à Grrrnd Zero (Lyon) : 46 artistes de 18h à 6h en 2026. Crash Server y a joué en 2023, 2024, 2025 et 2026.", tag: "Festival" },
+  { name: "Algorave Karlsruhe", url: "https://crashserver.fr/events/algorave-Jubez-karlsruhe-21-november-2026", desc: "Algorave au Jubez, à Karlsruhe. Crash Server y a joué en novembre 2026.", tag: "Festival" },
+  { name: "Algorave Riga", url: "https://crashserver.fr/events/algorave-Riga-suns-studio-15-november-2026", desc: "Algorave au Suns Studio, à Riga (Lettonie), suivie d'un atelier-concert au Kaņepes Kultūras centrs. Crash Server y a joué en novembre 2026.", tag: "Festival" },
+  { name: "Superexstatic", url: "https://crashserver.fr/events/superexstatic-2-chateau-saint-martin-montieramey-05-september-2026", desc: "Micro festival de théâtre et de musique au Château Saint-Martin, à Montiéramey (près de Troyes). Crash Server y a joué en 2026.", tag: "Festival" },
+  { name: "Uroboros Festival", url: "https://www.uroboros.design/uroboros-live-coding-session", desc: "Festival de Prague, en ligne en 2020, avec une session de live coding. Crash Server y a joué.", tag: "Festival" },
+  { name: "Endless Festival", url: "https://crashserver.fr/events/endless-festival-live-streaming-05-dec-2020", desc: "48 heures de festival en streaming non-stop. Crash Server y a joué en 2020.", tag: "Festival" },
 ];
 
 const musicEn: LinkItem[] = [
@@ -134,6 +147,13 @@ const musicEn: LinkItem[] = [
   { name: "Pelpass", url: "https://www.pelpass.net/", desc: "A discovery festival at the Jardin des Deux Rives, and a whole season of concerts and shows." },
   { name: "Molodoï", url: "https://www.molodoi.net/", desc: "A self-managed youth centre: cultural and social venue, concerts and parties." },
   { name: "FEDELIMA", url: "https://www.fedelima.org/", desc: "The national federation of contemporary music venues: over 150 venues across France." },
+  // Festivals where Crash Server played (crashserver.fr/events)
+  { name: "Algorave Lyon", url: "https://grrrndzero.org/index.php/2773-sam-02-05-algorave", desc: "The big live coding night at Grrrnd Zero (Lyon): 46 artists from 6pm to 6am in 2026. Crash Server played there in 2023, 2024, 2025 and 2026.", tag: "Festival" },
+  { name: "Algorave Karlsruhe", url: "https://crashserver.fr/events/algorave-Jubez-karlsruhe-21-november-2026", desc: "An Algorave at Jubez, in Karlsruhe. Crash Server played there in November 2026.", tag: "Festival" },
+  { name: "Algorave Riga", url: "https://crashserver.fr/events/algorave-Riga-suns-studio-15-november-2026", desc: "An Algorave at Suns Studio, in Riga (Latvia), followed by a workshop-concert at Kaņepes Kultūras centrs. Crash Server played there in November 2026.", tag: "Festival" },
+  { name: "Superexstatic", url: "https://crashserver.fr/events/superexstatic-2-chateau-saint-martin-montieramey-05-september-2026", desc: "A micro festival of theatre and music at Château Saint-Martin, in Montiéramey (near Troyes). Crash Server played there in 2026.", tag: "Festival" },
+  { name: "Uroboros Festival", url: "https://www.uroboros.design/uroboros-live-coding-session", desc: "A Prague festival, online in 2020, with a live coding session. Crash Server played there.", tag: "Festival" },
+  { name: "Endless Festival", url: "https://crashserver.fr/events/endless-festival-live-streaming-05-dec-2020", desc: "48 hours of non-stop streamed festival. Crash Server played there in 2020.", tag: "Festival" },
 ];
 
 export const docItems = (lang: 'fr' | 'en') => (lang === 'fr' ? docItemsFr : docItemsEn);

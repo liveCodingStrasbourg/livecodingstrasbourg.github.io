@@ -40,6 +40,8 @@ clips:
 teaser: "/videos/2026-12-02-teaser-mapping.mp4"
 participants:
   - 520Still
+  - Crash Server
+  - Sac à Dos
 tools:
   - shadokmapping
 links:
